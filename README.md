@@ -1,0 +1,2 @@
+# strumstrip-website
+Website strip
