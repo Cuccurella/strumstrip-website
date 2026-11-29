@@ -1,0 +1,18 @@
+# Strumstrip — Launch readiness 10.0
+
+Status: PRE-LAUNCH — not approved for real customer data or payments.
+
+## Release gates
+- [ ] Verify desktop/mobile navigation and deployment of all current modules.
+- [ ] Test configurator, extra prices, exported project brief and admin order creation with fictional data.
+- [ ] Test character, storyboard, prompt, illustration and PDF delivery workflow.
+- [ ] Test two distinct non-admin customer accounts: each can access only its own records, including via direct REST and storage requests. Verify anonymous denial, admin permissions and published-only assets. Review RLS and storage policies in Supabase; client-side filtering is not authorization.
+- [ ] Verify session expiration, logout and failed requests.
+- [ ] Confirm backup, retention, deletion and recovery process.
+- [ ] Confirm identity of seller, tax arrangements, prices, inclusions, revision policy, delivery times, cancellations and refund terms with qualified advisers.
+- [ ] Review privacy notice, consent/rights for reference photos, and external AI service data processing before any real personal data is used.
+- [ ] Confirm customer contact channel, payment workflow, receipts and reconciliation. No online payment is active.
+- [ ] Review portfolio rights, SEO, accessibility and mobile layout.
+
+## Known limitations
+STORY: 10 pages / EUR 50 is agreed; other prices and extras remain proposals. No API billing enabled. Fusion is a manual workflow. Local layout and asset manager do not persist across reloads. Margin simulation is local; payment records are not reconciled bank receipts. Public configurator produces a local indicative estimate and brief, not an actual submitted order. Authenticated cloud features remain subject to isolation testing. No live launch until release gates pass.
