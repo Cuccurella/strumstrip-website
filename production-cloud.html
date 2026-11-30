@@ -40,4 +40,21 @@ function renderDeliveries(){$('deliveries').replaceChildren();if(!deliveries.len
 function resetDraft(){$('panelForm').reset();$('draftId').value='';$('draftLabel').textContent='Nuova vignetta';for(const k of ['page','panel','scene','dialogue'])$(k).readOnly=false}
 function selectDraft(p){if(busy||!admin||!comic||p.published||p.image_path!==null)return;resetDraft();$('draftId').value=p.id;$('draftLabel').textContent='Associazione alla bozza esistente · pagina '+p.page_number+' / vignetta '+p.panel_number;$('page').value=p.page_number;$('panel').value=p.panel_number;$('scene').value=p.scene||'';$('dialogue').value=p.dialogue||'';for(const k of ['page','panel','scene','dialogue'])$(k).readOnly=true;$('panelForm').scrollIntoView({block:'start'});$('image').focus()}
 $('newDraft').onclick=()=>{if(!busy)resetDraft()};
+
+// Studio One: session shared only in memory with the same-origin workspace.
+if(window.parent!==window&&location.search.includes('studio=one')){
+  try{
+    const host=window.parent;
+    if(host.location.origin===location.origin&&typeof host.strumstripSession==='function'){
+      const shared=host.strumstripSession(window);
+      if(shared&&shared.token&&shared.user&&shared.expiry>Date.now()){
+        document.querySelector('header').hidden=true;
+        const signout=$('logout');signout.textContent='Esci da Studio One';signout.onclick=()=>host.strumstripSignOut(window);
+        token=shared.token;user=shared.user;expiry=shared.expiry;
+        timer=setTimeout(()=>{clear();msg('Sessione scaduta. Rientra in Studio One.')},Math.max(0,expiry-Date.now()));
+        lock(true);load().catch(e=>handle(e,true)).finally(()=>lock(false));
+      }
+    }
+  }catch(e){msg('Sessione Studio One non disponibile. Accedi al portale principale.',true)}
+}
 </script></body></html>
