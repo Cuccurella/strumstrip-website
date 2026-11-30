@@ -14,3 +14,30 @@ body.studio-embedded #logout,body.embedded #logout,body[data-embedded=true]>head
 @media(max-width:650px){body[data-module=shell] nav{padding:8px;gap:5px}body[data-module=shell] nav button{padding:7px;gap:5px}body[data-module=shell] nav button svg{padding:5px}main{padding-top:14px}.card{padding:16px}}
 @media(prefers-reduced-motion:reduce){button,.btn{transition:none}}
 @media print{body[data-module=layout]{background:white}.sheet{color:#051a2d;box-shadow:none}.sheet .panel{background:white}}
+
+/* Folio 15: color is a navigational accent; work surfaces are neutral paper. */
+body[data-module]:not([data-module=shell]):not([data-module=public]){background:#fff;color:#051a2d}
+body[data-module=creative]{--accent:#a64d09;--soft:#f5f6f7}
+body[data-module=dashboard],body[data-module=assets],body[data-module=layout],body[data-module=production],body[data-module=customer]{--soft:#f5f6f7}
+body[data-module]:not([data-module=shell]):not([data-module=public]) h1{font-size:clamp(26px,3vw,36px);font-weight:680;letter-spacing:-.035em;color:#051a2d}
+body[data-module]:not([data-module=shell]):not([data-module=public]) h2{font-size:22px;font-weight:650;color:#051a2d}
+body[data-module]:not([data-module=shell]):not([data-module=public]) :is(.card,.character-tools,.story-page,.fusion-provider,.studio-sidebar,.customer-side,.stats>div,.studio-kpis>div,.editcard,.asset,.bi-panel,.canvas,main>aside){background:#fff;border:1px solid #e1e5e8;box-shadow:none;border-radius:14px}
+body[data-module]:not([data-module=shell]):not([data-module=public]) :is(.character-tools,.editcard,.story-page){background:#f7f8f9}
+body[data-module]:not([data-module=shell]):not([data-module=public]) :is(button,.btn){background:var(--accent);border:1px solid transparent;color:white;border-radius:9px;font-weight:600;box-shadow:none}
+body[data-module]:not([data-module=shell]):not([data-module=public]) :is(button.secondary,.btn.secondary){background:#f2f4f5;color:#051a2d;border:1px solid #e1e5e8}
+body[data-module=creative] .studio-sidebar button{background:transparent;color:#051a2d;border:0;text-align:left}
+body[data-module=creative] .studio-sidebar button[aria-current=true]{background:#f5f6f7;color:#874007;outline:none;border-left:3px solid #FEA24F}
+body[data-module=creative] .fusion-provider:has(input:checked){background:#fff;outline:2px solid #FEA24F}
+body[data-module=creative] .studio-sidebar a{color:#53636d}
+body[data-module=layout] .page-nav button{background:#f2f4f5;color:#051a2d}
+body[data-module=layout] .page-nav button[aria-current=true]{background:#068187;color:white;outline:none}
+body[data-module]:not([data-module=shell]):not([data-module=public]) .notice{background:#f4f6f7;color:#53636d;border:1px solid #e1e5e8;border-left:3px solid var(--accent)}
+body[data-module]:not([data-module=shell]):not([data-module=public]) :is(input:not([type=checkbox]):not([type=radio]),select,textarea){border-color:#d8dfe3;border-radius:9px}
+body[data-module=dashboard] #bi .bi-head{background:#fff;color:#051a2d;border:1px solid #e1e5e8}
+body[data-module=dashboard] #bi .bi-head :is(h2,a,.eyebrow,.muted){color:#051a2d}
+body[data-module=dashboard] #bi .bi-head:after{display:none}
+body[data-module=dashboard] #bi .hero-metrics .bi-kpi{background:#fff;color:#051a2d;border:1px solid #e1e5e8;border-top:4px solid var(--tile);box-shadow:none}
+body[data-module=dashboard] #bi .hero-metrics .metric-icon{color:var(--tile)}
+body[data-module=dashboard] #bi .hero-metrics .bi-kpi :is(span,strong){color:#051a2d}
+body[data-module=dashboard] #bi .bi-panel{background:#fff}
+@media print{body[data-module=layout] .sheet{background:white;color:#051a2d}}
