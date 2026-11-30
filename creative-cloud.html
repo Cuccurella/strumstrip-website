@@ -52,4 +52,21 @@ function sceneCastDescriptions(){return chars.filter(c=>document.getElementById(
 function castRefresh(){const p=panels.find(x=>x.id===$('pickPanel').value),root=$('sceneCast');root.replaceChildren();$('sceneWardrobe').value='';for(const c of chars){const l=node('label');l.className='fusion-provider';const ck=node('input');ck.type='checkbox';ck.id='cast-'+c.id;ck.style.width='auto';const name=c.name.split(/\s+[–-]\s+/)[0].trim();ck.checked=!!p&&name.length>0&&[p.scene,p.dialogue].join(' ').toLowerCase().includes(name.toLowerCase());ck.onchange=()=>{$('prompt').value='';fusionReset()};l.append(ck,document.createTextNode(' '+c.name));root.append(l)}}
 const studioBeforeCast=studioRefresh;studioRefresh=function(){studioBeforeCast();castRefresh()};$('pickPanel').addEventListener('change',()=>{$('prompt').value='';castRefresh()});$('sceneWardrobe').oninput=()=>{$('prompt').value='';fusionReset()};
 const clearBeforeCast=clear;clear=function(){clearBeforeCast();$('sceneCast').replaceChildren();$('sceneWardrobe').value='';fusionReset()};
+
+// Studio One: session shared only in memory with the same-origin workspace.
+if(window.parent!==window&&location.search.includes('studio=one')){
+  try{
+    const host=window.parent;
+    if(host.location.origin===location.origin&&typeof host.strumstripSession==='function'){
+      const shared=host.strumstripSession(window);
+      if(shared&&shared.token&&shared.user&&shared.expiry>Date.now()){
+        document.querySelector('header').hidden=true;
+        const signout=$('logout');signout.textContent='Esci da Studio One';signout.onclick=()=>host.strumstripSignOut(window);
+        token=shared.token;user=shared.user;expiry=shared.expiry;
+        timer=setTimeout(()=>{clear();msg('Sessione scaduta. Rientra in Studio One.')},Math.max(0,expiry-Date.now()));
+        lock(true);load().catch(e=>handle(e,true)).finally(()=>lock(false));
+      }
+    }
+  }catch(e){msg('Sessione Studio One non disponibile. Accedi al portale principale.',true)}
+}
 </script></body></html>
