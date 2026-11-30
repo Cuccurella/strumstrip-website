@@ -1,0 +1,75 @@
+/* Public editorial identity — Folio 15.1 */
+body[data-module=public]{background:#faf8f3;color:#051a2d;font-size:16px}
+body[data-module=public] header{background:#fffdfa;border-bottom:1px solid #e8e4dc;position:relative}
+body[data-module=public] header nav{max-width:1320px;padding:20px 28px;gap:25px}
+body[data-module=public] header .logo{color:#051a2d;font-size:29px;font-weight:850;letter-spacing:-1.6px}
+body[data-module=public] header .logo:after{content:'';display:inline-block;width:10px;height:10px;background:#a60e35;border-radius:50%;margin-left:5px}
+body[data-module=public] header a:not(.logo):not(.navbtn):not(.apple-cta){font-size:14px;font-weight:550;color:#051a2d}
+body[data-module=public] header :is(.navbtn,.apple-cta){background:#a60e35;color:white;border:0;border-radius:9px;padding:12px 19px}
+body[data-module=public] main{max-width:1320px;padding-inline:28px}
+body[data-module=public] h1,body[data-module=public] h2{color:#051a2d;font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.05em}
+body[data-module=public] h1{font-size:clamp(44px,6.6vw,92px);line-height:1}
+body[data-module=public] h2{font-size:clamp(29px,4vw,48px);line-height:1.08}
+body[data-module=public] .eyebrow{color:#a60e35;font-size:11px;letter-spacing:2px}
+body[data-module=public] :is(.btn,.navbtn,.apple-cta){border-radius:9px;border:0;box-shadow:none;background:#068187;color:white;font-weight:650}
+body[data-module=public] .btn.secondary{background:transparent;color:#051a2d;border:1px solid #b9c9cb}
+body[data-module=public] .hero img{border:0;box-shadow:none;border-radius:16px}
+body[data-module=public] footer{background:#051a2d;color:#e0e9ed;padding:30px}
+body[data-module=public] footer a{color:white}
+body[data-page=home] .hero{display:grid;grid-template-columns:1fr 1.08fr;gap:48px;text-align:left;align-items:center;padding:65px 0 55px;border-radius:0}
+body[data-page=home] .hero h1{font-size:clamp(48px,6.6vw,96px);margin:12px 0 22px}
+body[data-page=home] .hero h1 em{color:#a60e35;font-weight:400}
+body[data-page=home] .hero .lead{margin:0 0 25px;max-width:530px;font-size:18px;line-height:1.65;color:#475965}
+body[data-page=home] .hero .buttons{justify-content:flex-start}
+body[data-page=home] .hero .frame{background:#051a2d;border-radius:24px;padding:12px;box-shadow:0 16px 35px #051a2d15;transform:rotate(1deg);overflow:hidden}
+body[data-page=home] .hero .frame img{aspect-ratio:4/3;object-fit:contain;background:#051a2d;border-radius:14px;max-height:none}
+body[data-page=home] .hero .frame figcaption{color:#fff;font-size:12px;padding:12px}
+body[data-page=home] .strip{background:#051a2d;color:white;border:0;padding:17px;font-size:12px;letter-spacing:2px}
+body[data-page=home] .strip span{color:#fea24f}
+body[data-page=home] #esempi{padding:65px 0 35px}
+body[data-page=home] .grid{gap:26px}
+body[data-page=home] .tile{border:0;border-radius:4px;background:transparent;box-shadow:none}
+body[data-page=home] .tile .art{background:#e8eeed;border-radius:18px;min-height:290px}
+body[data-page=home] .tile:nth-child(2) .art{background:#f1e5d6}
+body[data-page=home] .tile .body{padding:20px 2px}
+body[data-page=home] .tile .tag{background:none;color:#a60e35;padding:0}
+body[data-page=home] .read{background:transparent;color:#068187;padding:8px 0}
+body[data-page=home] .style{border:1px solid #e6e2d9;background:#fffdfa;color:#051a2d;border-radius:22px;padding:35px}
+body[data-page=home] .style:last-of-type{background:#fffdfa;color:#051a2d}
+body[data-page=home] .style:last-of-type .eyebrow{color:#a60e35}
+body[data-page=home] .style:last-of-type a:not(.btn){color:#068187}
+body[data-page=home] .mascot-note{background:transparent;border-block:1px solid #e5e0d6;border-radius:0;padding:18px 0}
+body[data-page=home] .mascot-note .dot{background:#fea24f;color:#051a2d}
+body[data-page=home] .steps .step:nth-child(n){background:#fffdfa;border:1px solid #e6e2d9;border-radius:16px;box-shadow:none}
+body[data-page=home] .steps .num{color:#a60e35;background:transparent}
+body[data-page=home] .pricing{background:#051a2d;color:white;border-radius:22px;padding:36px}
+body[data-page=home] .pricing h2,body[data-page=home] .pricing .price,body[data-page=home] .pricing .fine,body[data-page=home] .pricing a:not(.btn){color:white}
+body[data-page=home] .pricing .mini a:nth-child(n){background:#183348;color:white;border:1px solid #385365}
+body[data-page=home] .pricing .tag{background:#fea24f;color:#051a2d}
+body[data-page=home] .banner{background:#a60e35;color:white;border-radius:20px}
+body[data-page=home] .banner h2,body[data-page=home] .banner p{color:white}
+body[data-page=home] .banner .btn{background:white;color:#a60e35}
+body[data-page=gallery] .hero{padding:40px 0;grid-template-columns:1.2fr .8fr;gap:40px}
+body[data-page=gallery] .tile{border:0;background:#fffdfa;border-radius:16px;box-shadow:0 4px 20px #051a2d09}
+body[data-page=gallery] .art{background:#eff3f2}
+body[data-page=gallery] .filter{background:transparent;color:#051a2d;border:1px solid #d5dedf;border-radius:8px}
+body[data-page=gallery] .filter[aria-pressed=true]{background:#051a2d;color:white}
+body[data-page=gallery] .cta{background:#051a2d;border-radius:20px}
+body[data-page=gallery] .cta h2{color:white}
+body[data-page=shop] .hero{padding:32px 0;grid-template-columns:1.3fr .7fr;gap:36px}
+body[data-page=shop] .card{border:1px solid #e0e4e3;background:#fffdfa;box-shadow:none;border-radius:16px;padding:20px}
+body[data-page=shop] .card.feature{background:#051a2d;color:white;border-color:#051a2d}
+body[data-page=shop] .card.feature h3,body[data-page=shop] .card.feature .price{color:white}
+body[data-page=shop] .card.feature .btn{background:#fea24f;color:#051a2d}
+body[data-page=shop] .card.selected{outline:2px solid #068187}
+body[data-page=builder] .hero{grid-template-columns:1fr 280px;gap:30px;padding:20px 0;margin-bottom:10px}
+body[data-page=builder] .hero h1{font-size:clamp(38px,5vw,62px)}
+body[data-page=builder] .progress{gap:0;align-items:end;margin:20px 0 0;padding-right:12px}
+body[data-page=builder] .progress .step{position:relative;margin-right:-10px;clip-path:polygon(0 100%,0 12px,10px 0,calc(100% - 16px) 0,100% 100%);border:0;border-radius:0;background:#e6eae9;color:#051a2d;padding:15px 20px 14px 8px;z-index:1}
+body[data-page=builder] .progress .step[aria-current=step]{background:#068187;color:white;z-index:3;padding-top:20px}
+body[data-page=builder] .progress .step.done{background:#d7e8e7}
+body[data-page=builder] .panel{border:1px solid #e0e4e3;border-radius:16px;background:#fffdfa;box-shadow:none;padding:26px}
+body[data-page=builder] .summary{border-top:4px solid #a60e35}
+body[data-page=builder] .total{color:#a60e35}
+body[data-page=builder] .actions .btn:not(.primary){background:#e6eeed;color:#051a2d}
+@media(max-width:800px){body[data-module=public] header nav{padding:15px 18px;gap:12px}body[data-module=public] main{padding-inline:18px}body[data-page=home] .hero,body[data-page=gallery] .hero,body[data-page=shop] .hero,body[data-page=builder] .hero{grid-template-columns:1fr;text-align:left;gap:22px;padding:24px 0}body[data-page=home] .hero .frame{transform:none}body[data-page=home] .pricing{padding:24px}body[data-page=home] .style{padding:20px}body[data-page=builder] .progress .step{font-size:11px;padding-inline:6px 12px}body[data-page=builder] .panel{padding:18px}}
