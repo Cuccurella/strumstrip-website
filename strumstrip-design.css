@@ -41,3 +41,27 @@ body[data-module=dashboard] #bi .hero-metrics .metric-icon{color:var(--tile)}
 body[data-module=dashboard] #bi .hero-metrics .bi-kpi :is(span,strong){color:#051a2d}
 body[data-module=dashboard] #bi .bi-panel{background:#fff}
 @media print{body[data-module=layout] .sheet{background:white;color:#051a2d}}
+
+/* Creative Studio 20 — editorial workspace skin; screen only, no print changes */
+@media screen {
+body[data-module]:not([data-module=shell]):not([data-module=public]){--paper:#faf6ef;--line:#e4d8c8;--soft:#f4ede2;background-color:var(--paper);background-image:radial-gradient(#d8cbb85e .65px,transparent .8px);background-size:20px 20px}
+body[data-module=originals]{--accent:#a34d28}
+body[data-module=cover]{--accent:#465d89}
+body[data-module=director]{--accent:#7a0f3d}
+body[data-module]:not([data-module=shell]):not([data-module=public]) :is(h1,h2){letter-spacing:-.03em}
+body[data-module]:not([data-module=shell]):not([data-module=public]) h1{color:#7a0f3d}
+body[data-module]:not([data-module=shell]):not([data-module=public]) :is(.card,.module,.tile,.character-tools,.story-page,.fusion-provider,.studio-sidebar,.stats>div,.studio-kpis>div,.editcard,.asset,.bi-panel,.canvas,main>aside,main>section,.controls,.edition-box){border-color:#e4d8c8;border-radius:16px;box-shadow:0 4px 16px #7a0f3d09;background-color:#fffdfa}
+body[data-module]:not([data-module=shell]):not([data-module=public]) :is(.stats>div,.studio-kpis>div,.bi-kpi){border-top:3px solid var(--accent)}
+body[data-module]:not([data-module=shell]):not([data-module=public]) :is(.notice,.muted.notice){background-color:#fff2db;color:#65420a;border-color:#e4d8c8}
+body[data-module]:not([data-module=shell]):not([data-module=public]) :is(input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=range]),select,textarea){border-color:#dacebf}
+body[data-module]:not([data-module=shell]):not([data-module=public]) :is(.secondary,button.secondary){background:#f4ede2;color:#051a2d;border-color:#e4d8c8}
+body[data-module=originals] .collection-tabs button[aria-pressed=false]{background:#fffdfa;color:#7a0f3d;border:1px solid #dacebf}
+body[data-module=originals] .collection-tabs button[aria-pressed=true]{box-shadow:inset 0 -3px #ffffff60}
+body[data-module=assets] .asset{overflow:hidden}
+body[data-module=assets] .asset img{border-radius:8px}
+body[data-module=layout] .preview:not(.sheet .preview),body[data-module=cover] .preview{background-color:#e9dfd0;background-image:repeating-linear-gradient(90deg,transparent 0 94px,#80664a0d 95px,transparent 96px)}
+body[data-module=layout] .bg-swatches .bg-swatch{box-shadow:none}
+body[data-module=director] .memory-tile{background:var(--tile);border-color:#e4d8c8}
+body[data-module=director] .providers button{background:#fffdfa;color:#051a2d;border:1px solid #e4d8c8}
+body[data-module=director] .providers button[aria-pressed=true]{background:#d4f1ef;border:2px solid #068187}
+}
