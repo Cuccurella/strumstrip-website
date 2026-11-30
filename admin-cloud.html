@@ -43,4 +43,21 @@ function biPick(){for(const id of biFields)$(id).value='';const o=orderRows.find
 function clearBI(){$('bi').hidden=true;for(const id of ['biOrders','biPaid','biQuotes','biProgress','biLate','biCost','biMargin','biPercent'])$(id).textContent='—';for(const id of ['biPackages','biStages','biRows','biPick'])$(id).replaceChildren();for(const id of biFields)$(id).value='';$('biRevenue').placeholder='';$('biCalcStatus').textContent='Compila tutti i campi, anche con zero, per ottenere una stima.'}
 function renderBI(payments){if(!adminRole||!token||Date.now()>=expiry)return;const total=biSum(orderRows,'pages'),done=biSum(orderRows,'completed_pages');$('biOrders').textContent=euro.format(biSum(orderRows,'price'));$('biPaid').textContent=euro.format(biSum(payments.filter(x=>x.status==='paid'),'amount'));$('biQuotes').textContent=euro.format(biSum(quoteRows,'price'));$('biProgress').textContent=done+' / '+total;const now=new Date(),today=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');$('biLate').textContent=orderRows.filter(o=>o.delivery_date&&o.delivery_date<today&&biNum(o.completed_pages)<biNum(o.pages)&&!['cancelled','canceled','delivered'].includes(String(o.status).toLowerCase())).length;biBars('biPackages',orderRows,'package',x=>biNum(x.price),x=>euro.format(x));biBars('biStages',orderRows,'status',()=>1,x=>String(x));const root=$('biRows');root.replaceChildren();for(const o of orderRows){const tr=node('tr');for(const v of [o.title,o.package,euro.format(biNum(o.price)),biNum(o.completed_pages)+' / '+biNum(o.pages),o.status,o.delivery_date||'—'])tr.append(node('td',String(v??'—')));root.append(tr)}$('biPick').replaceChildren(new Option('Seleziona una commessa',''),...orderRows.map(o=>new Option(o.title+' · '+o.id.slice(0,8),o.id)));biPick();$('bi').hidden=false}
 $('biPick').onchange=biPick;for(const id of biFields)$(id).addEventListener('input',biCalculate);
+
+// Studio One: session shared only in memory with the same-origin workspace.
+if(window.parent!==window&&location.search.includes('studio=one')){
+  try{
+    const host=window.parent;
+    if(host.location.origin===location.origin&&typeof host.strumstripSession==='function'){
+      const shared=host.strumstripSession(window);
+      if(shared&&shared.token&&shared.user&&shared.expiry>Date.now()){
+        document.querySelector('header').hidden=true;
+        const signout=$('logout');signout.textContent='Esci da Studio One';signout.onclick=()=>host.strumstripSignOut(window);
+        token=shared.token;user=shared.user;expiry=shared.expiry;
+        timer=setTimeout(()=>{clear();msg('Sessione scaduta. Rientra in Studio One.')},Math.max(0,expiry-Date.now()));
+        lock(true);load().catch(e=>handle(e,true)).finally(()=>lock(false));
+      }
+    }
+  }catch(e){msg('Sessione Studio One non disponibile. Accedi al portale principale.',true)}
+}
 </script></body></html>
