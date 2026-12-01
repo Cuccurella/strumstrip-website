@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Area clienti — Strumstrip</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/brand/strumstrip-logo.png">
+<link rel="stylesheet" href="css/strumstrip.css?v=21.0.0">
+<style>
+.acc-head { padding-block: clamp(34px, 6vw, 64px) 10px; }
+.login-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 4vw, 56px); align-items: center; padding-bottom: 60px; }
+.login-wrap img { border: 3px solid var(--ink); border-radius: 20px; box-shadow: var(--shadow-ink); }
+@media (max-width: 860px) { .login-wrap { grid-template-columns: 1fr; } .login-wrap img { display: none; } }
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; border-bottom: 2px solid var(--ink); margin: 10px 0 24px; }
+.tabs button { border: 2px solid var(--ink); border-bottom: 0; background: var(--paper-2); border-radius: 14px 14px 0 0; padding: 10px 16px; font-weight: 700; cursor: pointer; margin-bottom: -2px; }
+.tabs button[aria-selected="true"] { background: var(--card); }
+.tabs .badge { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: var(--red); color: #fff; font-size: 11px; margin-left: 6px; }
+.order { margin-bottom: 20px; }
+.order-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: start; }
+.order h3 { margin: 0 0 4px; }
+.track { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; margin: 18px 0 10px; }
+.track div { text-align: center; font-size: 12px; font-weight: 600; color: var(--ink-soft); position: relative; padding-top: 30px; }
+.track div::before { content: ""; position: absolute; top: 6px; left: 50%; translate: -50% 0; width: 18px; height: 18px; border-radius: 50%; border: 2.5px solid var(--ink); background: var(--card); z-index: 1; }
+.track div::after { content: ""; position: absolute; top: 14px; left: -50%; width: 100%; height: 3px; background: var(--line); }
+.track div:first-child::after { display: none; }
+.track .past::before { background: var(--ink); } .track .past::after, .track .now::after { background: var(--ink); }
+.track .now::before { background: var(--sun); transform: scale(1.25); box-shadow: 0 0 0 5px #ffc83d55; }
+.track .now { color: var(--ink); }
+@media (max-width: 560px) { .track div { font-size: 0; } }
+.bar { height: 10px; border-radius: 999px; background: var(--paper-2); overflow: hidden; border: 1.5px solid var(--ink); }
+.bar span { display: block; height: 100%; background: repeating-linear-gradient(45deg, var(--sun) 0 10px, #ffb800 10px 20px); transition: width .8s var(--ease); }
+.previews { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-top: 14px; }
+.previews figure { margin: 0; }
+.previews img { border: 2px solid var(--ink); border-radius: 8px; width: 100%; aspect-ratio: 3/4; object-fit: cover; background: var(--paper-2); }
+.previews figcaption { font-size: 12px; color: var(--ink-soft); margin-top: 4px; }
+.sub { border-top: 1px dashed var(--line); margin-top: 16px; padding-top: 14px; }
+.empty-state { text-align: center; padding: 40px 10px; }
+.empty-state .balloon { margin: 0 auto 18px; }
+</style>
+</head>
+<body>
+<main id="main">
+  <div class="wrap acc-head">
+    <p class="eyebrow" data-en="My account">Area clienti</p>
+    <h1 style="font-size:clamp(34px,5vw,64px)" id="hello" data-en="Your comics, step by step.">I tuoi fumetti, passo dopo passo.</h1>
+  </div>
+
+  <section class="wrap login-wrap" id="login-view" hidden>
+    <div class="panel">
+      <div class="row" style="gap:6px;margin-bottom:6px" role="tablist">
+        <button class="btn sm" type="button" id="m-login" role="tab" aria-selected="true" data-en="Sign in">Accedi</button>
+        <button class="btn sm ghost" type="button" id="m-reg" role="tab" aria-selected="false" data-en="Register">Registrati</button>
+      </div>
+      <form id="auth-form" novalidate>
+        <div id="name-row" hidden><label for="name" data-en="Full name">Nome e cognome</label><input id="name" autocomplete="name" maxlength="120"></div>
+        <label for="email">Email</label><input id="email" type="email" autocomplete="username" required maxlength="200">
+        <label for="pass">Password</label><input id="pass" type="password" autocomplete="current-password" required minlength="8">
+        <div id="reg-consent" hidden><label class="check" style="margin-top:14px"><input type="checkbox" id="consent"><span data-en="I have read the &lt;a href=&quot;privacy.html&quot; target=&quot;_blank&quot;&gt;privacy notice&lt;/a&gt;.">Ho letto l'<a href="privacy.html" target="_blank">informativa privacy</a>.</span></label></div>
+        <button class="btn ink" style="width:100%;margin-top:18px" id="auth-btn" data-en="Sign in">Accedi</button>
+        <p class="form-error" id="auth-msg" role="alert"></p>
+        <p class="small"><a href="account-recovery.html" data-en="Forgot your password?">Password dimenticata?</a></p>
+      </form>
+    </div>
+    <img src="assets/brand/sketch-strummy-studio.webp" alt="" loading="lazy">
+  </section>
+
+  <section class="wrap" id="app-view" hidden style="padding-bottom:60px">
+    <div class="row spread"><p class="muted" style="margin:0"><span data-en="Signed in as">Accesso come</span> <strong id="me"></strong></p><div class="row"><a class="btn sm" href="configuratore.html" data-en="+ New comic">+ Nuovo fumetto</a><button class="btn sm ghost" id="logout" type="button" data-en="Sign out">Esci</button></div></div>
+    <div class="tabs" role="tablist" id="tabs">
+      <button type="button" role="tab" data-tab="orders" aria-selected="true" data-en="Orders">Ordini</button>
+      <button type="button" role="tab" data-tab="quotes" aria-selected="false" data-en="Quotes">Preventivi</button>
+      <button type="button" role="tab" data-tab="shop" aria-selected="false" data-en="Shop purchases">Acquisti Shop</button>
+      <button type="button" role="tab" data-tab="notifications" aria-selected="false" data-en="Notifications">Notifiche</button>
+      <button type="button" role="tab" data-tab="profile" aria-selected="false" data-en="Profile">Profilo</button>
+    </div>
+    <div id="panel" role="tabpanel" aria-live="polite"></div>
+  </section>
+</main>
+<script type="module" src="js/account.js"></script>
+</body>
+</html>

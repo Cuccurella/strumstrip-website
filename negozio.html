@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shop — Strumstrip</title>
+<meta name="description" content="Strumstrip Shop: fumetti personalizzati da 50 € per 10 pagine, edizioni Strumstrip Originals, poster e cartoline da collezione.">
+<link rel="icon" href="assets/brand/strumstrip-logo.png">
+<link rel="stylesheet" href="css/strumstrip.css?v=21.0.0">
+<style>
+.shop-hero { padding-block: clamp(40px, 7vw, 90px) 30px; display: grid; grid-template-columns: 1.2fr .8fr; gap: 30px; align-items: center; }
+.shop-hero .stack-covers { position: relative; height: 300px; }
+.shop-hero .stack-covers img { position: absolute; width: 46%; aspect-ratio: 2/3; object-fit: cover; border: 3px solid var(--ink); border-radius: 4px 10px 10px 4px; box-shadow: var(--shadow-ink); }
+@media (max-width: 860px) { .shop-hero { grid-template-columns: 1fr; } .shop-hero .stack-covers { display: none; } }
+.price-cards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 1100px) { .price-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .price-cards { grid-template-columns: 1fr 1fr; } }
+.pc { text-align: center; padding: 22px 14px; display: flex; flex-direction: column; gap: 6px; align-items: center; }
+.pc.feat { background: var(--sun); transform: translateY(-8px); }
+.pc b { font-family: var(--f-display); font-size: 34px; line-height: 1; }
+.pc .btn { margin-top: auto; }
+.products { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 22px; }
+.product { display: flex; flex-direction: column; gap: 8px; }
+.product img { aspect-ratio: 2/3; object-fit: cover; width: 100%; border-radius: 4px 10px 10px 4px; box-shadow: 6px 10px 20px -10px #0b1f3a99; }
+.product select { padding: 8px; }
+.filters { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0 22px; }
+.filters button { border: 2px solid var(--ink); background: var(--card); border-radius: 999px; padding: 7px 14px; font-weight: 700; cursor: pointer; }
+.filters button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.cart { position: sticky; top: 86px; }
+.cart-line { display: grid; grid-template-columns: 48px 1fr auto; gap: 10px; align-items: center; padding: 10px 0; border-bottom: 1px dashed var(--line); }
+.cart-line img { width: 48px; aspect-ratio: 2/3; object-fit: cover; border-radius: 3px; }
+.cart-line input { width: 58px; padding: 6px; }
+.shop-layout { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 30px; align-items: start; }
+@media (max-width: 980px) { .shop-layout { grid-template-columns: 1fr; } .cart { position: static; } }
+</style>
+</head>
+<body>
+<main id="main">
+  <section class="wrap shop-hero">
+    <div>
+      <p class="eyebrow">Strumstrip Shop</p>
+      <h1 style="font-size:clamp(38px,6vw,80px)" data-en="Stories to give, read and collect.">Storie da regalare, leggere e collezionare.</h1>
+      <p class="lead" data-en="Custom comics made for you, and the editions of the Strumstrip Originals line.">I fumetti personalizzati creati per te e le edizioni della linea Strumstrip Originals.</p>
+      <div class="row"><a class="btn" href="#prezzi" data-en="Custom comic prices">Prezzi fumetto su misura</a><a class="btn ghost" href="#originals" data-en="Originals editions">Edizioni Originals</a></div>
+    </div>
+    <div class="stack-covers" aria-hidden="true"><img src="assets/covers-web/originals-14.webp" alt="" style="left:2%;top:30px;transform:rotate(-8deg)"><img src="assets/covers-web/originals-09.webp" alt="" style="left:50%;top:20px;transform:rotate(7deg)"><img src="assets/covers-web/originals-02.webp" alt="" style="left:26%;top:0;z-index:2"></div>
+  </section>
+
+  <section class="section tight" id="prezzi">
+    <div class="wrap">
+      <p class="eyebrow" data-en="Custom comic">Fumetto su misura</p>
+      <h2 data-en="Clear prices.">Prezzi chiari.</h2>
+      <p class="lead" id="pricing-notes"></p>
+      <div class="price-cards" id="price-cards" style="margin-top:26px"></div>
+      <h3 style="margin-top:36px" data-en="Optional extras">Extra facoltativi</h3>
+      <div class="table-wrap"><table><thead><tr><th data-en="Extra">Extra</th><th data-en="Price">Prezzo</th></tr></thead><tbody id="extras-table"></tbody></table></div>
+    </div>
+  </section>
+
+  <section class="section" id="originals" style="background:var(--paper-2)">
+    <div class="wrap shop-layout">
+      <div>
+        <p class="eyebrow">Strumstrip Originals</p>
+        <h2 data-en="Editions">Edizioni</h2>
+        <div class="filters" role="group" aria-label="Collezione">
+          <button type="button" data-col="illustrated" aria-pressed="true">Illustrated Collection</button>
+          <button type="button" data-col="graphic" aria-pressed="false">Graphic Collection</button>
+        </div>
+        <div class="products" id="products"></div>
+      </div>
+      <aside class="panel cart" id="carrello" aria-labelledby="cart-title">
+        <h3 id="cart-title" data-en="Your cart">Il tuo carrello</h3>
+        <div id="cart-lines"></div>
+        <div class="row spread" style="margin-top:12px"><strong data-en="Total">Totale</strong><strong id="cart-total" style="font-size:22px">0 €</strong></div>
+        <div class="notice" style="margin-top:14px" id="pay-notice"></div>
+        <label class="check" style="margin-top:12px"><input type="checkbox" id="cart-terms"><span data-en="I accept the &lt;a href=&quot;condizioni.html&quot; target=&quot;_blank&quot;&gt;terms of sale&lt;/a&gt;.">Accetto le <a href="condizioni.html" target="_blank">condizioni di vendita</a>.</span></label>
+        <button class="btn ink" id="checkout" type="button" style="width:100%;margin-top:12px" data-en="Confirm order">Conferma l'ordine</button>
+        <p class="form-error" id="cart-err" role="alert"></p>
+        <p class="small muted" id="cart-login" hidden><a href="area-clienti.html" data-en="Sign in or register">Accedi o registrati</a> <span data-en="to confirm the order.">per confermare l'ordine.</span></p>
+      </aside>
+    </div>
+  </section>
+</main>
+<script type="module">
+import { initSite, $, $$, h, t, onLang, money, toast } from "./js/site.js";
+import { getPricing, getOriginals, getSetting } from "./js/catalog.js";
+import { cart } from "./js/cart.js";
+import { auth, db } from "./js/sb.js";
+import { graphicCover } from "./js/covers.js";
+initSite();
+const [{ data: pricing }, { data: originals }, { data: pay }] = await Promise.all([getPricing(), getOriginals(), getSetting("payments", { enabled: false })]);
+let col = "illustrated";
+
+function renderPricing() {
+  $("#pricing-notes").textContent = t(pricing.notes_it || "Prezzo di riferimento: 50 € per un fumetto di 10 pagine.", pricing.notes_en || "Reference price: €50 for a 10-page comic.");
+  $("#price-cards").replaceChildren(...pricing.packages.map((p) => h("div", { class: "panel pc" + (p.featured ? " feat" : "") },
+    p.featured ? h("span", { class: "sticker" }, t("Il più scelto", "Most popular")) : null,
+    h("strong", {}, p.code), h("b", {}, money(p.price)), h("span", { class: "small" }, p.pages + (p.pages === 1 ? t(" vignetta", " panel") : t(" pagine", " pages"))), h("span", { class: "small muted" }, t(p.label_it, p.label_en)),
+    h("a", { class: "btn sm" + (p.featured ? " ink" : ""), href: "configuratore.html?package=" + p.code }, t("Configura", "Configure")))));
+  $("#extras-table").replaceChildren(...pricing.extras.map((e) => h("tr", {}, h("td", {}, t(e.label_it, e.label_en)), h("td", {}, e.percent ? "+" + e.percent + "%" : (e.from ? t("da ", "from ") : "") + money(e.price) + (e.unit ? t(" cad.", " each") : "")))));
+}
+
+const ed = (o, id) => (o.editions || []).find((e) => e.id === id);
+function renderProducts() {
+  $$(".filters button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.col === col)));
+  $("#products").replaceChildren(...originals.map((o) => {
+    const eds = (o.editions || []).filter((e) => e.collection === col);
+    if (!eds.length) return null;
+    const sel = h("select", { "aria-label": t("Edizione", "Edition") }, eds.map((e) => h("option", { value: e.id }, t(e.label, e.label_en) + " — " + money(e.price_cents / 100))));
+    const add = h("button", { class: "btn sm", type: "button" }, t("Aggiungi", "Add"));
+    add.onclick = () => { cart.add(o.issue, sel.value); toast(t("Aggiunto: ", "Added: ") + o.title); };
+    return h("article", { class: "product" },
+      h("a", { href: "originals.html?issue=" + o.issue + (col === "graphic" ? "&collection=graphic" : "") }, col === "graphic" ? graphicCover(o, "") : h("img", { src: o.cover_web || o.cover_url, alt: o.title, loading: "lazy" })),
+      h("div", { class: "book-meta" }, "#" + String(o.issue).padStart(2, "0") + " · " + o.genre), h("strong", {}, o.title), sel, add);
+  }).filter(Boolean));
+}
+
+function renderCart() {
+  const items = cart.items.map((x) => { const o = originals.find((y) => y.issue === x.issue); const e = o && ed(o, x.edition); return o && e ? { ...x, o, e } : null; }).filter(Boolean);
+  const total = items.reduce((s, x) => s + x.e.price_cents * x.qty, 0) / 100;
+  $("#cart-lines").replaceChildren(...(items.length ? items.map((x) => {
+    const q = h("input", { type: "number", min: 0, max: 20, value: x.qty, "aria-label": t("Quantità", "Quantity") });
+    q.onchange = () => cart.setQty(x.issue, x.edition, Number(q.value));
+    return h("div", { class: "cart-line" }, h("img", { src: x.o.cover_web || x.o.cover_url, alt: "" }), h("div", { class: "small" }, h("strong", {}, x.o.title), h("div", { class: "muted" }, t(x.e.label, x.e.label_en) + " · " + money(x.e.price_cents / 100))), q);
+  }) : [h("p", { class: "small muted" }, t("Il carrello è vuoto.", "Your cart is empty."))]));
+  $("#cart-total").textContent = money(total);
+  $("#checkout").disabled = !items.length;
+  $("#cart-login").hidden = !!auth.user;
+  $("#pay-notice").textContent = t(pay?.notice_it || "Pagamento online non ancora attivo: lo studio conferma l'ordine e invia le istruzioni.", pay?.notice_en || "Online payment not active yet: the studio confirms the order and sends instructions.");
+  return items;
+}
+
+$("#checkout").onclick = async () => {
+  const items = renderCart(); $("#cart-err").textContent = "";
+  if (!items.length) return;
+  if (!$("#cart-terms").checked) { $("#cart-err").textContent = t("Accetta le condizioni di vendita.", "Please accept the terms of sale."); return; }
+  if (!auth.user) { location.href = "area-clienti.html?mode=register"; return; }
+  $("#checkout").disabled = true;
+  try {
+    const payload = items.map((x) => ({ issue: x.issue, title: x.o.title, edition: x.edition, edition_label: x.e.label, collection: x.e.collection, qty: x.qty, unit_price: x.e.price_cents / 100 }));
+    const total = Math.round(payload.reduce((s, x) => s + x.unit_price * x.qty, 0) * 100) / 100;
+    const r = await db.insert("shop_orders", { customer_id: auth.user.id, items: payload, total, status: "awaiting_payment" });
+    cart.clear();
+    toast(t("Ordine registrato! Riferimento ", "Order saved! Reference ") + String(r[0].id).slice(0, 8), "ok");
+    setTimeout(() => location.href = "area-clienti.html?tab=shop", 1200);
+  } catch (e) { $("#cart-err").textContent = e.status === 404 ? t("Shop non ancora attivato sul database (vedi docs/SETUP.md).", "Shop not yet enabled in the database.") : e.message; }
+  finally { $("#checkout").disabled = false; }
+};
+$$(".filters button").forEach((b) => b.onclick = () => { col = b.dataset.col; renderProducts(); });
+cart.onChange(renderCart); auth.onChange(renderCart);
+onLang(() => { renderPricing(); renderProducts(); renderCart(); });
+renderPricing(); renderProducts(); renderCart();
+</script>
+</body>
+</html>

@@ -156,6 +156,18 @@ export const storage = {
     const d = await raw(`/storage/v1/object/sign/${bucket}/${safe}`, { method: "POST", body: { expiresIn }, token: t });
     return BASE + "/storage/v1" + d.signedURL;
   },
+  // download autenticato (rispetta le policy RLS dello storage privato)
+  async blob(bucket, path) {
+    const t = await token();
+    if (!t) throw new ApiError("Sessione scaduta", 401);
+    if (path.split("/").some((p) => !p || p === "." || p === "..")) throw new ApiError("Percorso non valido", 400);
+    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 60000);
+    try {
+      const r = await fetch(`${BASE}/storage/v1/object/authenticated/${bucket}/${path.split("/").map(encodeURIComponent).join("/")}`, { headers: { apikey: KEY, Authorization: "Bearer " + t }, cache: "no-store", credentials: "omit", signal: ctl.signal });
+      if (!r.ok) throw new ApiError("File non disponibile (HTTP " + r.status + ")", r.status);
+      return await r.blob();
+    } finally { clearTimeout(timer); }
+  },
   async remove(bucket, paths) {
     const t = await token();
     return raw(`/storage/v1/object/${bucket}`, { method: "DELETE", body: { prefixes: paths }, token: t });

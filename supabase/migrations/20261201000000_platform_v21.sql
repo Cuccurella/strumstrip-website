@@ -152,6 +152,24 @@ create table if not exists public.shop_orders (
 );
 drop trigger if exists shop_orders_touch on public.shop_orders;
 create trigger shop_orders_touch before update on public.shop_orders for each row execute function public.ss_touch();
+-- Prezzi ricalcolati lato server dal catalogo: il totale inviato dal browser non è mai affidabile
+create or replace function public.ss_shop_price() returns trigger language plpgsql security definer set search_path = public as $$
+declare it jsonb; ed jsonb; tot numeric := 0; fixed jsonb := '[]'::jsonb; q int;
+begin
+  for it in select * from jsonb_array_elements(new.items) loop
+    q := greatest(1, least(20, coalesce((it->>'qty')::int, 1)));
+    select e into ed from public.originals o, jsonb_array_elements(o.editions) e
+      where o.issue = (it->>'issue')::int and o.published and e->>'id' = it->>'edition' limit 1;
+    if ed is null then raise exception 'Edizione non valida: % / %', it->>'issue', it->>'edition'; end if;
+    fixed := fixed || jsonb_build_object('issue', (it->>'issue')::int, 'title', (select title from public.originals where issue = (it->>'issue')::int),
+      'edition', ed->>'id', 'edition_label', ed->>'label', 'collection', ed->>'collection', 'qty', q, 'unit_price', round((ed->>'price_cents')::numeric / 100, 2));
+    tot := tot + q * (ed->>'price_cents')::numeric / 100;
+  end loop;
+  new.items := fixed; new.total := round(tot, 2);
+  return new;
+end $$;
+drop trigger if exists shop_orders_price on public.shop_orders;
+create trigger shop_orders_price before insert on public.shop_orders for each row execute function public.ss_shop_price();
 alter table public.shop_orders enable row level security;
 drop policy if exists "shop own read" on public.shop_orders;
 create policy "shop own read" on public.shop_orders for select using (customer_id = auth.uid() or public.strumstrip_is_admin());
@@ -307,8 +325,23 @@ create policy "ai admin insert" on public.ai_requests for insert with check (pub
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types) values
   ('public-media',     'public-media',     true,  10485760, array['image/jpeg','image/png','image/webp','image/svg+xml']),
   ('customer-uploads', 'customer-uploads', false, 10485760, array['image/jpeg','image/png','image/webp','image/heic']),
-  ('studio-assets',    'studio-assets',    false, 26214400, array['image/jpeg','image/png','image/webp','image/svg+xml','application/pdf','application/json'])
+  ('studio-assets',    'studio-assets',    false, 26214400, array['image/jpeg','image/png','image/webp','image/svg+xml','application/pdf','application/json']),
+  ('library',          'library',          false, 15728640, array['image/jpeg','image/png','image/webp','application/pdf'])
 on conflict (id) do nothing;
+
+-- library: pagine complete degli albi, cartella = numero d'uscita (es. library/6/page-001.webp).
+-- Lettura consentita solo a chi ha un accesso in library_access per quell'uscita; scrittura solo admin.
+drop policy if exists "library entitled read" on storage.objects;
+create policy "library entitled read" on storage.objects for select to authenticated
+  using (bucket_id = 'library' and (public.strumstrip_is_admin() or exists (
+    select 1 from public.library_access la
+    where la.customer_id = auth.uid() and la.issue::text = (storage.foldername(name))[1])));
+drop policy if exists "library admin write" on storage.objects;
+create policy "library admin write" on storage.objects for insert to authenticated with check (bucket_id = 'library' and public.strumstrip_is_admin());
+drop policy if exists "library admin update" on storage.objects;
+create policy "library admin update" on storage.objects for update to authenticated using (bucket_id = 'library' and public.strumstrip_is_admin());
+drop policy if exists "library admin delete" on storage.objects;
+create policy "library admin delete" on storage.objects for delete to authenticated using (bucket_id = 'library' and public.strumstrip_is_admin());
 
 -- public-media: lettura pubblica, scrittura solo admin
 drop policy if exists "public-media read" on storage.objects;

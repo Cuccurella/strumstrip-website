@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Digital Library — Strumstrip</title>
+<meta name="description" content="La Digital Library di Strumstrip: leggi online gli albi Strumstrip Originals e le anteprime gratuite.">
+<link rel="icon" href="assets/brand/strumstrip-logo.png">
+<link rel="stylesheet" href="css/strumstrip.css?v=21.0.0">
+<style>
+.lib-hero { background: linear-gradient(160deg, #13294b, var(--ink)); color: #fff; padding: clamp(50px, 8vw, 100px) 0 50px; }
+.lib-hero h1 { color: #fff; } .lib-hero .lead { color: #c9d6e8; } .lib-hero .eyebrow { color: var(--sun); }
+.shelves { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 26px 18px; }
+.slot { position: relative; text-align: left; background: none; border: 0; padding: 0; cursor: pointer; color: inherit; }
+.slot img { aspect-ratio: 2/3; width: 100%; object-fit: cover; border-radius: 3px 8px 8px 3px; box-shadow: 6px 10px 18px -8px #0b1f3a99; transition: transform .4s var(--ease), filter .3s; }
+.slot:hover img { transform: translateY(-6px) rotate(-1deg); }
+.slot.locked img { filter: grayscale(.65) brightness(.85); }
+.slot .lock { position: absolute; top: 8px; right: 8px; }
+.slot strong { display: block; font-size: 14px; margin-top: 8px; }
+#reader { max-width: min(1300px, 96vw); background: #14161c; color: #fff; }
+.r-bar { display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: #0b0d12; flex-wrap: wrap; }
+.r-bar strong { margin-right: auto; }
+.r-stage { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; gap: 8px; align-items: center; padding: 14px; }
+.r-pages { display: flex; justify-content: center; gap: 2px; min-height: 60vh; align-items: center; perspective: 1800px; }
+.r-pages img { max-height: 78vh; max-width: 100%; object-fit: contain; box-shadow: 0 10px 30px #0008; }
+.r-pages.two img { max-width: 49.8%; }
+.r-pages img.turn { animation: tp .45s var(--ease); transform-origin: left center; }
+@keyframes tp { from { transform: rotateY(-25deg); opacity: .4; } }
+.r-stage > button { background: #ffffff1a; color: #fff; border: 0; border-radius: 10px; height: 64px; font-size: 26px; cursor: pointer; }
+.r-stage > button:disabled { opacity: .25; }
+</style>
+</head>
+<body>
+<main id="main">
+  <section class="lib-hero">
+    <div class="wrap">
+      <p class="eyebrow">Strumstrip Digital Library</p>
+      <h1 style="font-size:clamp(38px,6vw,80px)" data-en="Your library, always with you.">La tua biblioteca, sempre con te.</h1>
+      <p class="lead" data-en="Read the Strumstrip Originals you own on any device, page by page or as a spread. Free previews are available to everyone.">Leggi gli Strumstrip Originals che possiedi su qualsiasi dispositivo, pagina singola o doppia pagina. Le anteprime gratuite sono aperte a tutti.</p>
+      <p id="lib-user" class="small" style="color:#c9d6e8"></p>
+    </div>
+  </section>
+  <section class="section tight">
+    <div class="wrap">
+      <h2 style="font-size:32px" data-en="My titles">I miei titoli</h2>
+      <div class="shelves" id="mine"></div>
+      <h2 style="font-size:32px;margin-top:50px" data-en="The whole collection">Tutta la collezione</h2>
+      <p class="muted" data-en="Titles with a free preview can be opened now. The others become readable when you buy them from the Shop.">I titoli con anteprima gratuita si aprono subito. Gli altri diventano leggibili dopo l'acquisto dallo Shop.</p>
+      <div class="shelves" id="all"></div>
+    </div>
+  </section>
+</main>
+<dialog id="reader" aria-labelledby="r-title">
+  <div class="r-bar"><strong id="r-title"></strong><span id="r-pos" aria-live="polite"></span><button class="btn sm" type="button" id="r-mode"></button><button class="btn sm" type="button" id="r-full" data-en="Full screen">Schermo intero</button><button class="btn sm" type="button" id="r-close" data-en="Close">Chiudi</button></div>
+  <div class="r-stage"><button type="button" id="r-prev" aria-label="Pagina precedente">‹</button><div class="r-pages" id="r-pages"></div><button type="button" id="r-next" aria-label="Pagina successiva">›</button></div>
+</dialog>
+<script type="module">
+import { initSite, $, h, t, onLang, toast } from "./js/site.js";
+import { getOriginals } from "./js/catalog.js";
+import { auth, db, storage, eq, missingTable } from "./js/sb.js";
+initSite();
+const { data: originals } = await getOriginals();
+const pad = (n) => String(n).padStart(2, "0");
+let owned = new Set();
+const blobUrls = [];
+
+async function previewPages(o) {
+  if (o.preview_pages?.length) return o.preview_pages;
+  try {
+    const base = `previews/originals-${pad(o.issue)}/`, r = await fetch(base + "manifest.json", { cache: "no-cache" });
+    if (!r.ok) return null; const m = await r.json();
+    return Array.isArray(m.pages) && m.pages.every((p) => /^page-[0-9]{2,3}\.(jpe?g|png|webp)$/.test(p)) ? m.pages.map((p) => base + p) : null;
+  } catch { return null; }
+}
+async function loadOwned() {
+  owned = new Set();
+  if (!auth.user) { $("#lib-user").innerHTML = ""; $("#lib-user").append(h("a", { href: "area-clienti.html", style: "color:var(--sun)" }, t("Accedi", "Sign in")), t(" per vedere i tuoi titoli.", " to see your titles.")); return; }
+  $("#lib-user").textContent = t("Biblioteca di ", "Library of ") + auth.user.email;
+  try { (await db.select("library_access", "select=issue&customer_id=" + eq(auth.user.id))).forEach((r) => owned.add(r.issue)); }
+  catch (e) { if (!missingTable(e)) toast(e.message, "err"); }
+}
+function slot(o, mineView) {
+  const has = owned.has(o.issue);
+  const b = h("button", { class: "slot" + (has || mineView ? "" : " locked"), type: "button", "aria-label": o.title },
+    h("img", { src: o.cover_web || o.cover_url, alt: "", loading: "lazy" }),
+    has ? h("span", { class: "tag ok lock" }, t("Tuo", "Yours")) : h("span", { class: "tag lock" }, "🔒"),
+    h("strong", {}, o.title), h("span", { class: "small muted" }, "#" + pad(o.issue)));
+  b.onclick = () => open(o, has);
+  return b;
+}
+async function open(o, has) {
+  if (has && o.library_pages?.length) {
+    toast(t("Apertura dell'albo…", "Opening issue…"));
+    try {
+      const pages = [];
+      for (const p of o.library_pages) { const u = URL.createObjectURL(await storage.blob("library", p)); blobUrls.push(u); pages.push(u); }
+      return reader(o.title, pages);
+    } catch (e) { return toast(t("Albo non disponibile: ", "Issue unavailable: ") + e.message, "err"); }
+  }
+  const prev = await previewPages(o);
+  if (prev) return reader(o.title + t(" · anteprima", " · preview"), prev);
+  if (has) return toast(t("L'albo completo sarà disponibile qui alla pubblicazione.", "The full issue will appear here when published."));
+  location.href = "originals.html?issue=" + o.issue;
+}
+function render() {
+  const mine = originals.filter((o) => owned.has(o.issue));
+  $("#mine").replaceChildren(...(mine.length ? mine.map((o) => slot(o, true)) : [h("p", { class: "muted" }, auth.user ? t("Non hai ancora titoli nella tua biblioteca.", "Your library is empty for now.") : t("Accedi per vedere i titoli acquistati.", "Sign in to see the titles you bought."))]));
+  $("#all").replaceChildren(...originals.map((o) => slot(o, false)));
+}
+// reader
+let rp = [], ri = 0, spread = !matchMedia("(max-width:760px)").matches;
+function draw(dir = 0) {
+  const n = spread && ri > 0 ? 2 : 1, end = Math.min(rp.length, ri + n), box = $("#r-pages");
+  box.classList.toggle("two", end - ri === 2);
+  box.replaceChildren(...rp.slice(ri, end).map((src, k) => h("img", { src, alt: t("Pagina ", "Page ") + (ri + k + 1), class: dir ? "turn" : "" })));
+  $("#r-pos").textContent = (ri + 1) + (end - ri > 1 ? "–" + end : "") + " / " + rp.length;
+  $("#r-prev").disabled = !ri; $("#r-next").disabled = end >= rp.length;
+  $("#r-mode").textContent = spread ? t("Pagina singola", "Single page") : t("Doppia pagina", "Spread");
+}
+function move(d) { if (d > 0) { const s = spread && ri > 0 ? 2 : 1; if (ri + s >= rp.length) return; ri += s; } else { if (!ri) return; ri = spread ? Math.max(0, ri - 2) : ri - 1; if (spread && ri > 0 && ri % 2 === 0) ri--; } draw(d); }
+function reader(title, pages) { rp = pages; ri = 0; $("#r-title").textContent = title; $("#reader").showModal(); draw(); }
+$("#r-prev").onclick = () => move(-1); $("#r-next").onclick = () => move(1);
+$("#r-mode").onclick = () => { spread = !spread; if (spread && ri > 0 && ri % 2 === 0) ri--; draw(); };
+$("#r-full").onclick = () => $("#reader").requestFullscreen?.().catch(() => {});
+$("#r-close").onclick = () => $("#reader").close();
+$("#reader").addEventListener("close", () => { blobUrls.splice(0).forEach(URL.revokeObjectURL); });
+$("#reader").addEventListener("keydown", (e) => { if (e.key === "ArrowRight") move(1); if (e.key === "ArrowLeft") move(-1); });
+let sx = null; $("#r-pages").addEventListener("touchstart", (e) => sx = e.touches[0].clientX, { passive: true });
+$("#r-pages").addEventListener("touchend", (e) => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) move(dx < 0 ? 1 : -1); sx = null; });
+
+auth.onChange(async () => { await loadOwned(); render(); });
+onLang(async () => { await loadOwned(); render(); });
+await loadOwned(); render();
+const deep = Number(new URLSearchParams(location.search).get("issue"));
+if (deep) { const o = originals.find((x) => x.issue === deep); if (o) open(o, owned.has(o.issue)); }
+</script>
+</body>
+</html>

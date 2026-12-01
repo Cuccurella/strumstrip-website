@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FAQ — Strumstrip</title>
+<meta name="description" content="Domande frequenti su fumetti personalizzati Strumstrip: prezzi, tempi, foto, revisioni, stampa e pagamenti.">
+<link rel="icon" href="assets/brand/strumstrip-logo.png">
+<link rel="stylesheet" href="css/strumstrip.css?v=21.0.0">
+<style></style>
+</head>
+<body>
+<main id="main">
+  <section class="wrap" style="padding:clamp(40px,7vw,90px) var(--gutter) 20px">
+    <p class="eyebrow" data-en="Help">Aiuto</p>
+    <h1 style="font-size:clamp(38px,6vw,78px)" data-en="Frequently asked questions.">Domande frequenti.</h1>
+    <p class="lead" data-en="Can’t find the answer? Write to us from the Contact page: Sketch answers (Strummy tries).">Non trovi la risposta? Scrivici dalla pagina Contatti: Sketch risponde (Strummy ci prova).</p>
+  </section>
+  <section class="wrap" style="padding-bottom:60px;max-width:900px"><div id="faq"></div>
+  <div class="row" style="margin-top:30px"><a class="btn" href="contatti.html" data-en="Contact us">Contattaci</a><a class="btn ghost" href="configuratore.html" data-en="Configure your comic">Configura il tuo fumetto</a></div></section>
+</main>
+<script type="module">
+import { initSite, $, h, t, onLang } from "./js/site.js";
+import { getSetting } from "./js/catalog.js";
+initSite();
+const DEFAULT = [
+ ["Quanto costa un fumetto personalizzato?", "How much does a custom comic cost?", "Il formato di riferimento STORY costa 50 € per 10 pagine. Gli altri formati e gli extra (pagine e personaggi aggiuntivi, copertina premium, poster, trailer, consegna prioritaria) sono indicati nel configuratore e nello Shop. Il prezzo finale viene confermato dallo studio prima del pagamento.", "The reference STORY format costs €50 for 10 pages. Other formats and extras are shown in the configurator and in the Shop. The final price is confirmed by the studio before payment."],
+ ["Come funziona l’ordine?", "How does ordering work?", "Configuri il fumetto e invii una richiesta di preventivo non vincolante. Lo studio la verifica, conferma prezzo e tempi e invia le istruzioni di pagamento. Dopo la conferma l’ordine entra in produzione e puoi seguirne l’avanzamento dall’Area clienti.", "You configure the comic and send a non-binding quote request. The studio checks it, confirms price and timing and sends payment instructions. After confirmation the order goes into production and you can follow it from your account."],
+ ["In quanto tempo ricevo il fumetto?", "How long does it take?", "I tempi dipendono dal formato e dal numero di revisioni: lo studio indica la data di consegna prevista al momento della conferma. Con l’extra Priorità la lavorazione viene anticipata.", "Timing depends on the format and revisions: the studio gives an expected delivery date when confirming. The Priority extra speeds up production."],
+ ["Come vengono trattate le mie foto?", "How are my photos handled?", "Le foto vengono caricate in uno spazio privato accessibile solo a te e allo staff dello studio, usate esclusivamente per realizzare il tuo fumetto e cancellabili su richiesta. Carica solo immagini che hai diritto di condividere, con il consenso delle persone ritratte.", "Photos are uploaded to a private space accessible only to you and the studio staff, used only to create your comic and deletable on request."],
+ ["Posso chiedere modifiche?", "Can I request changes?", "Sì. Durante la lavorazione vedi le anteprime protette nell’Area clienti e puoi inviare richieste di revisione indicando la pagina. Revisioni aggiuntive oltre a quelle incluse sono disponibili come extra.", "Yes. During production you see protected previews in your account and can send revision requests by page."],
+ ["Che cosa ricevo?", "What do I receive?", "Un PDF in alta risoluzione pronto per la stampa, scaricabile dall’Area clienti a ordine consegnato. La stampa fisica e la spedizione sono disponibili su preventivo.", "A high-resolution print-ready PDF, downloadable from your account once delivered. Physical print and shipping are quoted on request."],
+ ["Come si paga?", "How do I pay?", "Il pagamento online non è ancora attivo: dopo la conferma del preventivo lo studio ti invia le istruzioni. Nessun importo viene addebitato al momento della richiesta.", "Online payment is not active yet: after confirming the quote the studio sends you instructions. Nothing is charged when you send the request."],
+ ["Che cosa sono gli Strumstrip Originals?", "What are Strumstrip Originals?", "La linea editoriale originale dello studio: venti universi narrativi in due collezioni (Graphic e Illustrated), con edizioni digitali, cartacee, poster e cartoline. Gli albi acquistati si leggono nella Digital Library.", "The studio’s original editorial line: twenty narrative universes in two collections, with digital and print editions, posters and postcards. Purchased issues are read in the Digital Library."],
+ ["Usate l’intelligenza artificiale?", "Do you use artificial intelligence?", "Lo studio può usare strumenti digitali e di intelligenza artificiale come supporto alla produzione (per esempio bozze, layout e controllo di coerenza), sempre sotto la direzione creativa e la revisione dello staff. Le tue foto non vengono usate per addestrare modelli.", "The studio may use digital and AI tools to support production, always under the creative direction and review of the staff. Your photos are not used to train models."],
+];
+const { data } = await getSetting("faq", null);
+const items = Array.isArray(data) && data.length ? data.map((x) => [x.q_it, x.q_en, x.a_it, x.a_en]) : DEFAULT;
+const render = () => $("#faq").replaceChildren(...items.map(([q, qe, a, ae], i) => h("details", { class: "panel flat", style: "margin-bottom:12px", open: i === 0 }, h("summary", { style: "font-weight:700;font-size:18px;cursor:pointer" }, t(q, qe)), h("p", { style: "margin:12px 0 0" }, t(a, ae)))));
+render(); onLang(render);
+</script>
+</body>
+</html>
