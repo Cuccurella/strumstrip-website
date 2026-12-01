@@ -518,7 +518,7 @@ VIEWS.lab = async () => {
 };
 
 // ================================================================ COMIC LAYOUT
-function creativeUrl(extra = {}) { const p = new URLSearchParams({ ...(project ? { project: project.id } : {}), ...extra }); return "creative-studio.html" + (p.size ? "?" + p : ""); }
+function creativeUrl(extra = {}) { const p = new URLSearchParams({ ...(project ? { project: project.id } : {}), ...(S.mode === "local" && !auth.user ? { local: "1" } : {}), ...extra }); return "creative-studio.html" + (p.size ? "?" + p : ""); }
 async function openInCreative(pg, pi) {
   await save();
   open(creativeUrl(pg.studio_page_id ? { page: pg.studio_page_id } : { new: "1", script_page: pg.id, page_number: String(pi + 1) }), "_blank");

@@ -230,7 +230,7 @@
   </section>
 </main>
 <script type="module">
-import { initSite, $, h, t, onLang, money } from "./js/site.js";
+import { initSite, $, h, t, onLang, money, esc } from "./js/site.js";
 import { getStyles, getOriginals, getPricing, getSetting } from "./js/catalog.js";
 initSite();
 
@@ -244,7 +244,8 @@ const [{ data: styles }, { data: originals }, { data: pricing }, { data: home }]
 
 // Testi della home gestiti da admin (se presenti)
 if (home) {
-  const set = (id, it, en) => { const el = $(id); if (el && it) { el.dataset.it = it; el.dataset.en = en || it; el.innerHTML = t(el.dataset.it, el.dataset.en); } };
+  // testi admin: sempre trattati come testo semplice (escape), mai come HTML
+  const set = (id, it, en) => { const el = $(id); if (el && it) { el.dataset.it = esc(it); el.dataset.en = esc(en || it); el.innerHTML = t(el.dataset.it, el.dataset.en); } };
   set("#hero-sub", home.hero_sub_it, home.hero_sub_en);
 }
 const base = pricing.packages.find((p) => p.code === pricing.base?.code) || pricing.packages.find((p) => p.featured);

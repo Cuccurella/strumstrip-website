@@ -1,0 +1,66 @@
+/* Creative Studio — editor di tavole */
+body.cs { background: #2a2d34; color: var(--ink); overflow: hidden; }
+.cs-shell { display: grid; grid-template-rows: auto minmax(0, 1fr); height: 100dvh; }
+.cs-top { display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: var(--paper); border-bottom: 2px solid var(--ink); flex-wrap: wrap; z-index: 5; }
+.cs-top #page-title { width: 220px; font-weight: 700; padding: 7px 10px; }
+.cs-top select { width: auto; padding: 7px 8px; }
+.cs-group { display: inline-flex; border: 1.5px solid var(--ink); border-radius: 10px; overflow: hidden; }
+.tb { border: 0; background: var(--card); padding: 6px 10px; cursor: pointer; font-weight: 700; min-width: 34px; }
+.tb + .tb { border-left: 1px solid var(--line); }
+.tb:hover { background: var(--sun-2); }
+.tb:disabled { opacity: .35; cursor: default; }
+.cs-top .save-state { margin-left: auto; }
+.menu-wrap { position: relative; }
+.menu { position: absolute; right: 0; top: calc(100% + 6px); background: var(--card); border: 2px solid var(--ink); border-radius: 12px; box-shadow: var(--shadow-ink); display: grid; min-width: 240px; padding: 6px; z-index: 20; }
+.menu button { text-align: left; border: 0; background: none; padding: 9px 10px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+.menu button:hover { background: var(--sun-2); }
+.cs-body { display: grid; grid-template-columns: 74px 270px minmax(0, 1fr) 290px; min-height: 0; position: relative; }
+.cs-tools { background: var(--ink); display: flex; flex-direction: column; gap: 4px; padding: 8px 6px; overflow: auto; }
+.tool { border: 0; background: transparent; color: #fff; border-radius: 10px; padding: 8px 2px 6px; cursor: pointer; font-size: 18px; font-weight: 800; display: grid; justify-items: center; gap: 2px; font-family: var(--f-display); margin: 0; }
+.tool span { font-family: var(--f-body); font-size: 10px; font-weight: 600; opacity: .8; }
+.tool:hover { background: #ffffff1a; }
+.tool[aria-pressed="true"] { background: var(--sun); color: var(--ink); }
+.cs-left, .cs-right { background: var(--paper); overflow: auto; min-height: 0; }
+.cs-left { border-right: 2px solid var(--ink); }
+.cs-right { border-left: 2px solid var(--ink); padding: 12px; }
+.seg { display: flex; flex-wrap: wrap; gap: 4px; padding: 10px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--paper); z-index: 2; }
+.seg button { border: 1.5px solid var(--ink); background: var(--card); border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 700; cursor: pointer; }
+.seg button[aria-selected="true"] { background: var(--ink); color: #fff; }
+.left-body { padding: 10px; display: grid; gap: 10px; }
+.tpl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.tpl { aspect-ratio: 210/297; background: #fff; border: 2px solid var(--ink); border-radius: 6px; cursor: pointer; padding: 5px; display: grid; gap: 3px; }
+.tpl:hover { box-shadow: 3px 3px 0 var(--ink); transform: translate(-1px, -1px); }
+.tpl i { background: #d8dee8; border: 1.5px solid var(--ink); border-radius: 2px; display: block; }
+.thumb-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.thumb-grid button { border: 2px solid var(--ink); border-radius: 8px; padding: 0; overflow: hidden; background: #fff; cursor: copy; text-align: left; }
+.thumb-grid img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+.thumb-grid span { display: block; font-size: 11px; padding: 3px 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.layer { display: grid; grid-template-columns: 1fr auto; gap: 6px; align-items: center; padding: 6px 8px; border: 1.5px solid var(--line); border-radius: 8px; background: var(--card); cursor: pointer; font-size: 13px; }
+.layer.sel { border-color: var(--ink); background: var(--sun-2); }
+.layer .la { display: flex; gap: 2px; }
+.layer .la button { border: 0; background: none; cursor: pointer; font-size: 13px; padding: 2px 4px; border-radius: 4px; }
+.layer .la button:hover { background: #0001; }
+.cs-stage { position: relative; min-width: 0; min-height: 0; overflow: hidden; background: #3a3e47 radial-gradient(#ffffff10 1px, transparent 1px) 0 0 / 22px 22px; }
+.cs-stage .canvas-container { position: absolute !important; inset: 0; }
+.drop-hint { position: absolute; inset: 20px; border: 4px dashed var(--sun); border-radius: 20px; display: grid; place-items: center; color: #fff; font-size: 24px; font-weight: 800; background: #0006; pointer-events: none; }
+#props h3 { font-size: 16px; margin: 4px 0 8px; }
+#props .grp { border-top: 1px solid var(--line); padding-top: 8px; margin-top: 10px; }
+#props label { margin: 8px 0 3px; font-size: 12px; }
+#props input:not([type=color]):not([type=checkbox]):not([type=range]), #props select, #props textarea { padding: 6px 8px; font-size: 13px; }
+#props input[type=range] { width: 100%; accent-color: var(--ink); }
+#props input[type=color] { width: 100%; height: 32px; border: 1.5px solid var(--ink); border-radius: 8px; padding: 1px; background: #fff; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.btn-row button { border: 1.5px solid var(--ink); background: var(--card); border-radius: 8px; padding: 5px 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
+.btn-row button:hover { background: var(--sun-2); }
+.panels-toggle { display: none; }
+@media (max-width: 1180px) { .cs-body { grid-template-columns: 64px 230px minmax(0, 1fr) 250px; } }
+@media (max-width: 960px) {
+  .cs-body { grid-template-columns: 58px minmax(0, 1fr); }
+  .cs-left, .cs-right { position: absolute; top: 0; bottom: 0; width: min(300px, 86vw); z-index: 15; transform: translateX(-110%); transition: transform .3s var(--ease); box-shadow: 10px 0 40px #0006; }
+  .cs-left { left: 58px; } .cs-right { right: 0; left: auto; transform: translateX(110%); }
+  body.show-left .cs-left, body.show-right .cs-right { transform: none; }
+  .panels-toggle { display: inline-flex; }
+  .cs-top #page-title { width: 140px; }
+}
+@media (max-width: 560px) { .cs-top .cs-group:first-of-type, #format { display: none; } .tool span { display: none; } .cs-body { grid-template-columns: 46px minmax(0, 1fr); } .cs-left { left: 46px; } }
