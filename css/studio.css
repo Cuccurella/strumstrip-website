@@ -1,0 +1,46 @@
+/* Strumstrip — stili condivisi delle app interne (Admin, Studio Folio, Creative Studio) */
+body.app { background: var(--paper); min-height: 100dvh; }
+.gate { min-height: 100dvh; display: grid; place-items: center; padding: 20px; background: radial-gradient(circle at 70% 20%, #1d4e89, var(--ink) 60%); }
+.gate-card { width: min(420px, 100%); }
+.shell { display: grid; grid-template-columns: 240px minmax(0, 1fr); min-height: 100dvh; }
+.side { background: var(--ink); color: #dfe7f3; padding: 18px 14px; position: sticky; top: 0; height: 100dvh; overflow: auto; display: flex; flex-direction: column; gap: 14px; }
+.side nav { display: grid; gap: 2px; }
+.side nav button { text-align: left; background: transparent; border: 0; color: #dfe7f3; padding: 9px 12px; border-radius: 10px; font-weight: 600; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.side nav button:hover { background: #ffffff14; }
+.side nav button[aria-current="page"] { background: var(--sun); color: var(--ink); }
+.side nav .grp { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #8fa3c0; margin: 12px 12px 4px; }
+.side nav .count { background: var(--red); color: #fff; border-radius: 999px; font-size: 11px; padding: 1px 7px; }
+.side-foot { margin-top: auto; display: grid; gap: 8px; }
+.main { min-width: 0; }
+.topbar { display: flex; align-items: center; gap: 14px; padding: 16px clamp(16px, 3vw, 30px); border-bottom: 1px solid var(--line); background: var(--card); position: sticky; top: 0; z-index: 10; }
+.topbar h1 { font-size: 24px; margin: 0; margin-right: auto; }
+.view { padding: clamp(16px, 3vw, 30px); }
+.menu-toggle { display: none; }
+@media (max-width: 900px) {
+  .shell { grid-template-columns: 1fr; }
+  .side { position: fixed; inset: 0 auto 0 0; width: 260px; z-index: 60; transform: translateX(-105%); transition: transform .3s var(--ease); }
+  body.side-open .side { transform: none; box-shadow: 20px 0 60px #0006; }
+  .menu-toggle { display: inline-flex; }
+}
+.kpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; margin-bottom: 24px; }
+.kpi { padding: 16px 18px; }
+.kpi span { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
+.kpi b { display: block; font-family: var(--f-display); font-size: 34px; line-height: 1.1; margin-top: 4px; }
+.toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; }
+.toolbar input, .toolbar select { width: auto; min-width: 180px; padding: 9px 12px; }
+.rec { display: grid; gap: 12px; }
+.rec-row { padding: 14px 16px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: start; }
+.rec-row h3 { font-size: 17px; margin: 0 0 4px; }
+.rec-actions { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
+.form-grid .full { grid-column: 1 / -1; }
+@media (max-width: 700px) { .form-grid { grid-template-columns: 1fr; } .rec-row { grid-template-columns: 1fr; } .rec-actions { justify-content: flex-start; } }
+.editor-dialog { max-width: min(880px, 96vw); }
+.editor-dialog form { padding: 24px; }
+.editor-dialog .foot { display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px; position: sticky; bottom: -24px; background: var(--card); padding: 12px 0; }
+pre.brief { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--paper); padding: 12px; border-radius: 10px; font-size: 13px; max-height: 320px; overflow: auto; }
+.thumbs-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.thumbs-row img { width: 90px; height: 90px; object-fit: cover; border-radius: 8px; border: 2px solid var(--ink); }
+.cover-mini { width: 54px; aspect-ratio: 2/3; object-fit: cover; border-radius: 3px; float: left; margin-right: 12px; }
+.json-editor { font-family: ui-monospace, Menlo, monospace; font-size: 13px; min-height: 220px; }
+.chip-input { display: flex; flex-wrap: wrap; gap: 6px; }

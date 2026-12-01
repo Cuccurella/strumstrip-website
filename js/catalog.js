@@ -22,6 +22,8 @@ export const DEFAULT_PRICING = {
     { id: "rush", label_it: "Consegna prioritaria (+30%)", label_en: "Priority delivery (+30%)", percent: 30, unit: false },
   ],
   print_on_quote: true,
+  notes_it: "Prezzo di riferimento: 50 € per un fumetto di 10 pagine. Stampa e spedizione su preventivo.",
+  notes_en: "Reference price: €50 for a 10-page comic. Printing and shipping quoted separately.",
 };
 
 let staticCatalog = null;
