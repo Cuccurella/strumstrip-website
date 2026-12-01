@@ -19,8 +19,8 @@ const { chromium, devices } = require('playwright'); const mock = require('./moc
   await p.fill('#a-email', 'cliente@test.it'); await p.fill('#a-pass', 'password123'); await p.click('#auth-go'); await p.waitForTimeout(300);
   await p.click('#submit'); await p.waitForTimeout(800);
   console.log('ref', await p.textContent('#ref'));
-  const q = m.tables.quotes?.[0]; console.log(JSON.stringify({ title: q.title, package: q.package, pages: q.pages, price: q.price, status: q.status, keys: Object.keys(q.project_brief), photos: q.project_brief.photos }));
-  console.log('uploads', m.log.filter(l => l.path.includes('customer-uploads')).map(l => l.path));
+  const q = m.tables.quotes?.[0]; console.log(JSON.stringify({ title: q.title, package: q.package, pages: q.pages, price: q.price, status: q.status, keys: Object.keys(q.project_brief), photos: q.project_brief['Foto di riferimento'] }));
+  console.log('uploads', m.log.filter(l => l.path.includes('strumstrip-references')).map(l => l.path), 'refs', JSON.stringify(m.tables.project_references));
   await p.screenshot({ path: require('path').join(require('os').tmpdir(), 'ss-cfg-done.png') });
   const mp = await (await b.newContext({ ...devices['iPhone 13'] })).newPage(); mock(mp, {});
   await mp.goto('http://localhost:8080/configuratore.html', { waitUntil: 'networkidle' }); await mp.screenshot({ path: require('path').join(require('os').tmpdir(), 'ss-cfg-m.png'), fullPage: true });

@@ -1,6 +1,8 @@
 -- =====================================================================
 -- Strumstrip Platform 21 — migrazione additiva
 -- Esegui in Supabase → SQL Editor (progetto tgihxngsxcxnqlkhtvri).
+-- Applicata al progetto il 2026-12-01 tramite connettore Supabase (migrazioni platform_v21,
+-- seed_catalog_v21, v21_revoke_trigger_functions). Questo file è identico a quanto applicato.
 -- NON modifica le tabelle esistenti (profiles, quotes, orders, comics,
 -- characters, panels, revisions, deliveries, payments): aggiunge solo
 -- nuove tabelle, policy RLS, bucket di storage e funzioni di supporto.
@@ -11,7 +13,7 @@
 create extension if not exists pgcrypto;
 
 -- ---------- helper: updated_at ----------
-create or replace function public.ss_touch() returns trigger language plpgsql as $$
+create or replace function public.ss_touch() returns trigger language plpgsql set search_path = public as $$
 begin new.updated_at = now(); return new; end $$;
 
 -- =====================================================================
@@ -209,7 +211,7 @@ create table if not exists public.notifications (
 );
 alter table public.notifications enable row level security;
 drop policy if exists "notif own read" on public.notifications;
-create policy "notif own read" on public.notifications for select using (user_id = auth.uid() or (user_id is null and public.strumstrip_is_admin()) or public.strumstrip_is_admin());
+create policy "notif own read" on public.notifications for select using (user_id = auth.uid() or public.strumstrip_is_admin());
 drop policy if exists "notif own mark" on public.notifications;
 create policy "notif own mark" on public.notifications for update using (user_id = auth.uid() or public.strumstrip_is_admin());
 drop policy if exists "notif admin insert" on public.notifications;
@@ -222,7 +224,7 @@ create policy "notif admin delete" on public.notifications for delete using (pub
 -- =====================================================================
 create table if not exists public.studio_projects (
   id uuid primary key default gen_random_uuid(),
-  owner_id uuid not null default auth.uid() references auth.users(id) on delete set null,
+  owner_id uuid default auth.uid() references auth.users(id) on delete set null,
   title text not null check (char_length(title) between 1 and 200),
   kind text not null default 'custom' check (kind in ('custom','original','internal')),
   order_id uuid,          -- collegamento facoltativo a public.orders.id
@@ -324,7 +326,6 @@ create policy "ai admin insert" on public.ai_requests for insert with check (pub
 -- =====================================================================
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types) values
   ('public-media',     'public-media',     true,  10485760, array['image/jpeg','image/png','image/webp','image/svg+xml']),
-  ('customer-uploads', 'customer-uploads', false, 10485760, array['image/jpeg','image/png','image/webp','image/heic']),
   ('studio-assets',    'studio-assets',    false, 26214400, array['image/jpeg','image/png','image/webp','image/svg+xml','application/pdf','application/json']),
   ('library',          'library',          false, 15728640, array['image/jpeg','image/png','image/webp','application/pdf'])
 on conflict (id) do nothing;
@@ -353,22 +354,22 @@ create policy "public-media admin update" on storage.objects for update using (b
 drop policy if exists "public-media admin delete" on storage.objects;
 create policy "public-media admin delete" on storage.objects for delete using (bucket_id = 'public-media' and public.strumstrip_is_admin());
 
--- customer-uploads: ogni cliente solo nella propria cartella {uid}/…; admin legge tutto
-drop policy if exists "uploads own insert" on storage.objects;
-create policy "uploads own insert" on storage.objects for insert to authenticated
-  with check (bucket_id = 'customer-uploads' and (storage.foldername(name))[1] = auth.uid()::text);
-drop policy if exists "uploads own read" on storage.objects;
-create policy "uploads own read" on storage.objects for select to authenticated
-  using (bucket_id = 'customer-uploads' and ((storage.foldername(name))[1] = auth.uid()::text or public.strumstrip_is_admin()));
-drop policy if exists "uploads own delete" on storage.objects;
-create policy "uploads own delete" on storage.objects for delete to authenticated
-  using (bucket_id = 'customer-uploads' and ((storage.foldername(name))[1] = auth.uid()::text or public.strumstrip_is_admin()));
+-- Foto di riferimento dei clienti: si usa il sistema già esistente nel progetto
+-- (bucket strumstrip-references + tabella project_references, policy v21_reference_*), non duplicato qui.
 
 -- studio-assets: solo staff
 drop policy if exists "studio-assets admin" on storage.objects;
 create policy "studio-assets admin" on storage.objects for all to authenticated
   using (bucket_id = 'studio-assets' and public.strumstrip_is_admin())
   with check (bucket_id = 'studio-assets' and public.strumstrip_is_admin());
+
+-- =====================================================================
+-- 9b. Profili: il cliente può creare e aggiornare solo il proprio profilo (nome)
+-- =====================================================================
+drop policy if exists "v21_own_profile_insert" on public.profiles;
+create policy "v21_own_profile_insert" on public.profiles for insert to authenticated with check (id = (select auth.uid()));
+drop policy if exists "v21_own_profile_update" on public.profiles;
+create policy "v21_own_profile_update" on public.profiles for update to authenticated using (id = (select auth.uid())) with check (id = (select auth.uid()));
 
 -- =====================================================================
 -- 10. Statistiche admin (una sola chiamata)
@@ -391,7 +392,13 @@ begin
   ) into r;
   return r;
 end $$;
+revoke execute on function public.strumstrip_admin_stats() from public, anon;
 grant execute on function public.strumstrip_admin_stats() to authenticated;
+
+-- Le funzioni dei trigger non devono essere richiamabili via API
+revoke execute on function public.ss_shop_price() from public, anon, authenticated;
+revoke execute on function public.ss_version_project() from public, anon, authenticated;
+revoke execute on function public.ss_touch() from public, anon, authenticated;
 
 -- =====================================================================
 -- 11. Verifica RLS delle tabelle esistenti (sola lettura: esegui e controlla

@@ -230,13 +230,14 @@ function importProject() {
 // ================================================================ COMMESSE
 VIEWS.orders = async () => {
   if (S.mode === "local") return [head("Commesse", "Gli ordini dei clienti arrivano dal database Supabase."), h("p", { class: "notice" }, "In modalità locale le commesse non sono disponibili. Accedi con un account staff per vedere ordini e preventivi.")];
-  const [orders, quotes, projects] = await Promise.all([db.select("orders", "select=id,customer_id,title,package,pages,completed_pages,price,status,delivery_date,project_brief,created_at&order=created_at.desc&limit=200"), db.select("quotes", "select=id,title,status,price,created_at&status=eq.pending&order=created_at.desc&limit=50"), S.listProjects()]);
+  const [orders, quotes, projects] = await Promise.all([db.select("orders", "select=id,customer_id,title,package,pages,completed_pages,price,status,delivery_date,project_brief,source_quote_id,created_at&order=created_at.desc&limit=200"), db.select("quotes", "select=id,title,status,price,created_at&status=eq.pending&order=created_at.desc&limit=50"), S.listProjects()]);
   const rows = orders.map((o) => {
     const p = projects.find((x) => x.order_id === o.id);
     return h("tr", {}, h("td", {}, h("strong", {}, o.title), h("div", { class: "small muted" }, `${o.package} · ${o.pages} pag. · ${money(o.price)}`)), h("td", {}, o.status), h("td", {}, `${o.completed_pages || 0}/${o.pages}`), h("td", {}, o.delivery_date ? date(o.delivery_date) : "—"),
       h("td", {}, p ? btn("Apri progetto", () => { location.hash = "project=" + p.id; }, "btn sm") : btn("Crea progetto", async () => {
         const b = o.project_brief || {}, data = S.emptyData();
-        Object.assign(data.brief, { synopsis: b["Storia e dialoghi"] || "", genre: b["Genere"] || "", style: b["Stile"] || "", setting: b["Ambientazione"] || "", tone: b["Tono"] || "", target_pages: o.pages, characters_text: b["Descrizione personaggi"] || "", photos: b.photos || [] });
+        Object.assign(data.brief, { synopsis: b["Storia e dialoghi"] || "", genre: b["Genere"] || "", style: b["Stile"] || "", setting: b["Ambientazione"] || "", tone: b["Tono"] || "", target_pages: o.pages, characters_text: b["Descrizione personaggi"] || "", photos: [] });
+        if (o.source_quote_id) { try { data.brief.photos = (await db.select("project_references", "select=file_path&quote_id=" + eq(o.source_quote_id))).map((x) => x.file_path); } catch {} }
         data.client = { order_id: o.id, customer_id: o.customer_id, package: o.package, pages: o.pages, title: o.title };
         data.script.pages = Array.from({ length: o.pages }, (_, i) => ({ id: uid(), title: "Pagina " + (i + 1), notes: "", panels: Array.from({ length: 4 }, () => ({ id: uid(), shot: "Campo medio", action: "", dialogues: [], notes: "", image: null, composition: "" })) }));
         const np = await S.createProject({ title: o.title, kind: "custom", order_id: o.id, data });
@@ -252,7 +253,7 @@ VIEWS.orders = async () => {
 VIEWS.brief = async () => {
   const b = D().brief, c = D().client || {};
   const photos = h("div", { class: "thumbs-row" });
-  (b.photos || []).forEach((p) => S.refUrl({ bucket: "customer-uploads", path: p }).then((u) => photos.append(h("a", { href: u, target: "_blank", rel: "noopener" }, h("img", { src: u, alt: "Foto cliente" })))).catch(() => photos.append(h("span", { class: "small muted" }, "Foto non accessibile: " + p.split("/").pop()))));
+  (b.photos || []).forEach((p) => S.refUrl({ bucket: "strumstrip-references", path: p }).then((u) => photos.append(h("a", { href: u, target: "_blank", rel: "noopener" }, h("img", { src: u, alt: "Foto cliente" })))).catch(() => photos.append(h("span", { class: "small muted" }, "Foto non accessibile: " + p.split("/").pop()))));
   return [head("Brief del progetto", "La base condivisa da tutte le sezioni e dall'AI Copilot."),
     c.order_id ? h("div", { class: "notice info", style: "margin-bottom:16px" }, `Commessa cliente · ordine ${String(c.order_id).slice(0, 8)} · ${c.package || ""} · ${c.pages || "?"} pagine `, h("a", { href: "admin.html#orders" }, "apri nell'Admin")) : null,
     h("div", { class: "form-grid" },

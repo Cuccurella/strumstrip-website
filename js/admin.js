@@ -116,16 +116,16 @@ async function dashboard() {
 // ---------------- PREVENTIVI ----------------
 async function quotes() {
   const rows = await db.select("quotes", "select=id,customer_id,title,package,pages,price,status,project_brief,created_at&order=created_at.desc&limit=200");
-  const profiles = await safe(db.select("profiles", "select=id,full_name&limit=1000"));
+  const [profiles, refs] = await Promise.all([safe(db.select("profiles", "select=id,full_name&limit=1000")), safe(db.select("project_references", "select=quote_id,file_path,original_name,character_name&limit=5000"))]);
   const name = (id) => profiles.find((p) => p.id === id)?.full_name || String(id).slice(0, 8);
   const list = h("div", { class: "rec" });
   let filter = "pending", q = "";
   const draw = () => list.replaceChildren(...rows.filter((r) => (!filter || r.status === filter) && (!q || JSON.stringify(r).toLowerCase().includes(q))).map((r) => {
-    const photos = Array.isArray(r.project_brief?.photos) ? r.project_brief.photos : [];
+    const photos = refs.filter((x) => x.quote_id === r.id).map((x) => x.file_path);
     const det = h("details", {}, h("summary", { class: "small" }, "Brief completo, storia e foto (" + photos.length + ")"),
       h("pre", { class: "brief" }, Object.entries(r.project_brief || {}).filter(([k]) => !["extras", "photos"].includes(k)).map(([k, v]) => `${k}: ${typeof v === "string" ? v : JSON.stringify(v)}`).join("\n\n")),
       photos.length ? h("div", { class: "thumbs-row" }) : null);
-    det.addEventListener("toggle", () => { const row = det.querySelector(".thumbs-row"); if (det.open && row && !row.childElementCount) photos.forEach((p) => storage.blob("customer-uploads", p).then((b) => { const u = URL.createObjectURL(b); row.append(h("a", { href: u, target: "_blank", rel: "noopener" }, h("img", { src: u, alt: p.split("/").pop() }))); }).catch(() => row.append(h("span", { class: "small muted" }, "Foto non accessibile")))); }, { once: false });
+    det.addEventListener("toggle", () => { const row = det.querySelector(".thumbs-row"); if (det.open && row && !row.childElementCount) photos.forEach((p) => storage.blob("strumstrip-references", p).then((b) => { const u = URL.createObjectURL(b); row.append(h("a", { href: u, target: "_blank", rel: "noopener" }, h("img", { src: u, alt: p.split("/").pop() }))); }).catch(() => row.append(h("span", { class: "small muted" }, "Foto non accessibile")))); }, { once: false });
     return h("article", { class: "panel flat rec-row" },
       h("div", {}, h("h3", {}, r.title), h("p", { class: "small muted", style: "margin:0" }, `${date(r.created_at)} · ${name(r.customer_id)} · ${r.package} · ${r.pages} pag. · ${money(r.price)}`), h("span", { class: "tag " + (r.status === "pending" ? "warn" : r.status === "accepted" ? "ok" : "") }, r.status), det),
       h("div", { class: "rec-actions" },
@@ -138,6 +138,7 @@ async function quotes() {
   draw();
   return [h("div", { class: "toolbar" }, sel, search("Cerca titolo, storia, cliente…", (v) => { q = v; draw(); })), list];
 }
+const quotePhotos = async (quoteId) => quoteId ? (await safe(db.select("project_references", "select=file_path&quote_id=" + eq(quoteId)))).map((x) => x.file_path) : [];
 // Conversione preventivo → ordine: stessa logica di admin-cloud.html (testata), più notifica e progetto Folio
 async function acceptQuote(v) {
   if (!confirm(`Creare l'ordine per "${v.title}" a ${money(v.price)}?`)) return;
@@ -148,7 +149,7 @@ async function acceptQuote(v) {
   await safe(db.insert("notifications", { user_id: v.customer_id, title: "Preventivo accettato: " + v.title, body: "Il tuo fumetto è entrato in produzione. Segui l'avanzamento dall'Area clienti.", link: "area-clienti.html" }), null);
   if (confirm("Ordine creato. Vuoi aprire anche un progetto in Studio Folio collegato all'ordine?")) {
     const b = v.project_brief || {};
-    const proj = await safe(db.insert("studio_projects", { title: v.title, kind: "custom", order_id: order.id, status: "concept", data: { client: { order_id: order.id, customer_id: v.customer_id, package: v.package, pages: v.pages }, brief: { logline: "", synopsis: b["Storia e dialoghi"] || "", genre: b["Genere"] || "", style: b["Stile"] || "", setting: b["Ambientazione"] || "", tone: b["Tono"] || "", characters_text: b["Descrizione personaggi"] || "", photos: b.photos || [] } } }), null);
+    const proj = await safe(db.insert("studio_projects", { title: v.title, kind: "custom", order_id: order.id, status: "concept", data: { client: { order_id: order.id, customer_id: v.customer_id, package: v.package, pages: v.pages }, brief: { logline: "", synopsis: b["Storia e dialoghi"] || "", genre: b["Genere"] || "", style: b["Stile"] || "", setting: b["Ambientazione"] || "", tone: b["Tono"] || "", characters_text: b["Descrizione personaggi"] || "", photos: await quotePhotos(v.id) } } }), null);
     if (proj?.[0]) location.href = "folio.html#project=" + proj[0].id;
   }
   render();
@@ -176,7 +177,7 @@ async function orders() {
         h("div", { class: "bar", style: "height:8px;border-radius:4px;background:var(--paper-2);overflow:hidden" }, h("span", { style: `display:block;height:100%;background:var(--sun);width:${r.pages ? Math.min(100, (r.completed_pages || 0) / r.pages * 100) : 0}%` }))),
       h("div", { class: "rec-actions" }, statusSel,
         h("button", { class: "btn sm ghost", onclick: () => editor("Lavorazione ordine", [{ key: "title", label: "Titolo", required: true }, { key: "completed_pages", label: "Tavole completate", type: "number", min: 0 }, { key: "pages", label: "Pagine totali", type: "number", min: 1 }, { key: "delivery_date", label: "Data di consegna prevista", type: "date" }, { key: "price", label: "Prezzo (€)", type: "number", step: "0.01" }], r, (v) => db.update("orders", "id=" + eq(r.id), v)) }, "Modifica"),
-        proj ? h("a", { class: "btn sm", href: "folio.html#project=" + proj.id }, "Apri in Folio") : h("button", { class: "btn sm", onclick: async () => { const b = r.project_brief || {}; const p = await db.insert("studio_projects", { title: r.title, kind: "custom", order_id: r.id, data: { client: { order_id: r.id, customer_id: r.customer_id, package: r.package, pages: r.pages }, brief: { synopsis: b["Storia e dialoghi"] || "", genre: b["Genere"] || "", style: b["Stile"] || "", setting: b["Ambientazione"] || "", tone: b["Tono"] || "", characters_text: b["Descrizione personaggi"] || "", photos: b.photos || [] } } }); location.href = "folio.html#project=" + p[0].id; } }, "Crea progetto Folio"),
+        proj ? h("a", { class: "btn sm", href: "folio.html#project=" + proj.id }, "Apri in Folio") : h("button", { class: "btn sm", onclick: async () => { const b = r.project_brief || {}; const p = await db.insert("studio_projects", { title: r.title, kind: "custom", order_id: r.id, data: { client: { order_id: r.id, customer_id: r.customer_id, package: r.package, pages: r.pages }, brief: { synopsis: b["Storia e dialoghi"] || "", genre: b["Genere"] || "", style: b["Stile"] || "", setting: b["Ambientazione"] || "", tone: b["Tono"] || "", characters_text: b["Descrizione personaggi"] || "", photos: await quotePhotos(r.source_quote_id) } } }); location.href = "folio.html#project=" + p[0].id; } }, "Crea progetto Folio"),
         h("a", { class: "btn sm ghost", href: "production-cloud.html" }, "Consegne")));
   }));
   const sel = h("select", {}, h("option", { value: "" }, "Tutti gli stati"), STAGES.map((s) => h("option", { value: s }, STAGE_IT[s])));

@@ -4,7 +4,9 @@ Il codice è pronto. Per attivare tutte le funzioni servono **4 passaggi manuali
 
 ---
 
-## 1. Database Supabase (obbligatorio, 5 minuti)
+## 1. Database Supabase — ✅ FATTO il 1/12/2026
+
+Migrazioni applicate tramite connettore: tabelle nuove, 8 stili, 20 Originals, prezzi (STORY 10 pagine = 50 €). Verifiche: 0 tabelle senza RLS, trigger prezzi Shop e versionamento Folio provati (prova annullata, nessun dato di test rimasto). Policy aggiunte: i clienti possono salvare il proprio profilo. Le istruzioni sotto servono solo per reinstallare su un altro progetto.
 
 1. Apri [supabase.com](https://supabase.com) → progetto `tgihxngsxcxnqlkhtvri` → **SQL Editor** → *New query*.
 2. Incolla ed esegui il contenuto di `supabase/migrations/20261201000000_platform_v21.sql`.
@@ -23,7 +25,7 @@ La migrazione è **additiva e rieseguibile**: non modifica `profiles, quotes, or
 | `notifications` | notifiche ai clienti |
 | `studio_projects` (+ versioni automatiche), `studio_pages`, `studio_assets` | Studio Folio e Creative Studio |
 | `ai_requests` | registro utilizzo AI |
-| bucket `public-media`, `customer-uploads`, `studio-assets`, `library` | copertine pubbliche, foto clienti (private per cliente), asset studio, albi |
+| bucket `public-media`, `studio-assets`, `library` | copertine pubbliche, asset studio, albi (le foto dei clienti usano il sistema già esistente `strumstrip-references` + `project_references`) |
 | `strumstrip_admin_stats()` | statistiche della dashboard |
 
 Dopo l'esecuzione: **Admin → Impostazioni** mostra lo stato di ogni tabella (verde = attiva).

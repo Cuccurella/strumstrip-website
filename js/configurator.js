@@ -116,7 +116,7 @@ $("#add-char").onclick = () => {
 function addFiles(list) {
   let skipped = 0;
   for (const f of list) {
-    if (photos.length >= MAX_PHOTOS || !/^image\/(jpeg|png|webp|heic)$/.test(f.type) || f.size > MAX_MB * 1048576) { skipped++; continue; }
+    if (photos.length >= MAX_PHOTOS || !/^image\/(jpeg|png|webp)$/.test(f.type) || f.size > MAX_MB * 1048576) { skipped++; continue; }
     if (photos.some((p) => p.name === f.name && p.size === f.size)) continue;
     photos.push(f);
   }
@@ -273,16 +273,9 @@ $("#submit").onclick = async () => {
   const q = current(), b = brief();
   let attempted = false;
   try {
-    // 1. upload foto nella cartella privata del cliente
-    const folder = `${auth.user.id}/${new Date().toISOString().slice(0, 10)}-${crypto.randomUUID().slice(0, 8)}`;
-    const paths = [];
-    for (const [i, f] of photos.entries()) {
-      status(t(`Caricamento foto ${i + 1} di ${photos.length}…`, `Uploading photo ${i + 1} of ${photos.length}…`));
-      paths.push(await storage.upload("customer-uploads", `${folder}/${String(i + 1).padStart(2, "0")}-${safeName(f.name)}`, f));
-    }
-    if (paths.length) { b.photos = paths; b["Foto di riferimento"] = `${paths.length} foto · storage privato customer-uploads/${folder}`; }
-    // 2. preventivo (stesso formato già testato)
+    // 1. preventivo (stesso formato già testato)
     status(t("Registrazione della richiesta…", "Saving your request…"));
+    if (photos.length) b["Foto di riferimento"] = `${photos.length} foto (archivio privato strumstrip-references)`;
     attempted = true;
     const rows = await db.insert("quotes", {
       customer_id: auth.user.id,
@@ -294,6 +287,18 @@ $("#submit").onclick = async () => {
       project_brief: b,
     });
     if (!Array.isArray(rows) || rows.length !== 1 || !rows[0].id) throw new ApiError(t("Registrazione non confermata", "Not confirmed"), 0);
+    const quoteId = rows[0].id;
+    // 2. foto di riferimento: sistema esistente (bucket strumstrip-references + tabella project_references, cartella {cliente}/{preventivo}/)
+    let failed = 0;
+    for (const [i, f] of photos.entries()) {
+      status(t(`Caricamento foto ${i + 1} di ${photos.length}…`, `Uploading photo ${i + 1} of ${photos.length}…`));
+      try {
+        const path = `${auth.user.id}/${quoteId}/${String(i + 1).padStart(2, "0")}-${safeName(f.name)}`;
+        await storage.upload("strumstrip-references", path, f);
+        await db.insert("project_references", { customer_id: auth.user.id, quote_id: quoteId, category: "other", file_path: path, original_name: f.name.slice(0, 200) });
+      } catch { failed++; }
+    }
+    if (failed) toast(t(`${failed} foto non caricate: puoi inviarle allo studio dalla pagina Contatti indicando il riferimento.`, `${failed} photos not uploaded: send them via the Contact page quoting the reference.`), "err");
     sent = true;
     try { localStorage.removeItem(DRAFT); } catch {}
     $("#ref").textContent = rows[0].id;
@@ -301,10 +306,9 @@ $("#submit").onclick = async () => {
     $("#nav-actions").hidden = true; $("#done").hidden = false; applyLang($("#done"));
     $("#done").scrollIntoView({ behavior: "smooth", block: "center" });
   } catch (e) {
-    const storageMissing = e instanceof ApiError && /bucket/i.test(e.message);
-    $("#submit-err").textContent = attempted
+        $("#submit-err").textContent = attempted
       ? t("Invio non confermato: controlla i preventivi nell'area clienti prima di riprovare, per evitare duplicati. ", "Not confirmed: check your quotes in your area before retrying, to avoid duplicates. ") + e.message
-      : storageMissing ? t("Caricamento foto non disponibile (storage non ancora configurato). Rimuovi le foto e riprova, oppure inviale dopo dall'area clienti.", "Photo upload unavailable (storage not configured yet). Remove the photos and retry, or send them later.") : e.message;
+      : e.message;
     status("");
   } finally { submitting = false; $("#submit").disabled = sent; }
 };
