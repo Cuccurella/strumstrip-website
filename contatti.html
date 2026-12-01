@@ -35,7 +35,7 @@
 </main>
 <script type="module">
 import { initSite, $, h, t } from "./js/site.js";
-import { db } from "./js/sb.js";
+import { rest } from "./js/sb.js";
 import { CONTACT_EMAIL } from "./js/config.js";
 initSite();
 if (CONTACT_EMAIL) $("#ct-mail").append(t("Oppure scrivi a ", "Or write to "), h("a", { href: "mailto:" + CONTACT_EMAIL }, CONTACT_EMAIL));
@@ -53,7 +53,8 @@ $("#ct").onsubmit = async (e) => {
   if ($("#ct-hp").value) return; // honeypot anti-spam
   $("#ct-send").disabled = true;
   try {
-    await db.insert("contact_messages", { name, email, subject: $("#ct-subject").value, message, consent: true });
+    // return=minimal: chi scrive non ha (e non deve avere) il permesso di rileggere i messaggi
+    await rest("contact_messages", { method: "POST", body: { name, email, subject: $("#ct-subject").value, message, consent: true }, prefer: "return=minimal" });
     sent = true;
     $("#ct").replaceChildren(h("div", { class: "balloon sun", style: "margin:10px auto 20px" }, t("Messaggio ricevuto, grazie!", "Message received, thanks!")), h("p", { class: "muted", style: "text-align:center" }, t("Ti risponderemo all’indirizzo indicato.", "We’ll reply to the address you gave.")));
   } catch (e2) {

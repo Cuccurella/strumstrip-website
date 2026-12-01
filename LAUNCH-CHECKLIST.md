@@ -15,11 +15,11 @@ Status: PRE-LAUNCH — not approved for real customer data or payments.
 - [ ] Review portfolio rights, SEO, accessibility and mobile layout.
 
 ## Release gates aggiunti in v21
-- [ ] Eseguire le migrazioni `supabase/migrations/*.sql` e verificare Admin → Impostazioni (tutto verde).
+- [x] Migrazioni applicate il 1/12/2026 (verifica comunque Admin → Impostazioni).
 - [ ] Configurare Site URL e Redirect URLs di Supabase Auth (docs/SETUP.md §2).
 - [ ] Test con dati fittizi: configuratore con foto → preventivo → Admin accetta → ordine → stati → anteprime → consegna PDF.
-- [ ] Verificare che un cliente non veda foto, ordini, Shop e Biblioteca di un altro cliente (anche via REST diretto).
-- [ ] Shop: ordine con prezzo manomesso dal browser → il totale salvato deve essere quello del catalogo (trigger lato server).
+- [x] Verificare che un cliente non veda foto, ordini, Shop e Biblioteca di un altro cliente — prova a livello database superata il 1/12/2026 (`supabase/tests/rls_isolation.sql`). Resta da ripetere dal browser con due account reali.
+- [x] Shop: prezzo manomesso → ricalcolato dal server (verificato sul database il 1/12/2026).
 - [ ] AI Director: distribuire la funzione, impostare limite di spesa sulla chiave, provare il Copilot.
 - [ ] Completare i campi gialli di privacy.html e condizioni.html.
 
