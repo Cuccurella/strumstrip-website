@@ -1,0 +1,32 @@
+const { chromium } = require('playwright'); const mock = require('./mock'); const fs = require('fs');
+(async () => {
+  const b = await chromium.launch(); const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, acceptDownloads: true });
+  const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message)); p.on('dialog', d => d.accept()); mock(p, {});
+  await p.goto('http://localhost:8080/folio.html', { waitUntil: 'networkidle' }); await p.click('#offline'); await p.waitForTimeout(500);
+  await p.click('text=+ Nuovo progetto >> nth=0'); await p.fill('#np-t', 'Integrazione'); await p.selectOption('#np-tpl', '4'); await p.click('dialog .btn.ink'); await p.waitForTimeout(700);
+  await p.click('#tabs >> text=Sceneggiatura'); await p.waitForTimeout(300);
+  await p.click('.panel-row .panel-thumb >> nth=0'); await p.waitForTimeout(400); await p.click('dialog .asset >> nth=16'); await p.waitForTimeout(400);
+  await p.click('.panel-row >> nth=0 >> text=+ battuta'); await p.fill('.dlg-line input[data-k=text]', 'Che giornata!');
+  await p.click('.panel-row >> nth=1 >> text=+ battuta'); await p.selectOption('.panel-row >> nth=1 >> .dlg-line select >> nth=1', 'didascalia'); await p.fill('.panel-row >> nth=1 >> .dlg-line input[data-k=text]', 'Il mattino dopo…');
+  await p.waitForTimeout(1800);
+  await p.click('#tabs >> text=Storyboard'); await p.waitForTimeout(300);
+  const [cs] = await Promise.all([ctx.waitForEvent('page'), p.click('text=Apri in Creative Studio >> nth=0')]);
+  cs.on('pageerror', e => errs.push('CS ' + e.message)); cs.on('dialog', d => d.accept()); await mock(cs, {});
+  await cs.waitForLoadState('networkidle'); await cs.waitForTimeout(2000);
+  console.log('cs url', cs.url().split('?')[1]);
+  await cs.click('#left-tabs >> text=Livelli'); await cs.waitForTimeout(300);
+  console.log('layers from script:', (await cs.locator('#left-body .layer').allTextContents()).map(s => s.replace(/[▲▼👁🔒🔓]/g, '').trim()).join(' | '));
+  await cs.click('#save'); await cs.waitForTimeout(1500); console.log('cs state', await cs.textContent('#save-state'));
+  await cs.screenshot({ path: require('path').join(require('os').tmpdir(), 'ss-integ-cs.png') });
+  await cs.close();
+  await p.click('#tabs >> text=Comic Layout'); await p.waitForTimeout(500);
+  console.log('layout thumbs', await p.locator('.layout-thumbs .lt img').count());
+  // la pagina di sceneggiatura ora è collegata
+  await p.click('#tabs >> text=Storyboard'); await p.waitForTimeout(300);
+  const [cs2] = await Promise.all([ctx.waitForEvent('page'), p.click('text=Apri in Creative Studio >> nth=0')]);
+  await mock(cs2, {}); await cs2.waitForLoadState('networkidle'); await cs2.waitForTimeout(1200);
+  console.log('reopen linked page', cs2.url().includes('page='));
+  await cs2.click('#export-btn'); const [dl] = await Promise.all([cs2.waitForEvent('download', { timeout: 60000 }), cs2.click('[data-exp=pdf-all]')]);
+  console.log('pdf-all', dl.suggestedFilename(), fs.statSync(await dl.path()).size);
+  console.log('errors', errs); await b.close();
+})();
