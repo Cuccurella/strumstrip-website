@@ -41,7 +41,11 @@ Supabase → **Authentication → URL Configuration**:
 
 Gli account staff restano quelli già riconosciuti da `strumstrip_is_admin()`.
 
-## 3. AI Director (facoltativo, 10 minuti)
+## 3. AI Director — funzione distribuita il 1/12/2026, manca solo la chiave
+
+La funzione `ai-director` è attiva (JWT obbligatorio). Per accenderla: Supabase → **Edge Functions → Secrets** → aggiungi `ANTHROPIC_API_KEY` con la tua chiave (imposta un limite di spesa sulla console Anthropic). I passaggi CLI sotto servono solo per ridistribuirla.
+
+### Procedura completa (riferimento)
 
 L'AI è integrata tramite una **Edge Function** Supabase: la chiave resta sul server, il browser invia solo il token dell'utente staff.
 
