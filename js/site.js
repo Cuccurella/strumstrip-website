@@ -22,7 +22,7 @@ export const h = (tag, attrs = {}, ...kids) => {
 // ---------- Lingua ----------
 const LANG_KEY = "strumstrip.lang";
 export let lang = (() => {
-  try { const q = new URLSearchParams(location.search).get("lang"); if (q === "en" || q === "it") return q; return localStorage.getItem(LANG_KEY) || (navigator.language?.startsWith("it") ? "it" : "en"); }
+  try { const q = new URLSearchParams(location.search).get("lang"); if (q === "en" || q === "it") return q; return localStorage.getItem(LANG_KEY) || "it"; }
   catch { return "it"; }
 })();
 export const t = (it, en) => (lang === "en" && en ? en : it);
@@ -53,7 +53,7 @@ export function setLang(l) {
 }
 
 // ---------- Formati ----------
-export const money = (n, cur = "EUR") => new Intl.NumberFormat(lang === "en" ? "en-IE" : "it-IT", { style: "currency", currency: cur }).format(n);
+export const money = (n, cur = "EUR") => { const v = Number(n) || 0; const d = Number.isInteger(v) ? 0 : 2; return new Intl.NumberFormat(lang === "en" ? "en-IE" : "it-IT", { style: "currency", currency: cur, minimumFractionDigits: d, maximumFractionDigits: 2 }).format(v); };
 export const date = (d) => d ? new Intl.DateTimeFormat(lang === "en" ? "en-GB" : "it-IT", { dateStyle: "medium" }).format(new Date(d)) : "—";
 
 // ---------- Toast ----------

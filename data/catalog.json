@@ -119,7 +119,8 @@
    "graphic": {
     "bg": "#051a2d",
     "accent": "#a60e35",
-    "shape": "hero"
+    "shape": "hero",
+    "number": 3
    },
    "editions": [
     {
@@ -197,7 +198,8 @@
    "graphic": {
     "bg": "#104d50",
     "accent": "#fea24f",
-    "shape": "mountain"
+    "shape": "mountain",
+    "number": 2
    },
    "editions": [
     {
@@ -275,7 +277,8 @@
    "graphic": {
     "bg": "#fea24f",
     "accent": "#a60e35",
-    "shape": "coffee"
+    "shape": "coffee",
+    "number": 6
    },
    "editions": [
     {
@@ -353,7 +356,8 @@
    "graphic": {
     "bg": "#123b58",
     "accent": "#10bbc3",
-    "shape": "planet"
+    "shape": "planet",
+    "number": 1
    },
    "editions": [
     {
@@ -431,7 +435,8 @@
    "graphic": {
     "bg": "#101820",
     "accent": "#b8b8b8",
-    "shape": "detective"
+    "shape": "detective",
+    "number": 9
    },
    "editions": [
     {
@@ -509,7 +514,8 @@
    "graphic": {
     "bg": "#068187",
     "accent": "#fea24f",
-    "shape": "dragon"
+    "shape": "dragon",
+    "number": 12
    },
    "editions": [
     {
@@ -587,7 +593,8 @@
    "graphic": {
     "bg": "#25262b",
     "accent": "#a60e35",
-    "shape": "house"
+    "shape": "house",
+    "number": 15
    },
    "editions": [
     {
@@ -665,7 +672,8 @@
    "graphic": {
     "bg": "#f2e4da",
     "accent": "#a60e35",
-    "shape": "flower"
+    "shape": "flower",
+    "number": 16
    },
    "editions": [
     {
@@ -743,7 +751,8 @@
    "graphic": {
     "bg": "#f5e8d8",
     "accent": "#a60e35",
-    "shape": "fighter"
+    "shape": "fighter",
+    "number": 4
    },
    "editions": [
     {
@@ -816,7 +825,8 @@
    "graphic": {
     "bg": "#dbece8",
     "accent": "#d17d58",
-    "shape": "sea"
+    "shape": "sea",
+    "number": 5
    },
    "editions": [
     {
@@ -889,7 +899,8 @@
    "graphic": {
     "bg": "#202d3b",
     "accent": "#d8b27b",
-    "shape": "city"
+    "shape": "city",
+    "number": 7
    },
    "editions": [
     {
@@ -967,7 +978,8 @@
    "graphic": {
     "bg": "#a60e35",
     "accent": "#fea24f",
-    "shape": "rocket"
+    "shape": "rocket",
+    "number": 8
    },
    "editions": [
     {
@@ -1040,7 +1052,8 @@
    "graphic": {
     "bg": "#253e50",
     "accent": "#c4a16d",
-    "shape": "ship"
+    "shape": "ship",
+    "number": 13
    },
    "editions": [
     {
@@ -1113,7 +1126,8 @@
    "graphic": {
     "bg": "#176e85",
     "accent": "#fea24f",
-    "shape": "house"
+    "shape": "house",
+    "number": 18
    },
    "editions": [
     {
@@ -1186,7 +1200,8 @@
    "graphic": {
     "bg": "#104d50",
     "accent": "#fea24f",
-    "shape": "abstract"
+    "shape": "abstract",
+    "number": 19
    },
    "editions": [
     {
@@ -1254,7 +1269,8 @@
    "graphic": {
     "bg": "#f1dfbd",
     "accent": "#068187",
-    "shape": "abstract"
+    "shape": "abstract",
+    "number": 10
    },
    "editions": [
     {
@@ -1327,7 +1343,8 @@
    "graphic": {
     "bg": "#f1dfbd",
     "accent": "#068187",
-    "shape": "coffee"
+    "shape": "coffee",
+    "number": 20
    },
    "editions": [
     {
@@ -1400,7 +1417,8 @@
    "graphic": {
     "bg": "#051a2d",
     "accent": "#10bbc3",
-    "shape": "hero"
+    "shape": "hero",
+    "number": 14
    },
    "editions": [
     {
@@ -1473,7 +1491,8 @@
    "graphic": {
     "bg": "#176e85",
     "accent": "#fea24f",
-    "shape": "lighthouse"
+    "shape": "lighthouse",
+    "number": 11
    },
    "editions": [
     {
@@ -1551,7 +1570,8 @@
    "graphic": {
     "bg": "#103e62",
     "accent": "#fea24f",
-    "shape": "mountain"
+    "shape": "mountain",
+    "number": 17
    },
    "editions": [
     {
