@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Configura il tuo fumetto — Strumstrip</title>
+<meta name="description" content="Configura il tuo fumetto personalizzato: formato, stile, personaggi, pagine, foto e storia. Preventivo immediato, 10 pagine a 50 €.">
+<link rel="icon" href="assets/brand/strumstrip-logo.png">
+<link rel="stylesheet" href="css/strumstrip.css?v=21.0.0">
+<style>
+.cfg-head { padding: clamp(36px, 6vw, 70px) 0 20px; }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 18px 0 26px; counter-reset: s; }
+.steps button { border: 2px solid var(--ink); background: var(--card); border-radius: 12px; padding: 10px 8px; font-weight: 700; font-size: 14px; cursor: pointer; text-align: left; display: flex; gap: 8px; align-items: center; }
+.steps button::before { counter-increment: s; content: counter(s); width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--paper-2); flex: none; font-size: 13px; }
+.steps button[aria-current="step"] { background: var(--sun); box-shadow: 3px 3px 0 var(--ink); }
+.steps button.done::before { content: "✓"; background: var(--ink); color: #fff; }
+@media (max-width: 640px) { .steps button { font-size: 0; justify-content: center; } .steps button::before { font-size: 13px; } }
+.layout { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr); gap: clamp(18px, 3vw, 36px); align-items: start; padding-bottom: 60px; }
+@media (max-width: 980px) { .layout { grid-template-columns: 1fr; } }
+.stage h2 { font-size: clamp(26px, 3vw, 36px); }
+.pkgs { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.pkgs .face { text-align: left; }
+.pkgs .face b { font-family: var(--f-display); font-size: 26px; display: block; }
+.pkgs .face .feat { position: absolute; top: -10px; right: 10px; }
+.extras { display: grid; gap: 0; border: 1.5px solid var(--line); border-radius: var(--r-m); overflow: hidden; background: var(--card); }
+.extra { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+.extra:last-child { border-bottom: 0; }
+.extra label { margin: 0; font-weight: 500; }
+.extra input[type=number] { width: 84px; }
+.stepper { display: inline-flex; align-items: center; border: 1.5px solid var(--ink); border-radius: 999px; overflow: hidden; }
+.stepper button { width: 34px; height: 34px; border: 0; background: var(--card); font-size: 18px; cursor: pointer; }
+.stepper input { width: 44px !important; border: 0 !important; text-align: center; padding: 6px 0 !important; border-radius: 0 !important; -moz-appearance: textfield; }
+.stepper input::-webkit-inner-spin-button { -webkit-appearance: none; }
+.char-card { border: 1.5px solid var(--line); border-radius: var(--r-m); padding: 14px; background: var(--card); margin-bottom: 12px; position: relative; }
+.char-card .grid { gap: 10px; }
+.char-card label { margin-top: 6px; }
+.char-card .rm { position: absolute; top: 10px; right: 10px; }
+.drop { border: 2.5px dashed #b9ab8f; border-radius: var(--r-m); padding: 26px; text-align: center; background: #fffdf9; transition: background .2s, border-color .2s; cursor: pointer; }
+.drop.over { background: var(--sun-2); border-color: var(--ink); }
+.thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; margin-top: 12px; }
+.thumbs figure { margin: 0; position: relative; }
+.thumbs img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; border: 2px solid var(--ink); }
+.thumbs figcaption { font-size: 11px; overflow-wrap: anywhere; margin-top: 4px; color: var(--ink-soft); }
+.thumbs button { position: absolute; top: 4px; right: 4px; width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--ink); background: #fff; cursor: pointer; font-weight: 800; line-height: 1; }
+.counter { font-size: 12px; color: var(--ink-soft); text-align: right; }
+.summary { position: sticky; top: 86px; }
+@media (max-width: 980px) { .summary { position: static; } }
+.mock { max-width: 270px; margin-inline: auto !important; aspect-ratio: 2/3; border: 3px solid var(--ink); border-radius: 6px 14px 14px 6px; overflow: hidden; position: relative; box-shadow: 10px 12px 0 var(--ink); background: var(--ink) center/cover no-repeat; transition: background-image .4s; margin: 6px 10px 22px 0; }
+.mock::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, #0b1f3a00 40%, #0b1f3add 100%); }
+.mock .m-top { position: absolute; top: 10px; left: 10px; right: 10px; display: flex; justify-content: space-between; align-items: center; }
+.mock .m-top span { background: var(--sun); border: 2px solid var(--ink); font-weight: 800; font-size: 11px; padding: 3px 8px; border-radius: 6px; }
+.mock .m-title { position: absolute; left: 14px; right: 14px; bottom: 16px; color: #fff; font-family: var(--f-display); font-weight: 800; font-size: clamp(22px, 2.6vw, 30px); line-height: 1; text-shadow: 2px 2px 0 var(--ink); overflow-wrap: anywhere; }
+.mock .m-sub { display: block; font-family: var(--f-body); font-size: 12px; font-weight: 600; margin-top: 8px; text-shadow: none; opacity: .9; }
+.total { font-family: var(--f-display); font-size: 44px; font-weight: 800; line-height: 1; margin: 6px 0 4px; }
+.lines { list-style: none; padding: 0; margin: 12px 0; font-size: 14px; }
+.lines li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px dashed var(--line); }
+.recap dt { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); margin-top: 12px; }
+.recap dd { margin: 2px 0; font-weight: 600; white-space: pre-wrap; overflow-wrap: anywhere; }
+.auth-tabs { display: inline-grid; grid-template-columns: 1fr 1fr; border: 2px solid var(--ink); border-radius: 999px; padding: 3px; margin-bottom: 6px; }
+.auth-tabs button { border: 0; background: transparent; border-radius: 999px; padding: 8px 16px; font-weight: 700; cursor: pointer; }
+.auth-tabs button[aria-selected="true"] { background: var(--ink); color: #fff; }
+.done-card { text-align: center; padding: 34px 24px; }
+.done-card .balloon { margin: 0 auto 18px; }
+.nav-actions { display: flex; justify-content: space-between; gap: 10px; margin-top: 24px; }
+</style>
+</head>
+<body>
+<main id="main">
+  <div class="wrap cfg-head">
+    <p class="eyebrow" data-en="Custom comic">Fumetto personalizzato</p>
+    <h1 style="font-size:clamp(36px,5.6vw,72px)" data-en="Your story comes to life.">La tua storia prende vita.</h1>
+    <p class="lead" data-en="Four steps. The quote updates in real time and your draft is saved on this device.">Quattro passaggi. Il preventivo si aggiorna in tempo reale e la bozza resta salvata su questo dispositivo.</p>
+    <nav class="steps" id="steps" aria-label="Passaggi">
+      <button type="button" data-step="0" data-en="Format &amp; style">Formato e stile</button>
+      <button type="button" data-step="1" data-en="Characters &amp; photos">Personaggi e foto</button>
+      <button type="button" data-step="2" data-en="Story">Storia</button>
+      <button type="button" data-step="3" data-en="Review &amp; send">Riepilogo e invio</button>
+    </nav>
+  </div>
+
+  <div class="wrap layout">
+    <form id="form" novalidate>
+      <!-- STEP 1 -->
+      <section class="panel stage" data-stage="0" aria-labelledby="st1">
+        <h2 id="st1" data-en="1 · Format and style">1 · Formato e stile</h2>
+        <h3 style="font-size:18px" data-en="Format">Formato</h3>
+        <div class="pkgs" id="pkgs" role="radiogroup" aria-label="Formato"></div>
+        <h3 style="font-size:18px;margin-top:26px" data-en="Graphic style">Stile grafico</h3>
+        <div class="choice-grid" id="styles" role="radiogroup" aria-label="Stile grafico"></div>
+        <label for="style-other" data-en="Or another style (on request)">Oppure un altro stile (su richiesta)</label>
+        <select id="style-other"><option value="">—</option><option>Noir</option><option>Indie</option><option>Franco-belga</option><option>Cartone animato</option><option>Realistico</option><option>Supereroe</option><option>Horror</option><option>Manga Shōjo</option><option>Manga Shōnen</option></select>
+        <div class="grid g2" style="margin-top:6px">
+          <div><label for="genre" data-en="Genre">Genere</label><select id="genre"><option>Libero / da definire</option><option>Avventura</option><option>Commedia</option><option>Umoristico</option><option>Romantico</option><option>Fantasy</option><option>Fantascienza</option><option>Supereroi</option><option>Mistero</option><option>Autobiografico</option><option>Drammatico</option><option>Storico</option><option>Azione</option><option>Horror</option><option>Kids / family</option><option>Educativo</option><option>Slice of life</option></select></div>
+          <div><label for="occasion" data-en="Occasion">Occasione</label><select id="occasion"><option>Famiglia e amici</option><option>Compleanno</option><option>Anniversario</option><option>Matrimonio</option><option>Nascita</option><option>Laurea</option><option>Viaggio</option><option>Pensionamento</option><option>Azienda</option><option>Altro</option></select></div>
+        </div>
+        <h3 style="font-size:18px;margin-top:26px" data-en="Extras">Extra</h3>
+        <div class="extras" id="extras"></div>
+        <label for="format" data-en="Delivery">Consegna</label>
+        <select id="format"><option value="pdf">PDF digitale pronto per la stampa</option><option value="print">PDF + stampa fisica (su preventivo)</option></select>
+      </section>
+
+      <!-- STEP 2 -->
+      <section class="panel stage" data-stage="1" hidden aria-labelledby="st2">
+        <h2 id="st2" data-en="2 · Who are the characters?">2 · Chi sono i protagonisti?</h2>
+        <p class="muted" data-en="Describe each main character: the more details, the more recognisable they will be in the drawings.">Descrivi ogni personaggio principale: più dettagli dai, più sarà riconoscibile nei disegni.</p>
+        <div id="chars"></div>
+        <button type="button" class="btn sm ghost" id="add-char" data-en="+ Add character">+ Aggiungi personaggio</button>
+        <p class="small muted" id="char-note"></p>
+        <h3 style="font-size:18px;margin-top:26px" data-en="Reference photos">Fotografie di riferimento</h3>
+        <div class="drop" id="drop" tabindex="0" role="button" aria-describedby="photo-rules">
+          <strong data-en="Drag photos here or click to choose">Trascina qui le foto o clicca per sceglierle</strong>
+          <p class="small muted" id="photo-rules" style="margin:6px 0 0" data-en="Up to 8 images (JPG, PNG, WebP, HEIC), max 10 MB each. Uploaded privately only when you send the request.">Fino a 8 immagini (JPG, PNG, WebP, HEIC), max 10 MB ciascuna. Vengono caricate in modo privato solo quando invii la richiesta.</p>
+          <input id="photos" type="file" accept="image/jpeg,image/png,image/webp,image/heic" multiple hidden>
+        </div>
+        <div class="form-error" id="photo-err" role="alert"></div>
+        <div class="thumbs" id="thumbs"></div>
+        <label class="check" style="margin-top:14px"><input type="checkbox" id="photo-consent"><span data-en="I confirm I have the right to share these photos and the consent of the people portrayed (or of their parents/guardians for minors).">Confermo di avere il diritto di condividere queste foto e il consenso delle persone ritratte (o dei genitori/tutori per i minori).</span></label>
+      </section>
+
+      <!-- STEP 3 -->
+      <section class="panel stage" data-stage="2" hidden aria-labelledby="st3">
+        <h2 id="st3" data-en="3 · Tell us your story">3 · Raccontaci la tua storia</h2>
+        <label for="title" data-en="Working title">Titolo provvisorio</label>
+        <input id="title" maxlength="100" placeholder="Es. La nostra famiglia fuori copione" data-en-placeholder="E.g. Our family, off script">
+        <div class="grid g2">
+          <div><label for="setting" data-en="Setting">Ambientazione</label><input id="setting" maxlength="200" placeholder="Es. Napoli, casa, vacanze al mare" data-en-placeholder="E.g. Naples, home, seaside holidays"></div>
+          <div><label for="tone" data-en="Tone">Tono</label><select id="tone"><option>Comico e affettuoso</option><option>Romantico</option><option>Avventuroso</option><option>Emozionante</option><option>Epico</option><option>Realistico</option></select></div>
+        </div>
+        <label for="story" data-en="Story, episodes and dialogues *">Storia, episodi e dialoghi *</label>
+        <textarea id="story" maxlength="12000" required style="min-height:240px" placeholder="Racconta cosa deve succedere, le battute che vuoi vedere nei balloon, i dettagli importanti…" data-en-placeholder="Tell us what should happen, the lines you want in the balloons, the important details…"></textarea>
+        <div class="counter"><span id="story-n">0</span> / 12000</div>
+        <label for="ending" data-en="Ending or final message (optional)">Finale o messaggio conclusivo (facoltativo)</label>
+        <input id="ending" maxlength="300">
+        <label for="dedication" data-en="Dedication (optional)">Dedica (facoltativa)</label>
+        <input id="dedication" maxlength="300">
+      </section>
+
+      <!-- STEP 4 -->
+      <section class="panel stage" data-stage="3" hidden aria-labelledby="st4">
+        <h2 id="st4" data-en="4 · Review and send">4 · Riepilogo e invio</h2>
+        <dl class="recap" id="recap"></dl>
+        <div class="notice" style="margin-top:20px" id="pay-note" data-en="Sending is a <strong>non-binding quote request</strong>. The studio checks it, confirms the final price and delivery time, then sends payment instructions. Online payment is not active yet: nothing is charged now.">L'invio è una <strong>richiesta di preventivo non vincolante</strong>. Lo studio la verifica, conferma prezzo finale e tempi di consegna, poi invia le istruzioni di pagamento. Il pagamento online non è ancora attivo: ora non viene addebitato nulla.</div>
+        <label class="check" style="margin-top:16px"><input type="checkbox" id="terms"><span data-en="I have read the &lt;a href=&quot;condizioni.html&quot; target=&quot;_blank&quot;&gt;terms of sale&lt;/a&gt; and the &lt;a href=&quot;privacy.html&quot; target=&quot;_blank&quot;&gt;privacy notice&lt;/a&gt;.">Ho letto le <a href="condizioni.html" target="_blank">condizioni di vendita</a> e l'<a href="privacy.html" target="_blank">informativa privacy</a>.</span></label>
+
+        <div id="auth-box" style="margin-top:22px">
+          <h3 style="font-size:20px" data-en="Your account">Il tuo account</h3>
+          <div id="signed" hidden><p><span data-en="Signed in as">Accesso effettuato come</span> <strong id="who"></strong>. <button type="button" class="btn sm ghost" id="logout" data-en="Change account">Cambia account</button></p></div>
+          <div id="unsigned">
+            <div class="auth-tabs" role="tablist"><button type="button" role="tab" id="tab-login" aria-selected="true" data-en="Sign in">Accedi</button><button type="button" role="tab" id="tab-reg" aria-selected="false" data-en="Register">Registrati</button></div>
+            <div id="reg-name-row" hidden><label for="a-name" data-en="Full name">Nome e cognome</label><input id="a-name" autocomplete="name" maxlength="120"></div>
+            <label for="a-email">Email</label><input id="a-email" type="email" autocomplete="username" maxlength="200">
+            <label for="a-pass">Password</label><input id="a-pass" type="password" autocomplete="current-password" minlength="8">
+            <p class="small"><a href="account-recovery.html" target="_blank" rel="noopener" data-en="Forgot your password?">Password dimenticata?</a></p>
+            <button type="button" class="btn ink" id="auth-go" data-en="Sign in">Accedi</button>
+            <p class="form-error" id="auth-err" role="alert"></p>
+          </div>
+        </div>
+        <button type="button" class="btn" id="submit" style="width:100%;margin-top:18px" data-en="Send quote request">Invia la richiesta di preventivo</button>
+        <p class="form-error" id="submit-err" role="alert"></p>
+        <p id="submit-status" class="small muted" role="status" aria-live="polite"></p>
+        <button type="button" class="btn sm ghost" id="download" style="margin-top:8px" data-en="Download project sheet (.txt)">Scarica la scheda progetto (.txt)</button>
+      </section>
+
+      <section class="panel done-card" id="done" hidden>
+        <div class="balloon sun" data-en="Got it! Let's start drawing!">Ricevuto! Si comincia a disegnare!</div>
+        <h2 data-en="Request sent">Richiesta inviata</h2>
+        <p><span data-en="Reference">Riferimento</span>: <strong id="ref"></strong></p>
+        <p class="muted" data-en="You'll find it in your personal area under Quotes. The studio will reply with the confirmed price and payment instructions.">La trovi nella tua area personale, sezione Preventivi. Lo studio ti risponderà con il prezzo confermato e le istruzioni di pagamento.</p>
+        <div class="row" style="justify-content:center"><a class="btn ink" href="area-clienti.html" data-en="Go to my area">Vai alla mia area</a><button class="btn ghost" type="button" id="new" data-en="New project">Nuovo progetto</button></div>
+      </section>
+
+      <div class="nav-actions" id="nav-actions">
+        <button type="button" class="btn ghost" id="back" data-en="← Back">← Indietro</button>
+        <button type="button" class="btn ink" id="next" data-en="Continue →">Continua →</button>
+      </div>
+      <p class="form-error" id="err" role="alert"></p>
+    </form>
+
+    <aside class="summary">
+      <div class="panel">
+        <p class="eyebrow" data-en="Product preview">Anteprima del prodotto</p>
+        <div class="mock" id="mock"><div class="m-top"><span id="m-pkg">STORY</span><span id="m-pages">10 pag.</span></div><div class="m-title" id="m-title">La tua storia<span class="m-sub" id="m-sub"></span></div></div>
+        <p class="small muted" style="margin-top:-8px" data-en="Indicative mock-up: the real cover is designed by the studio.">Simulazione indicativa: la copertina reale viene disegnata dallo studio.</p>
+        <p class="eyebrow" style="margin-top:12px" data-en="Your quote">Il tuo preventivo</p>
+        <div class="total" id="total" aria-live="polite">—</div>
+        <p class="small muted" id="total-note"></p>
+        <ul class="lines" id="lines"></ul>
+        <p class="small muted" id="pricing-note"></p>
+      </div>
+    </aside>
+  </div>
+</main>
+<script type="module" src="js/configurator.js"></script>
+</body>
+</html>

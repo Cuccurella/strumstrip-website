@@ -169,9 +169,9 @@ input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--
 .form-error { color: var(--err); font-size: 14px; min-height: 1.4em; }
 .form-ok { color: var(--ok); font-size: 14px; }
 .choice-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
-.choice { position: relative; }
+.choice { position: relative; display: block; margin: 0; font-weight: 500; }
 .choice input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
-.choice .face { border: 2px solid var(--line); border-radius: var(--r-m); background: var(--card); padding: 10px; transition: border-color .2s, transform .2s var(--ease), box-shadow .2s; height: 100%; }
+.choice .face { display: block; border: 2px solid var(--line); border-radius: var(--r-m); background: var(--card); padding: 10px; transition: border-color .2s, transform .2s var(--ease), box-shadow .2s; height: 100%; }
 .choice input:checked + .face { border-color: var(--ink); box-shadow: var(--shadow-ink); transform: translate(-2px, -2px); }
 .choice input:focus-visible + .face { outline: 3px solid var(--teal); outline-offset: 2px; }
 .choice img { border-radius: 10px; aspect-ratio: 4/3; object-fit: cover; width: 100%; }
