@@ -43,6 +43,7 @@ body {
   font: 16px/1.6 var(--f-body); overflow-x: hidden;
 }
 img, svg, video, canvas { max-width: 100%; display: block; }
+img { height: auto; } /* gli attributi width/height servono solo a riservare lo spazio: le proporzioni restano quelle reali */
 a { color: inherit; }
 button, input, select, textarea { font: inherit; color: inherit; }
 :focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; border-radius: 4px; }
@@ -227,7 +228,7 @@ dialog[open] { animation: pop .35s var(--ease); }
 
 /* ---------- Book / cover ---------- */
 .book { perspective: 1200px; }
-.book .cover { aspect-ratio: 2/3; width: 100%; object-fit: cover; border-radius: 4px 10px 10px 4px; box-shadow: -2px 0 0 #0003 inset, 8px 14px 28px -10px #0b1f3a99; transition: transform .5s var(--ease), box-shadow .5s var(--ease); transform-origin: left center; background: var(--paper-2); }
-.book:hover .cover, .book:focus-within .cover { transform: rotateY(-14deg) translateX(4px); box-shadow: 18px 18px 36px -12px #0b1f3aaa; }
+.book .cover { aspect-ratio: 2/3; width: 100%; height: auto; object-fit: cover; border-radius: 4px 10px 10px 4px; box-shadow: -2px 0 0 #0003 inset, 8px 14px 28px -10px #0b1f3a99; transition: transform .5s var(--ease), box-shadow .5s var(--ease); transform-origin: left center; background: var(--paper-2); }
+.book:hover .cover, .book:focus-within .cover { transform: rotateY(-7deg) translateY(-4px); box-shadow: 14px 18px 32px -12px #0b1f3aaa; }
 .book-meta { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--red); margin-top: 14px; }
 .book h3 { font-size: 19px; margin: 4px 0 4px; }

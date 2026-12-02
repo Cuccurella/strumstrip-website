@@ -6,7 +6,7 @@
 <title>Strumstrip Originals — Catalogo</title>
 <meta name="description" content="Strumstrip Originals: venti universi narrativi originali in due collezioni, Graphic e Illustrated. Sinossi, personaggi, anteprime ed edizioni.">
 <link rel="icon" href="assets/brand/strumstrip-logo.png">
-<link rel="stylesheet" href="css/strumstrip.css?v=21.0.0">
+<link rel="stylesheet" href="css/strumstrip.css?v=21.0.1">
 <style>
 .o-hero { background: var(--ink); color: #fff; padding: clamp(60px, 9vw, 110px) 0 clamp(40px, 6vw, 70px); position: relative; overflow: hidden; }
 .o-hero::after { content: ""; position: absolute; inset: 0; background-image: radial-gradient(#ffffff12 1.2px, transparent 1.4px); background-size: 14px 14px; pointer-events: none; }
@@ -23,11 +23,14 @@
 .switch { display: inline-grid; grid-template-columns: 1fr 1fr; background: #ffffff14; border: 2px solid #ffffff33; border-radius: 999px; padding: 5px; margin-top: 26px; position: relative; z-index: 1; }
 .switch button { border: 0; background: transparent; color: #fff; font-weight: 700; padding: 11px 20px; border-radius: 999px; cursor: pointer; transition: background .3s var(--ease), color .3s; }
 .switch button[aria-pressed="true"] { background: var(--sun); color: var(--ink); }
-.tools { position: sticky; top: 70px; z-index: 20; background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); padding: 14px 0; }
+.tools { position: sticky; top: 70px; z-index: 20; background: var(--paper); box-shadow: 0 8px 16px -14px #0b1f3a66; border-bottom: 1px solid var(--line); padding: 14px 0; }
 .tools .wrap { display: grid; grid-template-columns: 2fr repeat(3, 1fr) auto; gap: 10px; align-items: center; }
 .tools input, .tools select { padding: 10px 12px; }
 @media (max-width: 860px) { .tools { position: static; } .tools .wrap { grid-template-columns: 1fr 1fr; } .tools .wrap > :first-child { grid-column: 1 / -1; } }
-.catalog { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: clamp(18px, 2.6vw, 34px); }
+.catalog { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: clamp(22px, 2.8vw, 40px) clamp(16px, 2.2vw, 30px); align-items: start; }
+.catalog .book h3 { font-size: 18px; line-height: 1.2; }
+.catalog .book p { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+@media (max-width: 520px) { .catalog { grid-template-columns: 1fr 1fr; } .catalog .book h3 { font-size: 15px; } .catalog .book p { display: none; } }
 .catalog .book { background: none; border: 0; padding: 0; text-align: left; cursor: pointer; color: inherit; }
 .catalog .book svg.cover { width: 100%; height: auto; }
 .catalog .book p { font-size: 14px; color: var(--ink-soft); margin: 4px 0 0; }
