@@ -8,7 +8,11 @@
 <meta property="og:title" content="Strumstrip — La tua storia diventa un fumetto">
 <meta property="og:image" content="assets/brand/sketch-strummy-studio.jpg">
 <link rel="icon" href="assets/brand/strumstrip-logo.png">
-<link rel="stylesheet" href="css/strumstrip.css?v=21.0.1">
+<link rel="preload" as="image" href="assets/brand/sketch-strummy-studio-900.webp" imagesrcset="assets/brand/sketch-strummy-studio-900.webp 900w, assets/brand/sketch-strummy-studio.webp 1400w" imagesizes="(max-width: 900px) 92vw, 46vw" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Inter:wght@400;500;600;700&family=Caveat:wght@500;700&display=swap">
+<link rel="stylesheet" href="css/strumstrip.css?v=21.0.2">
 <style>
 /* ---------- HERO cinematografico ---------- */
 .hero { position: relative; min-height: min(100dvh, 940px); background: var(--ink); color: #fff; overflow: hidden; display: grid; align-items: center; isolation: isolate; }
@@ -137,7 +141,7 @@
         </div>
       </div>
       <div class="hero-art" id="hero-art">
-        <div class="hero-frame"><img src="assets/brand/sketch-strummy-studio.webp" alt="Sketch, la fumettista di Strumstrip, e il lemure Strummy al lavoro nello studio" fetchpriority="high" width="1400" height="788"></div>
+        <div class="hero-frame"><img src="assets/brand/sketch-strummy-studio-900.webp" srcset="assets/brand/sketch-strummy-studio-900.webp 900w, assets/brand/sketch-strummy-studio.webp 1400w" sizes="(max-width: 900px) 92vw, 46vw" alt="Sketch, la fumettista di Strumstrip, e il lemure Strummy al lavoro nello studio" fetchpriority="high" width="1400" height="788"></div>
         <div class="balloon b1" data-en="Tell me your story!">Raccontami la tua storia!</div>
         <div class="balloon b2 right sun" data-en="I'll handle the special effects!">Agli effetti speciali ci penso io!</div>
       </div>
@@ -181,7 +185,7 @@
         <div><p class="eyebrow reveal" data-en="Art direction">Direzione artistica</p><h2 id="styles-title" class="reveal" data-en="One family, eight worlds.">Una famiglia, otto mondi.</h2></div>
         <a class="link-arrow reveal" href="stili.html" data-en="Explore the styles">Esplora gli stili</a>
       </div>
-      <div class="filmstrip reveal" id="filmstrip" role="list"></div>
+      <div class="filmstrip reveal" id="filmstrip"></div>
     </div>
   </section>
 
@@ -253,18 +257,18 @@ const showPrice = () => { $("#hero-price").textContent = money(base.price); $("#
 showPrice(); onLang(showPrice);
 
 // marquee copertine (duplicato per loop continuo)
-const covers = originals.map((o) => h("a", { href: "originals.html?issue=" + o.issue, "aria-label": o.title }, h("img", { src: o.cover_web || o.cover_url, alt: "", loading: "lazy", width: 113, height: 170 })));
+const covers = originals.map((o) => h("a", { href: "originals.html?issue=" + o.issue, "aria-label": o.title }, h("img", { src: o.cover_thumb || o.cover_web || o.cover_url, alt: "", loading: "lazy", width: 113, height: 170 })));
 $("#marquee").append(...covers, ...covers.map((c) => { const n = c.cloneNode(true); n.setAttribute("aria-hidden", "true"); n.tabIndex = -1; return n; }));
 
 // filmstrip stili
-const renderStyles = () => $("#filmstrip").replaceChildren(...styles.map((s) => h("a", { class: "film", role: "listitem", href: "configuratore.html?style=" + encodeURIComponent(s.name) },
+const renderStyles = () => $("#filmstrip").replaceChildren(...styles.map((s) => h("a", { class: "film", href: "configuratore.html?style=" + encodeURIComponent(s.name) },
   h("img", { src: s.image_url, alt: t("Esempio stile ", "Style sample ") + s.name, loading: "lazy" }), h("span", {}, t(s.name, s.name_en)))));
 renderStyles(); onLang(renderStyles);
 
 // scaffale: 6 titoli in evidenza
 const pick = [1, 6, 9, 14, 18, 20];
 $("#shelf").append(...originals.filter((o) => pick.includes(o.issue)).map((o) => h("a", { class: "book", href: "originals.html?issue=" + o.issue },
-  h("img", { class: "cover", src: o.cover_web || o.cover_url, alt: t("Copertina di ", "Cover of ") + o.title, loading: "lazy" }),
+  h("img", { class: "cover", src: o.cover_thumb || o.cover_web || o.cover_url, width: 320, height: 480, alt: t("Copertina di ", "Cover of ") + o.title, loading: "lazy" }),
   h("div", { class: "book-meta" }, "#" + String(o.issue).padStart(2, "0") + " · " + o.genre), h("h3", {}, o.title))));
 </script>
 </body>

@@ -6,7 +6,10 @@
 <title>Digital Library — Strumstrip</title>
 <meta name="description" content="La Digital Library di Strumstrip: leggi online gli albi Strumstrip Originals e le anteprime gratuite.">
 <link rel="icon" href="assets/brand/strumstrip-logo.png">
-<link rel="stylesheet" href="css/strumstrip.css?v=21.0.1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Inter:wght@400;500;600;700&family=Caveat:wght@500;700&display=swap">
+<link rel="stylesheet" href="css/strumstrip.css?v=21.0.2">
 <style>
 .lib-hero { background: linear-gradient(160deg, #13294b, var(--ink)); color: #fff; padding: clamp(50px, 8vw, 100px) 0 50px; }
 .lib-hero h1 { color: #fff; } .lib-hero .lead { color: #c9d6e8; } .lib-hero .eyebrow { color: var(--sun); }
@@ -82,7 +85,7 @@ async function loadOwned() {
 function slot(o, mineView) {
   const has = owned.has(o.issue);
   const b = h("button", { class: "slot" + (has || mineView ? "" : " locked"), type: "button", "aria-label": o.title },
-    h("img", { src: o.cover_web || o.cover_url, alt: "", loading: "lazy" }),
+    h("img", { src: o.cover_thumb || o.cover_web || o.cover_url, alt: "", loading: "lazy", width: 320, height: 480 }),
     has ? h("span", { class: "tag ok lock" }, t("Tuo", "Yours")) : h("span", { class: "tag lock" }, "🔒"),
     h("strong", {}, o.title), h("span", { class: "small muted" }, "#" + pad(o.issue)));
   b.onclick = () => open(o, has);
