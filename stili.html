@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gli 8 stili — Strumstrip</title>
+<meta name="description" content="Otto stili grafici per il tuo fumetto: Cinematic 3D, European Comic, American Comic, Manga & Anime, Watercolor, Caricature, Graphic Novel, Vintage Pop.">
+<link rel="icon" href="assets/brand/strumstrip-logo.png">
+<link rel="stylesheet" href="css/strumstrip.css?v=21.0.0">
+<style></style>
+</head>
+<body>
+<main id="main">
+  <section class="wrap" style="padding:clamp(40px,7vw,90px) var(--gutter) 20px">
+    <p class="eyebrow" data-en="Art direction">Direzione artistica</p>
+    <h1 style="font-size:clamp(38px,6vw,78px)" data-en="One family, eight worlds.">Una famiglia, otto mondi.</h1>
+    <p class="lead" data-en="The same family drawn in eight styles: choose the one that tells your story best. Every style is available for every format.">La stessa famiglia disegnata in otto stili: scegli quello che racconta meglio la tua storia. Ogni stile è disponibile per tutti i formati.</p>
+  </section>
+  <section class="wrap" style="padding-bottom:30px"><img src="assets/brand/otto-stili-catalogo.webp" alt="Catalogo illustrato degli otto stili Strumstrip" style="border:3px solid var(--ink);border-radius:20px;box-shadow:var(--shadow-ink)" loading="lazy"></section>
+  <section class="section tight"><div class="wrap"><div class="grid g4" id="styles"></div>
+  <div class="notice info" style="margin-top:30px" data-en="Other styles on request: Noir, Indie, Franco-Belgian, Cartoon, Realistic, Superhero, Horror, Shōjo and Shōnen manga.">Altri stili su richiesta: Noir, Indie, Franco-belga, Cartone animato, Realistico, Supereroe, Horror, Manga Shōjo e Shōnen.</div></div></section>
+</main>
+<script type="module">
+import { initSite, $, h, t, onLang } from "./js/site.js";
+import { getStyles } from "./js/catalog.js";
+initSite();
+const { data: styles } = await getStyles();
+const render = () => $("#styles").replaceChildren(...styles.map((s, i) => h("article", { class: "panel", style: "padding:14px;display:flex;flex-direction:column;gap:8px" },
+  h("img", { src: s.image_url, alt: t("Esempio di stile ", "Style sample ") + s.name, loading: "lazy", style: "border-radius:10px;aspect-ratio:4/3;object-fit:cover" }),
+  h("span", { class: "book-meta", style: "margin:4px 0 0" }, String(i + 1).padStart(2, "0")), h("h3", { style: "margin:0" }, t(s.name, s.name_en)),
+  h("p", { class: "small muted", style: "margin:0" }, t(s.description, s.description_en)),
+  h("a", { class: "btn sm", style: "margin-top:auto", href: "configuratore.html?style=" + encodeURIComponent(s.name) }, t("Scegli questo stile", "Choose this style")))));
+render(); onLang(render);
+</script>
+</body>
+</html>

@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Strumstrip Originals — Catalogo</title>
+<meta name="description" content="Strumstrip Originals: venti universi narrativi originali in due collezioni, Graphic e Illustrated. Sinossi, personaggi, anteprime ed edizioni.">
+<link rel="icon" href="assets/brand/strumstrip-logo.png">
+<link rel="stylesheet" href="css/strumstrip.css?v=21.0.0">
+<style>
+.o-hero { background: var(--ink); color: #fff; padding: clamp(60px, 9vw, 110px) 0 clamp(40px, 6vw, 70px); position: relative; overflow: hidden; }
+.o-hero::after { content: ""; position: absolute; inset: 0; background-image: radial-gradient(#ffffff12 1.2px, transparent 1.4px); background-size: 14px 14px; pointer-events: none; }
+.o-hero h1 { color: #fff; max-width: 14ch; }
+.fan { position: absolute; right: max(2vw, calc((100vw - var(--maxw)) / 2)); top: 50%; translate: 0 -50%; width: min(34vw, 430px); aspect-ratio: 1; pointer-events: none; z-index: 1; }
+.fan img { position: absolute; width: 52%; aspect-ratio: 2/3; object-fit: cover; border-radius: 4px 10px 10px 4px; border: 3px solid #fff; box-shadow: 0 30px 60px -20px #000; left: 24%; top: 6%; transition: transform 1s var(--ease); }
+.fan img:nth-child(1) { transform: rotate(-16deg) translateX(-38%); }
+.fan img:nth-child(2) { transform: rotate(14deg) translateX(38%); }
+.fan img:nth-child(3) { transform: translateY(-4%); }
+.o-hero .wrap > * { position: relative; z-index: 2; }
+@media (max-width: 980px) { .fan { display: none; } }
+.o-hero .lead { color: #c9d6e8; }
+.o-hero .eyebrow { color: var(--sun); }
+.switch { display: inline-grid; grid-template-columns: 1fr 1fr; background: #ffffff14; border: 2px solid #ffffff33; border-radius: 999px; padding: 5px; margin-top: 26px; position: relative; z-index: 1; }
+.switch button { border: 0; background: transparent; color: #fff; font-weight: 700; padding: 11px 20px; border-radius: 999px; cursor: pointer; transition: background .3s var(--ease), color .3s; }
+.switch button[aria-pressed="true"] { background: var(--sun); color: var(--ink); }
+.tools { position: sticky; top: 70px; z-index: 20; background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); padding: 14px 0; }
+.tools .wrap { display: grid; grid-template-columns: 2fr repeat(3, 1fr) auto; gap: 10px; align-items: center; }
+.tools input, .tools select { padding: 10px 12px; }
+@media (max-width: 860px) { .tools { position: static; } .tools .wrap { grid-template-columns: 1fr 1fr; } .tools .wrap > :first-child { grid-column: 1 / -1; } }
+.catalog { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: clamp(18px, 2.6vw, 34px); }
+.catalog .book { background: none; border: 0; padding: 0; text-align: left; cursor: pointer; color: inherit; }
+.catalog .book svg.cover { width: 100%; height: auto; }
+.catalog .book p { font-size: 14px; color: var(--ink-soft); margin: 4px 0 0; }
+.empty { text-align: center; padding: 60px 0; }
+.universes { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
+.universe { padding: 20px; }
+.universe .thumbs { display: flex; margin: 12px 0 10px; }
+.universe .thumbs img { width: 54px; aspect-ratio: 2/3; object-fit: cover; border-radius: 3px; border: 2px solid var(--card); margin-right: -12px; box-shadow: 2px 2px 6px #0003; }
+/* scheda */
+.sheet { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(18px, 3vw, 36px); padding: clamp(20px, 3vw, 34px); }
+.sheet-art img, .sheet-art svg { width: 100%; height: auto; border-radius: 6px 12px 12px 6px; box-shadow: 10px 16px 30px -12px #0b1f3a99; }
+.sheet h2 { font-size: clamp(28px, 4vw, 44px); margin: 6px 0 10px; }
+.chars { display: grid; gap: 8px; margin: 10px 0 18px; }
+.char { display: grid; grid-template-columns: 38px 1fr; gap: 10px; align-items: center; padding: 8px 10px; background: var(--paper); border-radius: 10px; font-size: 14px; }
+.char .ini { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--sun); border: 2px solid var(--ink); font-weight: 800; }
+.editions { display: grid; gap: 8px; }
+.edition { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 12px; }
+.edition strong { font-size: 15px; }
+@media (max-width: 760px) { .sheet { grid-template-columns: 1fr; } .sheet-art { max-width: 300px; margin: 0 auto; } }
+/* reader */
+#reader { max-width: min(1300px, 96vw); background: #1a1d24; color: #fff; }
+.reader-bar { display: flex; gap: 10px; align-items: center; padding: 12px 16px; background: #0b0d12; }
+.reader-bar strong { margin-right: auto; }
+.reader-stage { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; gap: 8px; padding: 16px; }
+.reader-pages { display: flex; justify-content: center; gap: 2px; perspective: 1800px; min-height: 50vh; align-items: center; }
+.reader-pages img { max-height: 76vh; max-width: 100%; object-fit: contain; box-shadow: 0 10px 30px #0008; }
+.reader-pages.two img { max-width: 49.8%; }
+.reader-pages img.turn { animation: turn .45s var(--ease); transform-origin: left center; }
+@keyframes turn { from { transform: rotateY(-25deg); opacity: .4; } }
+.reader-stage > button { background: #ffffff1a; color: #fff; border: 0; border-radius: 10px; height: 64px; font-size: 26px; cursor: pointer; }
+.reader-stage > button:disabled { opacity: .25; }
+.cart-pill { position: fixed; right: 18px; bottom: 18px; z-index: 40; }
+</style>
+</head>
+<body>
+<main id="main">
+  <section class="o-hero">
+    <div class="fan" aria-hidden="true"><img src="assets/covers-web/originals-05.webp" alt=""><img src="assets/covers-web/originals-18.webp" alt=""><img src="assets/covers-web/originals-12.webp" alt=""></div>
+    <div class="wrap">
+      <p class="eyebrow">Strumstrip Originals · <span data-en="Collection 01">Collezione 01</span></p>
+      <h1 data-en="Stories to live. Worlds to discover.">Storie da vivere. Mondi da scoprire.</h1>
+      <p class="lead" data-en="Twenty narrative universes created by the studio, in two collections. The Graphic Collection keeps the vector covers as an independent art line; the Illustrated Collection presents the cinematic narrative covers.">Venti universi narrativi creati dallo studio, in due collezioni. La Graphic Collection conserva le copertine vettoriali come linea artistica autonoma; la Illustrated Collection presenta le copertine narrative e cinematografiche.</p>
+      <div class="switch" role="group" aria-label="Collezione">
+        <button type="button" id="c-illustrated" aria-pressed="true">Illustrated Collection</button>
+        <button type="button" id="c-graphic" aria-pressed="false">Graphic Collection</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="tools" role="search">
+    <div class="wrap">
+      <input id="q" type="search" placeholder="Cerca titolo, personaggio, universo…" data-en-placeholder="Search title, character, universe…" aria-label="Cerca">
+      <select id="f-genre" aria-label="Genere"></select>
+      <select id="f-style" aria-label="Stile"></select>
+      <select id="f-universe" aria-label="Universo"></select>
+      <button class="btn sm ghost" id="reset" type="button" data-en="Reset">Azzera</button>
+    </div>
+  </div>
+
+  <section class="section tight">
+    <div class="wrap">
+      <div class="row spread"><h2 id="col-title" style="margin:0">Illustrated Collection</h2><p id="count" class="muted" role="status" style="margin:0"></p></div>
+      <p id="col-note" class="muted" style="margin:6px 0 26px"></p>
+      <div class="catalog" id="catalog"></div>
+      <div class="empty" id="empty" hidden><div class="balloon" style="margin:0 auto 20px" data-en="Nothing here… try another filter!">Qui non c'è niente… prova un altro filtro!</div></div>
+    </div>
+  </section>
+
+  <section class="section" style="background:var(--paper-2)">
+    <div class="wrap">
+      <p class="eyebrow" data-en="Narrative universes">Universi narrativi</p>
+      <h2 data-en="Connected worlds.">Mondi collegati.</h2>
+      <p class="lead" data-en="Some titles share the same universe and characters. Choose a universe to filter the catalogue.">Alcuni titoli condividono lo stesso universo e gli stessi personaggi. Scegli un universo per filtrare il catalogo.</p>
+      <div class="universes" id="universes" style="margin-top:26px"></div>
+    </div>
+  </section>
+</main>
+
+<a class="btn ink cart-pill" href="negozio.html#carrello" id="cart-pill" hidden><span data-en="Cart">Carrello</span> (<span id="cart-n">0</span>)</a>
+
+<dialog id="sheet" aria-labelledby="s-title">
+  <button class="btn sm ghost dialog-close" type="button" id="s-close" data-en="Close ×">Chiudi ×</button>
+  <div class="sheet">
+    <div class="sheet-art" id="s-art"></div>
+    <div>
+      <p class="book-meta" id="s-meta"></p>
+      <h2 id="s-title"></h2>
+      <p id="s-logline" class="lead" style="font-size:18px"></p>
+      <p id="s-synopsis"></p>
+      <div class="row" id="s-tags" style="gap:6px;margin-bottom:14px"></div>
+      <h3 data-en="Characters">Personaggi</h3>
+      <div class="chars" id="s-chars"></div>
+      <h3 data-en="Editions">Edizioni</h3>
+      <div class="editions" id="s-editions"></div>
+      <p class="small muted" id="s-note" style="margin-top:10px"></p>
+      <div class="row" style="margin-top:16px">
+        <button class="btn" type="button" id="s-preview" hidden data-en="Flip through the preview">Sfoglia l'anteprima</button>
+        <a class="btn ghost" id="s-library" href="biblioteca.html" data-en="Open in the Library">Apri in Biblioteca</a>
+        <a class="link-arrow" id="s-custom" href="configuratore.html" data-en="A custom comic in this style">Un fumetto su misura in questo stile</a>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="reader" aria-labelledby="r-title">
+  <div class="reader-bar"><strong id="r-title"></strong><span id="r-pos" aria-live="polite"></span><button class="btn sm" type="button" id="r-mode"></button><button class="btn sm" type="button" id="r-close" data-en="Close">Chiudi</button></div>
+  <div class="reader-stage"><button type="button" id="r-prev" aria-label="Pagina precedente">‹</button><div class="reader-pages" id="r-pages"></div><button type="button" id="r-next" aria-label="Pagina successiva">›</button></div>
+</dialog>
+
+<script type="module">
+import { initSite, $, h, t, onLang, money, applyLang, toast } from "./js/site.js";
+import { getOriginals, getSetting } from "./js/catalog.js";
+import { graphicCover } from "./js/covers.js";
+import { cart } from "./js/cart.js";
+initSite();
+
+const { data: all } = await getOriginals();
+const params = new URLSearchParams(location.search);
+let collection = params.get("collection") === "graphic" ? "graphic" : "illustrated";
+const pad = (n) => String(n).padStart(2, "0");
+
+// filtri
+const fill = (sel, label, labelEn, key) => {
+  const vals = [...new Set(all.map((o) => o[key]).filter(Boolean))].sort((a, b) => a.localeCompare(b, "it"));
+  sel.replaceChildren(h("option", { value: "" }, t(label, labelEn)), ...vals.map((v) => h("option", { value: v }, v)));
+};
+const setupFilters = () => { const keep = ["f-genre", "f-style", "f-universe"].map((id) => $("#" + id).value); fill($("#f-genre"), "Tutti i generi", "All genres", "genre"); fill($("#f-style"), "Tutti gli stili", "All styles", "style"); fill($("#f-universe"), "Tutti gli universi", "All universes", "universe"); ["f-genre", "f-style", "f-universe"].forEach((id, i) => $("#" + id).value = keep[i]); };
+setupFilters();
+for (const k of ["genre", "style", "universe"]) if (params.get(k)) $("#f-" + k).value = params.get(k);
+if (params.get("q")) $("#q").value = params.get("q");
+
+const norm = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+function filtered() {
+  const q = norm($("#q").value.trim());
+  return all.filter((o) =>
+    (!$("#f-genre").value || o.genre === $("#f-genre").value) &&
+    (!$("#f-style").value || o.style === $("#f-style").value) &&
+    (!$("#f-universe").value || o.universe === $("#f-universe").value) &&
+    (!q || norm([o.title, o.title_en, o.logline, o.synopsis, o.genre, o.style, o.universe, ...(o.tags || []), ...(o.characters || []).map((c) => c.name)].join(" ")).includes(q)));
+}
+
+function coverEl(o, cls = "cover") {
+  if (collection === "graphic") return graphicCover(o, cls);
+  const img = h("img", { class: cls, src: o.cover_web || o.cover_url, alt: t("Copertina di ", "Cover of ") + o.title, loading: "lazy", width: 600, height: 900 });
+  img.onerror = () => img.replaceWith(h("div", { class: cls + " skeleton", style: "display:grid;place-items:center;aspect-ratio:2/3" }, t("Copertina in preparazione", "Cover in progress")));
+  return img;
+}
+
+function render() {
+  $("#c-illustrated").setAttribute("aria-pressed", String(collection === "illustrated"));
+  $("#c-graphic").setAttribute("aria-pressed", String(collection === "graphic"));
+  $("#col-title").textContent = collection === "graphic" ? "Graphic Collection" : "Illustrated Collection";
+  $("#col-note").textContent = collection === "graphic"
+    ? t("Venti copertine vettoriali originali, pensate come una serie grafica da collezionare.", "Twenty original vector covers, designed as a collectible graphic series.")
+    : t("Copertine narrative illustrate: apri un titolo per sinossi, personaggi, universo e anteprima.", "Illustrated narrative covers: open a title for synopsis, characters, universe and preview.");
+  const list = filtered().sort((a, b) => collection === "graphic" ? (a.graphic?.number ?? a.issue) - (b.graphic?.number ?? b.issue) : a.issue - b.issue);
+  $("#catalog").replaceChildren(...list.map((o, i) => {
+    const b = h("button", { class: "book reveal", type: "button", style: `--d:${Math.min(i, 12) * 0.04}s`, "aria-label": t("Apri la scheda di ", "Open the sheet of ") + o.title },
+      coverEl(o),
+      h("div", { class: "book-meta" }, "#" + pad(collection === "graphic" ? o.graphic?.number ?? o.issue : o.issue) + " · " + o.genre),
+      h("h3", {}, t(o.title, o.title_en)), h("p", {}, o.logline));
+    b.onclick = () => openSheet(o, b);
+    return b;
+  }));
+  $("#empty").hidden = list.length > 0;
+  $("#count").textContent = list.length + t(" titoli", " titles");
+  requestAnimationFrame(() => document.querySelectorAll("#catalog .reveal").forEach((e) => e.classList.add("in")));
+  const u = new URLSearchParams();
+  if (collection === "graphic") u.set("collection", "graphic");
+  for (const k of ["genre", "style", "universe"]) if ($("#f-" + k).value) u.set(k, $("#f-" + k).value);
+  if ($("#q").value.trim()) u.set("q", $("#q").value.trim());
+  history.replaceState(null, "", location.pathname + (u.size ? "?" + u : ""));
+}
+
+function renderUniverses() {
+  const groups = {};
+  for (const o of all) (groups[o.universe || "—"] ||= []).push(o);
+  $("#universes").replaceChildren(...Object.entries(groups).sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0])).map(([u, list]) => {
+    const card = h("button", { type: "button", class: "panel flat universe", style: "text-align:left;cursor:pointer" },
+      h("span", { class: "tag" + (list.length > 1 ? " sun" : "") }, list.length + t(list.length > 1 ? " titoli" : " titolo", list.length > 1 ? " titles" : " title")),
+      h("div", { class: "thumbs" }, list.map((o) => h("img", { src: o.cover_web || o.cover_url, alt: "", loading: "lazy" }))),
+      h("h3", { style: "margin:0 0 4px" }, u), h("p", { class: "small muted", style: "margin:0" }, list.map((o) => o.title).join(" · ")));
+    card.onclick = () => { $("#f-universe").value = u; render(); scrollTo({ top: $("#catalog").getBoundingClientRect().top + scrollY - 160, behavior: "smooth" }); };
+    return card;
+  }));
+}
+
+// scheda editoriale
+let current = null, lastFocus = null;
+function openSheet(o, trigger) {
+  current = o; lastFocus = trigger;
+  $("#s-art").replaceChildren(coverEl(o, ""));
+  $("#s-meta").textContent = `#${pad(o.issue)} · ${o.genre} · ${o.style}${o.universe ? " · " + o.universe : ""}`;
+  $("#s-title").textContent = t(o.title, o.title_en);
+  $("#s-logline").textContent = o.logline || "";
+  $("#s-synopsis").textContent = o.synopsis || "";
+  $("#s-tags").replaceChildren(...(o.tags || []).map((x) => h("span", { class: "tag" }, x)), h("span", { class: "tag " + (o.status === "disponibile" ? "ok" : "warn") }, ({ in_sviluppo: t("In sviluppo", "In development"), anteprima: t("Anteprima", "Preview"), disponibile: t("Disponibile", "Available"), archiviato: t("Archiviato", "Archived") })[o.status] || o.status));
+  $("#s-chars").replaceChildren(...(o.characters || []).map((c) => h("div", { class: "char" }, h("span", { class: "ini", "aria-hidden": "true" }, c.name.trim()[0]), h("div", {}, h("strong", {}, c.name), " — ", c.role, c.traits ? h("div", { class: "small muted" }, c.traits) : null))));
+  const eds = (o.editions || []).filter((e) => e.collection === collection);
+  $("#s-editions").replaceChildren(...eds.map((e) => {
+    const add = h("button", { class: "btn sm", type: "button" }, t("Aggiungi al carrello", "Add to cart"));
+    add.onclick = () => { cart.add(o.issue, e.id); add.textContent = t("Aggiunto ✓", "Added ✓"); toast(t("Aggiunto al carrello: ", "Added to cart: ") + o.title + " · " + t(e.label, e.label_en)); };
+    return h("div", { class: "edition" }, h("div", {}, h("strong", {}, t(e.label, e.label_en)), h("div", { class: "small muted" }, money(e.price_cents / 100))), add);
+  }));
+  $("#s-note").textContent = o.status === "disponibile" ? "" : t("Titolo in sviluppo: puoi prenotarlo dal carrello. Lo studio confermerà disponibilità e pagamento prima di qualsiasi addebito.", "Title in development: you can reserve it from the cart. The studio confirms availability and payment before any charge.");
+  $("#s-custom").href = "configuratore.html?" + new URLSearchParams({ style: o.style, genre: o.genre });
+  $("#s-library").href = "biblioteca.html?issue=" + o.issue;
+  preparePreview(o);
+  $("#sheet").showModal();
+  history.replaceState(null, "", location.pathname + "?" + new URLSearchParams({ ...(collection === "graphic" ? { collection } : {}), issue: o.issue }));
+}
+$("#s-close").onclick = () => $("#sheet").close();
+$("#sheet").addEventListener("click", (e) => { if (e.target === $("#sheet")) $("#sheet").close(); });
+$("#sheet").addEventListener("close", () => { lastFocus?.focus(); render(); });
+
+// anteprima: pagine da DB (preview_pages) o manifest statico previews/originals-NN/manifest.json
+let token = 0;
+async function preparePreview(o) {
+  const my = ++token, btn = $("#s-preview");
+  btn.hidden = true;
+  let pages = Array.isArray(o.preview_pages) && o.preview_pages.length ? o.preview_pages : null;
+  if (!pages) {
+    try {
+      const base = `previews/originals-${pad(o.issue)}/`;
+      const r = await fetch(base + "manifest.json", { cache: "no-cache" });
+      if (r.ok) { const m = await r.json(); if (Array.isArray(m.pages) && m.pages.length <= 40 && m.pages.every((p) => /^page-[0-9]{2,3}\.(jpe?g|png|webp)$/.test(p))) pages = m.pages.map((p) => base + p); }
+    } catch {}
+  }
+  if (my !== token || !pages) return;
+  btn.hidden = false;
+  btn.onclick = () => openReader(t(o.title, o.title_en), pages);
+}
+
+// reader sfogliabile
+let rp = [], ri = 0, spread = !matchMedia("(max-width:760px)").matches;
+function drawReader(dir = 0) {
+  const n = spread && ri > 0 ? 2 : 1, end = Math.min(rp.length, ri + n);
+  const box = $("#r-pages"); box.classList.toggle("two", end - ri === 2);
+  box.replaceChildren(...rp.slice(ri, end).map((src, k) => h("img", { src, alt: t("Pagina ", "Page ") + (ri + k + 1), class: dir ? "turn" : "" })));
+  $("#r-pos").textContent = (ri + 1) + (end - ri > 1 ? "–" + end : "") + " / " + rp.length;
+  $("#r-prev").disabled = ri === 0; $("#r-next").disabled = end >= rp.length;
+  $("#r-mode").textContent = spread ? t("Pagina singola", "Single page") : t("Doppia pagina", "Spread");
+}
+function move(d) {
+  if (d > 0) { const s = spread && ri > 0 ? 2 : 1; if (ri + s < rp.length) ri += s; else return; }
+  else { if (!ri) return; ri = spread ? Math.max(0, ri - 2) : ri - 1; if (spread && ri > 0 && ri % 2 === 0) ri--; }
+  drawReader(d);
+}
+function openReader(title, pages) { rp = pages; ri = 0; $("#r-title").textContent = title; $("#reader").showModal(); drawReader(); }
+$("#r-prev").onclick = () => move(-1); $("#r-next").onclick = () => move(1);
+$("#r-mode").onclick = () => { spread = !spread; if (spread && ri > 0 && ri % 2 === 0) ri--; drawReader(); };
+$("#r-close").onclick = () => $("#reader").close();
+$("#reader").addEventListener("keydown", (e) => { if (e.key === "ArrowRight") move(1); if (e.key === "ArrowLeft") move(-1); });
+let sx = null; $("#r-pages").addEventListener("touchstart", (e) => sx = e.touches[0].clientX, { passive: true });
+$("#r-pages").addEventListener("touchend", (e) => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) move(dx < 0 ? 1 : -1); sx = null; });
+
+// eventi
+$("#c-illustrated").onclick = () => { collection = "illustrated"; render(); };
+$("#c-graphic").onclick = () => { collection = "graphic"; render(); };
+let deb; $("#q").oninput = () => { clearTimeout(deb); deb = setTimeout(render, 160); };
+for (const id of ["f-genre", "f-style", "f-universe"]) $("#" + id).onchange = render;
+$("#reset").onclick = () => { $("#q").value = ""; ["f-genre", "f-style", "f-universe"].forEach((id) => $("#" + id).value = ""); render(); };
+const pill = () => { $("#cart-n").textContent = cart.count; $("#cart-pill").hidden = !cart.count; };
+cart.onChange(pill); pill();
+onLang(() => { setupFilters(); render(); renderUniverses(); });
+
+render(); renderUniverses();
+const deep = Number(params.get("issue"));
+if (deep) { const o = all.find((x) => x.issue === deep); if (o) openSheet(o, null); }
+</script>
+</body>
+</html>

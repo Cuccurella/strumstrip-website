@@ -1,0 +1,1617 @@
+{
+ "version": 21,
+ "styles": [
+  {
+   "id": "cinematic-3d",
+   "name": "Cinematic 3D",
+   "name_en": "Cinematic 3D",
+   "description": "Volumi morbidi, luce da film d'animazione, espressioni calde.",
+   "description_en": "Soft volumes, animated-film lighting, warm expressions.",
+   "image_url": "assets/styles/cinematic-3d.webp",
+   "sort": 10,
+   "active": true
+  },
+  {
+   "id": "european-comic",
+   "name": "European Comic",
+   "name_en": "European Comic",
+   "description": "Linea chiara, colori pieni e ambientazioni ricche di dettagli.",
+   "description_en": "Clear line, flat colours and richly detailed settings.",
+   "image_url": "assets/styles/european-comic.webp",
+   "sort": 20,
+   "active": true
+  },
+  {
+   "id": "american-comic",
+   "name": "American Comic",
+   "name_en": "American Comic",
+   "description": "Inchiostri decisi, contrasti dinamici ed energia da supereroi.",
+   "description_en": "Bold inks, dynamic contrast and superhero energy.",
+   "image_url": "assets/styles/american-comic.webp",
+   "sort": 30,
+   "active": true
+  },
+  {
+   "id": "manga-anime",
+   "name": "Manga & Anime",
+   "name_en": "Manga & Anime",
+   "description": "Occhi espressivi, linee cinetiche e regia emotiva.",
+   "description_en": "Expressive eyes, speed lines and emotional framing.",
+   "image_url": "assets/styles/manga-anime.webp",
+   "sort": 40,
+   "active": true
+  },
+  {
+   "id": "watercolor",
+   "name": "Watercolor",
+   "name_en": "Watercolor",
+   "description": "Acquerello delicato, bordi sfumati, atmosfera da diario.",
+   "description_en": "Delicate watercolour, soft edges, journal atmosphere.",
+   "image_url": "assets/styles/watercolor.webp",
+   "sort": 50,
+   "active": true
+  },
+  {
+   "id": "caricature",
+   "name": "Caricature",
+   "name_en": "Caricature",
+   "description": "Proporzioni esagerate e umorismo affettuoso.",
+   "description_en": "Exaggerated proportions and affectionate humour.",
+   "image_url": "assets/styles/caricature.webp",
+   "sort": 60,
+   "active": true
+  },
+  {
+   "id": "graphic-novel",
+   "name": "Graphic Novel",
+   "name_en": "Graphic Novel",
+   "description": "Toni realistici, luce drammatica, narrazione adulta.",
+   "description_en": "Realistic tones, dramatic light, mature storytelling.",
+   "image_url": "assets/styles/graphic-novel.webp",
+   "sort": 70,
+   "active": true
+  },
+  {
+   "id": "vintage-pop",
+   "name": "Vintage Pop",
+   "name_en": "Vintage Pop",
+   "description": "Retini, colori pop e sapore da albo anni '60.",
+   "description_en": "Halftones, pop colours and 1960s comic-book flavour.",
+   "image_url": "assets/styles/vintage-pop.webp",
+   "sort": 80,
+   "active": true
+  }
+ ],
+ "originals": [
+  {
+   "issue": 1,
+   "title": "Sentinella Zero",
+   "title_en": "Sentinel Zero",
+   "logline": "Una vigilante protegge una metropoli futuristica",
+   "synopsis": "Quando i blackout cominciano a spegnere un quartiere dopo l'altro, Nora Vitale indossa la tuta cremisi che il padre ingegnere non ha mai collaudato. Sentinella Zero non ha superpoteri: ha ingegno, ostinazione e una città da proteggere.",
+   "genre": "Supereroi",
+   "style": "American Comic",
+   "universe": "Neo Porto",
+   "characters": [
+    {
+     "name": "Nora Vitale / Sentinella Zero",
+     "role": "Protagonista",
+     "traits": "Ingegnera notturna, testarda, ironica"
+    },
+    {
+     "name": "Ettore Vitale",
+     "role": "Mentore",
+     "traits": "Inventore scomparso, voce nei messaggi registrati"
+    },
+    {
+     "name": "Il Sindaco Grigio",
+     "role": "Antagonista",
+     "traits": "Controlla la rete elettrica della città"
+    }
+   ],
+   "tags": [
+    "supereroi",
+    "metropoli",
+    "origini"
+   ],
+   "cover_url": "covers/originals-01.jpg",
+   "cover_web": "assets/covers-web/originals-01.webp",
+   "graphic": {
+    "bg": "#051a2d",
+    "accent": "#a60e35",
+    "shape": "hero",
+    "number": 3
+   },
+   "editions": [
+    {
+     "id": "poster",
+     "collection": "graphic",
+     "label": "Poster artistico A3",
+     "label_en": "A3 art poster",
+     "price_cents": 1290
+    },
+    {
+     "id": "card",
+     "collection": "graphic",
+     "label": "Cartolina da collezione",
+     "label_en": "Collector postcard",
+     "price_cents": 390
+    },
+    {
+     "id": "digital",
+     "collection": "illustrated",
+     "label": "Albo digitale",
+     "label_en": "Digital issue",
+     "price_cents": 299
+    },
+    {
+     "id": "deluxe",
+     "collection": "illustrated",
+     "label": "Edizione deluxe digitale",
+     "label_en": "Digital deluxe edition",
+     "price_cents": 599
+    },
+    {
+     "id": "print",
+     "collection": "illustrated",
+     "label": "Edizione cartacea",
+     "label_en": "Print edition",
+     "price_cents": 1299
+    }
+   ],
+   "status": "in_sviluppo",
+   "sort": 1
+  },
+  {
+   "issue": 2,
+   "title": "La mappa perduta",
+   "title_en": "The Lost Map",
+   "logline": "Una cartografa alla ricerca di una città nascosta",
+   "synopsis": "Lia, cartografa di provincia, eredita una mappa che si aggiorna da sola. Con il fratello Teo e il cane Bussola parte verso una città che nessun atlante registra, inseguita da chi vuole cancellarla per sempre.",
+   "genre": "Avventura",
+   "style": "European Comic",
+   "universe": "Le Terre Disegnate",
+   "characters": [
+    {
+     "name": "Lia Ferri",
+     "role": "Protagonista",
+     "traits": "Cartografa curiosa e metodica"
+    },
+    {
+     "name": "Teo Ferri",
+     "role": "Spalla",
+     "traits": "Fratello minore, impulsivo"
+    },
+    {
+     "name": "Bussola",
+     "role": "Mascotte",
+     "traits": "Cane fiutatore di sentieri"
+    }
+   ],
+   "tags": [
+    "avventura",
+    "esplorazione",
+    "mappe"
+   ],
+   "cover_url": "covers/originals-02.jpg",
+   "cover_web": "assets/covers-web/originals-02.webp",
+   "graphic": {
+    "bg": "#104d50",
+    "accent": "#fea24f",
+    "shape": "mountain",
+    "number": 2
+   },
+   "editions": [
+    {
+     "id": "poster",
+     "collection": "graphic",
+     "label": "Poster artistico A3",
+     "label_en": "A3 art poster",
+     "price_cents": 1290
+    },
+    {
+     "id": "card",
+     "collection": "graphic",
+     "label": "Cartolina da collezione",
+     "label_en": "Collector postcard",
+     "price_cents": 390
+    },
+    {
+     "id": "digital",
+     "collection": "illustrated",
+     "label": "Albo digitale",
+     "label_en": "Digital issue",
+     "price_cents": 299
+    },
+    {
+     "id": "deluxe",
+     "collection": "illustrated",
+     "label": "Edizione deluxe digitale",
+     "label_en": "Digital deluxe edition",
+     "price_cents": 599
+    },
+    {
+     "id": "print",
+     "collection": "illustrated",
+     "label": "Edizione cartacea",
+     "label_en": "Print edition",
+     "price_cents": 1299
+    }
+   ],
+   "status": "in_sviluppo",
+   "sort": 2
+  },
+  {
+   "issue": 3,
+   "title": "Il caffè impossibile",
+   "title_en": "The Impossible Coffee",
+   "logline": "Un barista alle prese con clienti stravaganti",
+   "synopsis": "Ogni mattina il bar di Gino diventa un palcoscenico: clienti che ordinano l'impossibile, un barboncino critico gastronomico e una macchina dell'espresso con un carattere tutto suo. Commedia a episodi da una pagina.",
+   "genre": "Umoristico",
+   "style": "Caricature",
+   "universe": "Quartiere Caffè",
+   "characters": [
+    {
+     "name": "Gino",
+     "role": "Protagonista",
+     "traits": "Barista paziente fino a un certo punto"
+    },
+    {
+     "name": "Signora Pina",
+     "role": "Cliente fissa",
+     "traits": "Ordina sempre qualcosa che non esiste"
+    },
+    {
+     "name": "Brio",
+     "role": "Mascotte",
+     "traits": "Cane con opinioni sul cappuccino"
+    }
+   ],
+   "tags": [
+    "commedia",
+    "episodi",
+    "quotidiano"
+   ],
+   "cover_url": "covers/originals-03.jpg",
+   "cover_web": "assets/covers-web/originals-03.webp",
+   "graphic": {
+    "bg": "#fea24f",
+    "accent": "#a60e35",
+    "shape": "coffee",
+    "number": 6
+   },
+   "editions": [
+    {
+     "id": "poster",
+     "collection": "graphic",
+     "label": "Poster artistico A3",
+     "label_en": "A3 art poster",
+     "price_cents": 1290
+    },
+    {
+     "id": "card",
+     "collection": "graphic",
+     "label": "Cartolina da collezione",
+     "label_en": "Collector postcard",
+     "price_cents": 390
+    },
+    {
+     "id": "digital",
+     "collection": "illustrated",
+     "label": "Albo digitale",
+     "label_en": "Digital issue",
+     "price_cents": 299
+    },
+    {
+     "id": "deluxe",
+     "collection": "illustrated",
+     "label": "Edizione deluxe digitale",
+     "label_en": "Digital deluxe edition",
+     "price_cents": 599
+    },
+    {
+     "id": "print",
+     "collection": "illustrated",
+     "label": "Edizione cartacea",
+     "label_en": "Print edition",
+     "price_cents": 1299
+    }
+   ],
+   "status": "in_sviluppo",
+   "sort": 3
+  },
+  {
+   "issue": 4,
+   "title": "Missione Pianeta Dino",
+   "title_en": "Mission Dino Planet",
+   "logline": "Viaggio spaziale e mondi preistorici",
+   "synopsis": "Un errore di rotta porta la navetta scuola dei fratelli Sole su un pianeta abitato da dinosauri evoluti. Con il robot Bip dovranno riparare il motore e convincere i giganti che gli umani non sono una minaccia.",
+   "genre": "Fantascienza",
+   "style": "Cinematic 3D",
+   "universe": "Orbita Giurassica",
+   "characters": [
+    {
+     "name": "Max Sole",
+     "role": "Protagonista",
+     "traits": "Pilota in erba, coraggioso"
+    },
+    {
+     "name": "Emma Sole",
+     "role": "Co-protagonista",
+     "traits": "Scienziata, pragmatica"
+    },
+    {
+     "name": "Bip",
+     "role": "Robot",
+     "traits": "Assistente di bordo, timoroso"
+    }
+   ],
+   "tags": [
+    "fantascienza",
+    "dinosauri",
+    "famiglia"
+   ],
+   "cover_url": "covers/originals-04.jpg",
+   "cover_web": "assets/covers-web/originals-04.webp",
+   "graphic": {
+    "bg": "#123b58",
+    "accent": "#10bbc3",
+    "shape": "planet",
+    "number": 1
+   },
+   "editions": [
+    {
+     "id": "poster",
+     "collection": "graphic",
+     "label": "Poster artistico A3",
+     "label_en": "A3 art poster",
+     "price_cents": 1290
+    },
+    {
+     "id": "card",
+     "collection": "graphic",
+     "label": "Cartolina da collezione",
+     "label_en": "Collector postcard",
+     "price_cents": 390
+    },
+    {
+     "id": "digital",
+     "collection": "illustrated",
+     "label": "Albo digitale",
+     "label_en": "Digital issue",
+     "price_cents": 299
+    },
+    {
+     "id": "deluxe",
+     "collection": "illustrated",
+     "label": "Edizione deluxe digitale",
+     "label_en": "Digital deluxe edition",
+     "price_cents": 599
+    },
+    {
+     "id": "print",
+     "collection": "illustrated",
+     "label": "Edizione cartacea",
+     "label_en": "Print edition",
+     "price_cents": 1299
+    }
+   ],
+   "status": "in_sviluppo",
+   "sort": 4
+  },
+  {
+   "issue": 5,
+   "title": "L'ombra del binario 7",
+   "title_en": "The Shadow of Platform 7",
+   "logline": "Un investigatore nella notte della città",
+   "synopsis": "Pioggia, treni notturni e un biglietto senza destinazione. L'ispettore Corso indaga su una scomparsa avvenuta tra il binario 6 e il binario 8 — dove un binario 7 ufficialmente non esiste.",
+   "genre": "Mistero",
+   "style": "Noir",
+   "universe": "Città Fumo",
+   "characters": [
+    {
+     "name": "Ispettore Corso",
+     "role": "Protagonista",
+     "traits": "Disilluso, metodico"
+    },
+    {
+     "name": "Vera Lanz",
+     "role": "Testimone",
+     "traits": "Cantante, nasconde qualcosa"
+    },
+    {
+     "name": "L'uomo del binario",
+     "role": "Mistero",
+     "traits": "Figura che appare solo di notte"
+    }
+   ],
+   "tags": [
+    "noir",
+    "mistero",
+    "treni"
+   ],
+   "cover_url": "covers/originals-05.jpg",
+   "cover_web": "assets/covers-web/originals-05.webp",
+   "graphic": {
+    "bg": "#101820",
+    "accent": "#b8b8b8",
+    "shape": "detective",
+    "number": 9
+   },
+   "editions": [
+    {
+     "id": "poster",
+     "collection": "graphic",
+     "label": "Poster artistico A3",
+     "label_en": "A3 art poster",
+     "price_cents": 1290
+    },
+    {
+     "id": "card",
+     "collection": "graphic",
+     "label": "Cartolina da collezione",
+     "label_en": "Collector postcard",
+     "price_cents": 390
+    },
+    {
+     "id": "digital",
+     "collection": "illustrated",
+     "label": "Albo digitale",
+     "label_en": "Digital issue",
+     "price_cents": 299
+    },
+    {
+     "id": "deluxe",
+     "collection": "illustrated",
+     "label": "Edizione deluxe digitale",
+     "label_en": "Digital deluxe edition",
+     "price_cents": 599
+    },
+    {
+     "id": "print",
+     "collection": "illustrated",
+     "label": "Edizione cartacea",
+     "label_en": "Print edition",
+     "price_cents": 1299
+    }
+   ],
+   "status": "in_sviluppo",
+   "sort": 5
+  },
+  {
+   "issue": 6,
+   "title": "Il drago in ritardo",
+   "title_en": "The Late Little Dragon",
+   "logline": "Un piccolo drago combina guai nel regno",
+   "synopsis": "Fumo è un piccolo drago che arriva sempre tardi: alle lezioni di volo, alle feste, perfino alle profezie. Quando il regno perde il suo tempo, sarà proprio il ritardatario cronico a doverlo ritrovare con i suoi amici umani.",
+   "genre": "Fantasy",
+   "style": "Cartone animato",
+   "universe": "Regno di Campanula",
+   "characters": [
+    {
+     "name": "Fumo",
+     "role": "Protagonista",
+     "traits": "Drago pasticcione dal cuore grande"
+    },
+    {
+     "name": "Gemma e Pip",
+     "role": "Amici",
+     "traits": "Fratelli del villaggio"
+    },
+    {
+     "name": "Strummy",
+     "role": "Cameo",
+     "traits": "Il lemure di Strumstrip, custode dell'orologio"
+    }
+   ],
+   "tags": [
+    "fantasy",
+    "amicizia",
+    "kids"
+   ],
+   "cover_url": "covers/originals-06.jpg",
+   "cover_web": "assets/covers-web/originals-06.webp",
+   "graphic": {
+    "bg": "#068187",
+    "accent": "#fea24f",
+    "shape": "dragon",
+    "number": 12
+   },
+   "editions": [
+    {
+     "id": "poster",
+     "collection": "graphic",
+     "label": "Poster artistico A3",
+     "label_en": "A3 art poster",
+     "price_cents": 1290
+    },
+    {
+     "id": "card",
+     "collection": "graphic",
+     "label": "Cartolina da collezione",
+     "label_en": "Collector postcard",
+     "price_cents": 390
+    },
+    {
+     "id": "digital",
+     "collection": "illustrated",
+     "label": "Albo digitale",
+     "label_en": "Digital issue",
+     "price_cents": 299
+    },
+    {
+     "id": "deluxe",
+     "collection": "illustrated",
+     "label": "Edizione deluxe digitale",
+     "label_en": "Digital deluxe edition",
+     "price_cents": 599
+    },
+    {
+     "id": "print",
+     "collection": "illustrated",
+     "label": "Edizione cartacea",
+     "label_en": "Print edition",
+     "price_cents": 1299
+    }
+   ],
+   "status": "in_sviluppo",
+   "sort": 6
+  },
+  {
+   "issue": 7,
+   "title": "La casa senza ore",
+   "title_en": "The House Without Hours",
+   "logline": "Un mistero gotico in una villa abbandonata",
+   "synopsis": "Tre ragazzi entrano per scommessa in una villa dove tutti gli orologi sono fermi alla stessa ora. Ma il tempo, lì dentro, non si è fermato: si è nascosto.",
+   "genre": "Horror",
+   "style": "Horror",
+   "universe": "Villa Orsini",
+   "characters": [
+    {
+     "name": "Marco",
+     "role": "Protagonista",
+     "traits": "Scettico"
+    },
+    {
+     "name": "Giulia",
+     "role": "Co-protagonista",
+     "traits": "Appassionata di misteri"
+    },
+    {
+     "name": "Il Custode",
+     "role": "Antagonista",
+     "traits": "Presenza che vive tra le lancette"
+    }
+   ],
+   "tags": [
+    "horror",
+    "mistero",
+    "gotico"
+   ],
+   "cover_url": "covers/originals-07.jpg",
+   "cover_web": "assets/covers-web/originals-07.webp",
+   "graphic": {
+    "bg": "#25262b",
+    "accent": "#a60e35",
+    "shape": "house",
+    "number": 15
+   },
+   "editions": [
+    {
+     "id": "poster",
+     "collection": "graphic",
+     "label": "Poster artistico A3",
+     "label_en": "A3 art poster",
+     "price_cents": 1290
+    },
+    {
+     "id": "card",
+     "collection": "graphic",
+     "label": "Cartolina da collezione",
+     "label_en": "Collector postcard",
+     "price_cents": 390
+    },
+    {
+     "id": "digital",
+     "collection": "illustrated",
+     "label": "Albo digitale",
+     "label_en": "Digital issue",
+     "price_cents": 299
+    },
+    {
+     "id": "deluxe",
+     "collection": "illustrated",
+     "label": "Edizione deluxe digitale",
+     "label_en": "Digital deluxe edition",
+     "price_cents": 599
+    },
+    {
+     "id": "print",
+     "collection": "illustrated",
+     "label": "Edizione cartacea",
+     "label_en": "Print edition",
+     "price_cents": 1299
+    }
+   ],
+   "status": "in_sviluppo",
+   "sort": 7
+  },
+  {
+   "issue": 8,
+   "title": "Quando fiorisce aprile",
+   "title_en": "When April Blooms",
+   "logline": "Due studenti e un incontro inatteso",
+   "synopsis": "Aprile, petali e un taccuino dimenticato su una panchina. Hana e Ren si scrivono senza sapere chi sia l'altro, mentre il festival di primavera si avvicina.",
+   "genre": "Romantico",
+   "style": "Manga Shōjo",
+   "universe": "Liceo Sakuragaoka",
+   "characters": [
+    {
+     "name": "Hana",
+     "role": "Protagonista",
+     "traits": "Timida, illustratrice"
+    },
+    {
+     "name": "Ren",
+     "role": "Protagonista",
+     "traits": "Musicista, distratto"
+    },
+    {
+     "name": "Aiko",
+     "role": "Amica",
+     "traits": "Organizza il festival"
+    }
+   ],
+   "tags": [
+    "romantico",
+    "shōjo",
+    "scuola"
+   ],
+   "cover_url": "covers/originals-08.jpg",
+   "cover_web": "assets/covers-web/originals-08.webp",
+   "graphic": {
+    "bg": "#f2e4da",
+    "accent": "#a60e35",
+    "shape": "flower",
+    "number": 16
+   },
+   "editions": [
+    {
+     "id": "poster",
+     "collection": "graphic",
+     "label": "Poster artistico A3",
+     "label_en": "A3 art poster",
+     "price_cents": 1290
+    },
+    {
+     "id": "card",
+     "collection": "graphic",
+     "label": "Cartolina da collezione",
+     "label_en": "Collector postcard",
+     "price_cents": 390
+    },
+    {
+     "id": "digital",
+     "collection": "illustrated",
+     "label": "Albo digitale",
+     "label_en": "Digital issue",
+     "price_cents": 299
+    },
+    {
+     "id": "deluxe",
+     "collection": "illustrated",
+     "label": "Edizione deluxe digitale",
+     "label_en": "Digital deluxe edition",
+     "price_cents": 599
+    },
+    {
+     "id": "print",
+     "collection": "illustrated",
+     "label": "Edizione cartacea",
+     "label_en": "Print edition",
+     "price_cents": 1299
+    }
+   ],
+   "status": "in_sviluppo",
+   "sort": 8
+  },
+  {
+   "issue": 9,
+   "title": "L'ultimo torneo",
+   "title_en": "The Last Tournament",
+   "logline": "Un giovane atleta affronta la sfida decisiva",
+   "synopsis": "Ultima partita, ultimi secondi. Kai ha un tiro per cambiare la stagione della sua squadra di quartiere — e la sua vita. Un manga sportivo sull'amicizia e sul coraggio di sbagliare.",
+   "genre": "Azione",
+   "style": "Manga & Anime",
+   "universe": "Arena Nord",
+   "characters": [
+    {
+     "name": "Kai",
+     "role": "Protagonista",
+     "traits": "Playmaker istintivo"
+    },
+    {
+     "name": "Coach Rina",
+     "role": "Mentore",
+     "traits": "Ex campionessa"
+    },
+    {
+     "name": "Daichi",
+     "role": "Rivale",
+     "traits": "Capitano avversario"
+    }
+   ],
+   "tags": [
+    "sport",
+    "shōnen",
+    "amicizia"
+   ],
+   "cover_url": "covers/originals-09.jpg",
+   "cover_web": "assets/covers-web/originals-09.webp",
+   "graphic": {
+    "bg": "#f5e8d8",
+    "accent": "#a60e35",
+    "shape": "fighter",
+    "number": 4
+   },
+   "editions": [
+    {
+     "id": "poster",
+     "collection": "graphic",
+     "label": "Poster artistico A3",
+     "label_en": "A3 art poster",
+     "price_cents": 1290
+    },
+    {
+     "id": "card",
+     "collection": "graphic",
+     "label": "Cartolina da collezione",
+     "label_en": "Collector postcard",
+     "price_cents": 390
+    },
+    {
+     "id": "digital",
+     "collection": "illustrated",
+     "label": "Albo digitale",
+     "label_en": "Digital issue",
+     "price_cents": 299
+    },
+    {
+     "id": "deluxe",
+     "collection": "illustrated",
+     "label": "Edizione deluxe digitale",
+     "label_en": "Digital deluxe edition",
+     "price_cents": 599
+    },
+    {
+     "id": "print",
+     "collection": "illustrated",
+     "label": "Edizione cartacea",
+     "label_en": "Print edition",
+     "price_cents": 1299
+    }
+   ],
+   "status": "in_sviluppo",
+   "sort": 9
+  },
+  {
+   "issue": 10,
+   "title": "Lettere al mare",
+   "title_en": "Letters to the Sea",
+   "logline": "Ricordi, viaggi e piccoli momenti di vita",
+   "synopsis": "Sofia ritrova le lettere che la nonna scriveva al mare. Rileggendole, ripercorre una vita di partenze e ritorni, in un diario ad acquerello sul tempo e sulla memoria.",
+   "genre": "Autobiografico",
+   "style": "Watercolor",
+   "universe": "Costa d'Inchiostro",
+   "characters": [
+    {
+     "name": "Sofia",
+     "role": "Protagonista",
+     "traits": "Viaggiatrice, malinconica"
+    },
+    {
+     "name": "Nonna Adele",
+     "role": "Voce",
+     "traits": "Autrice delle lettere"
+    }
+   ],
+   "tags": [
+    "memoir",
+    "viaggio",
+    "acquerello"
+   ],
+   "cover_url": "covers/originals-10.jpg",
+   "cover_web": "assets/covers-web/originals-10.webp",
+   "graphic": {
+    "bg": "#dbece8",
+    "accent": "#d17d58",
+    "shape": "sea",
+    "number": 5
+   },
+   "editions": [
+    {
+     "id": "poster",
+     "collection": "graphic",
+     "label": "Poster artistico A3",
+     "label_en": "A3 art poster",
+     "price_cents": 1290
+    },
+    {
+     "id": "card",
+     "collection": "graphic",
+     "label": "Cartolina da collezione",
+     "label_en": "Collector postcard",
+     "price_cents": 390
+    },
+    {
+     "id": "digital",
+     "collection": "illustrated",
+     "label": "Albo digitale",
+     "label_en": "Digital issue",
+     "price_cents": 299
+    },
+    {
+     "id": "deluxe",
+     "collection": "illustrated",
+     "label": "Edizione deluxe digitale",
+     "label_en": "Digital deluxe edition",
+     "price_cents": 599
+    },
+    {
+     "id": "print",
+     "collection": "illustrated",
+     "label": "Edizione cartacea",
+     "label_en": "Print edition",
+     "price_cents": 1299
+    }
+   ],
+   "status": "in_sviluppo",
+   "sort": 10
+  },
+  {
+   "issue": 11,
+   "title": "La città dei silenzi",
+   "title_en": "The City of Silences",
+   "logline": "Una storia di solitudine e rinascita urbana",
+   "synopsis": "In una metropoli dove nessuno si guarda negli occhi, Elena smette di parlare. Una graphic novel sulla solitudine urbana e sulle piccole crepe da cui entra la luce.",
+   "genre": "Drammatico",
+   "style": "Graphic Novel",
+   "universe": "Città Pioggia",
+   "characters": [
+    {
+     "name": "Elena",
+     "role": "Protagonista",
+     "traits": "Architetta in crisi"
+    },
+    {
+     "name": "Il vicino Bruno",
+     "role": "Spalla",
+     "traits": "Anziano custode di piante"
+    }
+   ],
+   "tags": [
+    "drammatico",
+    "urbano",
+    "rinascita"
+   ],
+   "cover_url": "covers/originals-11.jpg",
+   "cover_web": "assets/covers-web/originals-11.webp",
+   "graphic": {
+    "bg": "#202d3b",
+    "accent": "#d8b27b",
+    "shape": "city",
+    "number": 7
+   },
+   "editions": [
+    {
+     "id": "poster",
+     "collection": "graphic",
+     "label": "Poster artistico A3",
+     "label_en": "A3 art poster",
+     "price_cents": 1290
+    },
+    {
+     "id": "card",
+     "collection": "graphic",
+     "label": "Cartolina da collezione",
+     "label_en": "Collector postcard",
+     "price_cents": 390
+    },
+    {
+     "id": "digital",
+     "collection": "illustrated",
+     "label": "Albo digitale",
+     "label_en": "Digital issue",
+     "price_cents": 299
+    },
+    {
+     "id": "deluxe",
+     "collection": "illustrated",
+     "label": "Edizione deluxe digitale",
+     "label_en": "Digital deluxe edition",
+     "price_cents": 599
+    },
+    {
+     "id": "print",
+     "collection": "illustrated",
+     "label": "Edizione cartacea",
+     "label_en": "Print edition",
+     "price_cents": 1299
+    }
+   ],
+   "status": "in_sviluppo",
+   "sort": 11
+  },
+  {
+   "issue": 12,
+   "title": "Radio Marte",
+   "title_en": "Radio Mars",
+   "logline": "Un'inventrice intercetta un segnale misterioso",
+   "synopsis": "Ada, inventrice di radio, capta un segnale da Marte che trasmette canzoni italiane. Un'avventura pop tra scienza, swing e un robot che vuole imparare a ballare.",
+   "genre": "Fantascienza",
+   "style": "Vintage Pop",
+   "universe": "Retro-Futuro 1962",
+   "characters": [
+    {
+     "name": "Ada Marconi",
+     "role": "Protagonista",
+     "traits": "Inventrice brillante"
+    },
+    {
+     "name": "Volt",
+     "role": "Robot",
+     "traits": "Assistente ballerino"
+    },
+    {
+     "name": "Il Colonnello",
+     "role": "Antagonista",
+     "traits": "Vuole il segnale per sé"
+    }
+   ],
+   "tags": [
+    "retro",
+    "fantascienza",
+    "pop"
+   ],
+   "cover_url": "covers/originals-12.jpg",
+   "cover_web": "assets/covers-web/originals-12.webp",
+   "graphic": {
+    "bg": "#a60e35",
+    "accent": "#fea24f",
+    "shape": "rocket",
+    "number": 8
+   },
+   "editions": [
+    {
+     "id": "poster",
+     "collection": "graphic",
+     "label": "Poster artistico A3",
+     "label_en": "A3 art poster",
+     "price_cents": 1290
+    },
+    {
+     "id": "card",
+     "collection": "graphic",
+     "label": "Cartolina da collezione",
+     "label_en": "Collector postcard",
+     "price_cents": 390
+    },
+    {
+     "id": "digital",
+     "collection": "illustrated",
+     "label": "Albo digitale",
+     "label_en": "Digital issue",
+     "price_cents": 299
+    },
+    {
+     "id": "deluxe",
+     "collection": "illustrated",
+     "label": "Edizione deluxe digitale",
+     "label_en": "Digital deluxe edition",
+     "price_cents": 599
+    },
+    {
+     "id": "print",
+     "collection": "illustrated",
+     "label": "Edizione cartacea",
+     "label_en": "Print edition",
+     "price_cents": 1299
+    }
+   ],
+   "status": "in_sviluppo",
+   "sort": 12
+  },
+  {
+   "issue": 13,
+   "title": "L'ultima traversata",
+   "title_en": "The Last Crossing",
+   "logline": "Una navigatrice affronta una tempesta",
+   "synopsis": "1898. Caterina guida l'ultima traversata del veliero di famiglia attraverso una tempesta che nessuno ha mai superato. Una storia realistica di coraggio e scelte.",
+   "genre": "Storico",
+   "style": "Realistico",
+   "universe": "Mare di Ponente",
+   "characters": [
+    {
+     "name": "Caterina Rossi",
+     "role": "Protagonista",
+     "traits": "Capitana determinata"
+    },
+    {
+     "name": "Nostromo Aldo",
+     "role": "Mentore",
+     "traits": "Marinaio esperto"
+    }
+   ],
+   "tags": [
+    "storico",
+    "mare",
+    "avventura"
+   ],
+   "cover_url": "covers/originals-13.jpg",
+   "cover_web": "assets/covers-web/originals-13.webp",
+   "graphic": {
+    "bg": "#253e50",
+    "accent": "#c4a16d",
+    "shape": "ship",
+    "number": 13
+   },
+   "editions": [
+    {
+     "id": "poster",
+     "collection": "graphic",
+     "label": "Poster artistico A3",
+     "label_en": "A3 art poster",
+     "price_cents": 1290
+    },
+    {
+     "id": "card",
+     "collection": "graphic",
+     "label": "Cartolina da collezione",
+     "label_en": "Collector postcard",
+     "price_cents": 390
+    },
+    {
+     "id": "digital",
+     "collection": "illustrated",
+     "label": "Albo digitale",
+     "label_en": "Digital issue",
+     "price_cents": 299
+    },
+    {
+     "id": "deluxe",
+     "collection": "illustrated",
+     "label": "Edizione deluxe digitale",
+     "label_en": "Digital deluxe edition",
+     "price_cents": 599
+    },
+    {
+     "id": "print",
+     "collection": "illustrated",
+     "label": "Edizione cartacea",
+     "label_en": "Print edition",
+     "price_cents": 1299
+    }
+   ],
+   "status": "in_sviluppo",
+   "sort": 13
+  },
+  {
+   "issue": 14,
+   "title": "Una domenica straordinaria",
+   "title_en": "An Extraordinary Sunday",
+   "logline": "Una famiglia trova una porta magica nel parco e scopre che le piccole cose possono diventare grandi avventure.",
+   "synopsis": "Una domenica qualunque, i Bianchi trovano nel parco una porta dipinta su un albero. Dall'altra parte, il loro cane parla e il gelato si coltiva. Avventura per tutta la famiglia.",
+   "genre": "Kids / family",
+   "style": "Cartone animato",
+   "universe": "Parco delle Querce",
+   "characters": [
+    {
+     "name": "Famiglia Bianchi",
+     "role": "Protagonisti",
+     "traits": "Mamma, papà e tre figli"
+    },
+    {
+     "name": "Biscotto",
+     "role": "Cane",
+     "traits": "Parla solo oltre la porta"
+    }
+   ],
+   "tags": [
+    "famiglia",
+    "magia",
+    "kids"
+   ],
+   "cover_url": "covers/originals-14.jpg",
+   "cover_web": "assets/covers-web/originals-14.webp",
+   "graphic": {
+    "bg": "#176e85",
+    "accent": "#fea24f",
+    "shape": "house",
+    "number": 18
+   },
+   "editions": [
+    {
+     "id": "poster",
+     "collection": "graphic",
+     "label": "Poster artistico A3",
+     "label_en": "A3 art poster",
+     "price_cents": 1290
+    },
+    {
+     "id": "card",
+     "collection": "graphic",
+     "label": "Cartolina da collezione",
+     "label_en": "Collector postcard",
+     "price_cents": 390
+    },
+    {
+     "id": "digital",
+     "collection": "illustrated",
+     "label": "Albo digitale",
+     "label_en": "Digital issue",
+     "price_cents": 299
+    },
+    {
+     "id": "deluxe",
+     "collection": "illustrated",
+     "label": "Edizione deluxe digitale",
+     "label_en": "Digital deluxe edition",
+     "price_cents": 599
+    },
+    {
+     "id": "print",
+     "collection": "illustrated",
+     "label": "Edizione cartacea",
+     "label_en": "Print edition",
+     "price_cents": 1299
+    }
+   ],
+   "status": "in_sviluppo",
+   "sort": 14
+  },
+  {
+   "issue": 15,
+   "title": "Il piccolo atlante del tempo",
+   "title_en": "The Little Atlas of Time",
+   "logline": "Una giovane inventrice e il suo taccuino viaggiano attraverso le epoche per scoprire la storia delle invenzioni.",
+   "synopsis": "Mila e il suo taccuino magico saltano tra le epoche per incontrare gli inventori che hanno cambiato il mondo, da Leonardo alla radio. Fumetto educativo per giovani curiosi.",
+   "genre": "Educativo",
+   "style": "European Comic",
+   "universe": "Il Taccuino del Tempo",
+   "characters": [
+    {
+     "name": "Mila",
+     "role": "Protagonista",
+     "traits": "Giovane inventrice"
+    },
+    {
+     "name": "Tac",
+     "role": "Mascotte",
+     "traits": "Lemure-orologio"
+    }
+   ],
+   "tags": [
+    "educativo",
+    "storia",
+    "invenzioni"
+   ],
+   "cover_url": "covers/originals-15.jpg",
+   "cover_web": "assets/covers-web/originals-15.webp",
+   "graphic": {
+    "bg": "#104d50",
+    "accent": "#fea24f",
+    "shape": "abstract",
+    "number": 19
+   },
+   "editions": [
+    {
+     "id": "poster",
+     "collection": "graphic",
+     "label": "Poster artistico A3",
+     "label_en": "A3 art poster",
+     "price_cents": 1290
+    },
+    {
+     "id": "card",
+     "collection": "graphic",
+     "label": "Cartolina da collezione",
+     "label_en": "Collector postcard",
+     "price_cents": 390
+    },
+    {
+     "id": "digital",
+     "collection": "illustrated",
+     "label": "Albo digitale",
+     "label_en": "Digital issue",
+     "price_cents": 299
+    },
+    {
+     "id": "deluxe",
+     "collection": "illustrated",
+     "label": "Edizione deluxe digitale",
+     "label_en": "Digital deluxe edition",
+     "price_cents": 599
+    },
+    {
+     "id": "print",
+     "collection": "illustrated",
+     "label": "Edizione cartacea",
+     "label_en": "Print edition",
+     "price_cents": 1299
+    }
+   ],
+   "status": "in_sviluppo",
+   "sort": 15
+  },
+  {
+   "issue": 16,
+   "title": "Piccole rivoluzioni",
+   "title_en": "Small Revolutions",
+   "logline": "Un diario illustrato fuori dagli schemi",
+   "synopsis": "Bea decide di cambiare una piccola cosa al giorno. Un diario illustrato fuori dagli schemi su idee, coraggio e rivoluzioni tascabili.",
+   "genre": "Autobiografico",
+   "style": "Indie",
+   "universe": "Quaderno a Quadretti",
+   "characters": [
+    {
+     "name": "Bea",
+     "role": "Protagonista",
+     "traits": "Creativa, irrequieta"
+    }
+   ],
+   "tags": [
+    "indie",
+    "diario",
+    "crescita"
+   ],
+   "cover_url": "covers/originals-16.jpg",
+   "cover_web": "assets/covers-web/originals-16.webp",
+   "graphic": {
+    "bg": "#f1dfbd",
+    "accent": "#068187",
+    "shape": "abstract",
+    "number": 10
+   },
+   "editions": [
+    {
+     "id": "poster",
+     "collection": "graphic",
+     "label": "Poster artistico A3",
+     "label_en": "A3 art poster",
+     "price_cents": 1290
+    },
+    {
+     "id": "card",
+     "collection": "graphic",
+     "label": "Cartolina da collezione",
+     "label_en": "Collector postcard",
+     "price_cents": 390
+    },
+    {
+     "id": "digital",
+     "collection": "illustrated",
+     "label": "Albo digitale",
+     "label_en": "Digital issue",
+     "price_cents": 299
+    },
+    {
+     "id": "deluxe",
+     "collection": "illustrated",
+     "label": "Edizione deluxe digitale",
+     "label_en": "Digital deluxe edition",
+     "price_cents": 599
+    },
+    {
+     "id": "print",
+     "collection": "illustrated",
+     "label": "Edizione cartacea",
+     "label_en": "Print edition",
+     "price_cents": 1299
+    }
+   ],
+   "status": "in_sviluppo",
+   "sort": 16
+  },
+  {
+   "issue": 17,
+   "title": "Il mercoledì delle piccole cose",
+   "title_en": "Wednesday of Little Things",
+   "logline": "Una giovane libraia impara a ritrovare la meraviglia nella vita quotidiana del quartiere.",
+   "synopsis": "Nella libreria all'angolo, Irene impara dai clienti del mercoledì a ritrovare la meraviglia nelle piccole cose. Slice of life gentile e luminoso.",
+   "genre": "Slice of life",
+   "style": "Indie",
+   "universe": "Via dei Glicini",
+   "characters": [
+    {
+     "name": "Irene",
+     "role": "Protagonista",
+     "traits": "Libraia"
+    },
+    {
+     "name": "Il signor Elio",
+     "role": "Cliente",
+     "traits": "Legge solo l'ultima pagina"
+    }
+   ],
+   "tags": [
+    "slice of life",
+    "libri",
+    "quartiere"
+   ],
+   "cover_url": "covers/originals-17.jpg",
+   "cover_web": "assets/covers-web/originals-17.webp",
+   "graphic": {
+    "bg": "#f1dfbd",
+    "accent": "#068187",
+    "shape": "coffee",
+    "number": 20
+   },
+   "editions": [
+    {
+     "id": "poster",
+     "collection": "graphic",
+     "label": "Poster artistico A3",
+     "label_en": "A3 art poster",
+     "price_cents": 1290
+    },
+    {
+     "id": "card",
+     "collection": "graphic",
+     "label": "Cartolina da collezione",
+     "label_en": "Collector postcard",
+     "price_cents": 390
+    },
+    {
+     "id": "digital",
+     "collection": "illustrated",
+     "label": "Albo digitale",
+     "label_en": "Digital issue",
+     "price_cents": 299
+    },
+    {
+     "id": "deluxe",
+     "collection": "illustrated",
+     "label": "Edizione deluxe digitale",
+     "label_en": "Digital deluxe edition",
+     "price_cents": 599
+    },
+    {
+     "id": "print",
+     "collection": "illustrated",
+     "label": "Edizione cartacea",
+     "label_en": "Print edition",
+     "price_cents": 1299
+    }
+   ],
+   "status": "in_sviluppo",
+   "sort": 17
+  },
+  {
+   "issue": 18,
+   "title": "Aurora: origine",
+   "title_en": "Aurora: Origin",
+   "logline": "Una nuova eroina scopre i suoi poteri",
+   "synopsis": "Aurora scopre di poter assorbire la luce del sole. Prima eroina ufficiale di Neo Porto, dovrà capire se i suoi poteri sono un dono o una condanna. Spin-off dell'universo di Sentinella Zero.",
+   "genre": "Supereroi",
+   "style": "Supereroe",
+   "universe": "Neo Porto",
+   "characters": [
+    {
+     "name": "Aurora Leone",
+     "role": "Protagonista",
+     "traits": "Studentessa, idealista"
+    },
+    {
+     "name": "Nora Vitale",
+     "role": "Cameo",
+     "traits": "Sentinella Zero"
+    }
+   ],
+   "tags": [
+    "supereroi",
+    "origini",
+    "Neo Porto"
+   ],
+   "cover_url": "covers/originals-18.jpg",
+   "cover_web": "assets/covers-web/originals-18.webp",
+   "graphic": {
+    "bg": "#051a2d",
+    "accent": "#10bbc3",
+    "shape": "hero",
+    "number": 14
+   },
+   "editions": [
+    {
+     "id": "poster",
+     "collection": "graphic",
+     "label": "Poster artistico A3",
+     "label_en": "A3 art poster",
+     "price_cents": 1290
+    },
+    {
+     "id": "card",
+     "collection": "graphic",
+     "label": "Cartolina da collezione",
+     "label_en": "Collector postcard",
+     "price_cents": 390
+    },
+    {
+     "id": "digital",
+     "collection": "illustrated",
+     "label": "Albo digitale",
+     "label_en": "Digital issue",
+     "price_cents": 299
+    },
+    {
+     "id": "deluxe",
+     "collection": "illustrated",
+     "label": "Edizione deluxe digitale",
+     "label_en": "Digital deluxe edition",
+     "price_cents": 599
+    },
+    {
+     "id": "print",
+     "collection": "illustrated",
+     "label": "Edizione cartacea",
+     "label_en": "Print edition",
+     "price_cents": 1299
+    }
+   ],
+   "status": "in_sviluppo",
+   "sort": 18
+  },
+  {
+   "issue": 19,
+   "title": "Il faro delle nebbie",
+   "title_en": "The Lighthouse in the Fog",
+   "logline": "Due esploratori e un segreto sulla costa",
+   "synopsis": "Due esploratori seguono il raggio di un faro spento da cent'anni, che ogni notte torna ad accendersi. Avventura franco-belga sulla costa delle nebbie, nell'universo de La mappa perduta.",
+   "genre": "Avventura",
+   "style": "Franco-belga",
+   "universe": "Le Terre Disegnate",
+   "characters": [
+    {
+     "name": "Lia Ferri",
+     "role": "Protagonista",
+     "traits": "Cartografa"
+    },
+    {
+     "name": "Capitano Nebbia",
+     "role": "Mistero",
+     "traits": "Guardiano del faro"
+    }
+   ],
+   "tags": [
+    "avventura",
+    "costa",
+    "mistero"
+   ],
+   "cover_url": "covers/originals-19.jpg",
+   "cover_web": "assets/covers-web/originals-19.webp",
+   "graphic": {
+    "bg": "#176e85",
+    "accent": "#fea24f",
+    "shape": "lighthouse",
+    "number": 11
+   },
+   "editions": [
+    {
+     "id": "poster",
+     "collection": "graphic",
+     "label": "Poster artistico A3",
+     "label_en": "A3 art poster",
+     "price_cents": 1290
+    },
+    {
+     "id": "card",
+     "collection": "graphic",
+     "label": "Cartolina da collezione",
+     "label_en": "Collector postcard",
+     "price_cents": 390
+    },
+    {
+     "id": "digital",
+     "collection": "illustrated",
+     "label": "Albo digitale",
+     "label_en": "Digital issue",
+     "price_cents": 299
+    },
+    {
+     "id": "deluxe",
+     "collection": "illustrated",
+     "label": "Edizione deluxe digitale",
+     "label_en": "Digital deluxe edition",
+     "price_cents": 599
+    },
+    {
+     "id": "print",
+     "collection": "illustrated",
+     "label": "Edizione cartacea",
+     "label_en": "Print edition",
+     "price_cents": 1299
+    }
+   ],
+   "status": "in_sviluppo",
+   "sort": 19
+  },
+  {
+   "issue": 20,
+   "title": "Il vento delle sfide",
+   "title_en": "The Wind of Challenges",
+   "logline": "Una squadra alla conquista della vetta",
+   "synopsis": "Una squadra di giovani alpinisti tenta la vetta che ha respinto i loro mentori. Vento, rivalità e amicizia in uno shōnen d'avventura ad alta quota.",
+   "genre": "Avventura",
+   "style": "Manga Shōnen",
+   "universe": "Monte Kaze",
+   "characters": [
+    {
+     "name": "Sora",
+     "role": "Protagonista",
+     "traits": "Scalatore impulsivo"
+    },
+    {
+     "name": "Yuki",
+     "role": "Compagna",
+     "traits": "Stratega della cordata"
+    },
+    {
+     "name": "Maestro Ren",
+     "role": "Mentore",
+     "traits": "Ex campione"
+    }
+   ],
+   "tags": [
+    "shōnen",
+    "montagna",
+    "squadra"
+   ],
+   "cover_url": "covers/originals-20.jpg",
+   "cover_web": "assets/covers-web/originals-20.webp",
+   "graphic": {
+    "bg": "#103e62",
+    "accent": "#fea24f",
+    "shape": "mountain",
+    "number": 17
+   },
+   "editions": [
+    {
+     "id": "poster",
+     "collection": "graphic",
+     "label": "Poster artistico A3",
+     "label_en": "A3 art poster",
+     "price_cents": 1290
+    },
+    {
+     "id": "card",
+     "collection": "graphic",
+     "label": "Cartolina da collezione",
+     "label_en": "Collector postcard",
+     "price_cents": 390
+    },
+    {
+     "id": "digital",
+     "collection": "illustrated",
+     "label": "Albo digitale",
+     "label_en": "Digital issue",
+     "price_cents": 299
+    },
+    {
+     "id": "deluxe",
+     "collection": "illustrated",
+     "label": "Edizione deluxe digitale",
+     "label_en": "Digital deluxe edition",
+     "price_cents": 599
+    },
+    {
+     "id": "print",
+     "collection": "illustrated",
+     "label": "Edizione cartacea",
+     "label_en": "Print edition",
+     "price_cents": 1299
+    }
+   ],
+   "status": "in_sviluppo",
+   "sort": 20
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portfolio — Strumstrip</title>
+<meta name="description" content="Portfolio Strumstrip: fumetti, copertine e personaggi realizzati dallo studio.">
+<link rel="icon" href="assets/brand/strumstrip-logo.png">
+<link rel="stylesheet" href="css/strumstrip.css?v=21.0.0">
+<style></style>
+</head>
+<body>
+<main id="main">
+  <section class="wrap" style="padding:clamp(40px,7vw,90px) var(--gutter) 20px">
+    <p class="eyebrow" data-en="Portfolio">Portfolio</p>
+    <h1 style="font-size:clamp(38px,6vw,78px)" data-en="The Strumstrip chronicles.">Le cronache di Strumstrip.</h1>
+    <p class="lead" data-en="Pages, covers and characters made by the studio. Click an image to enlarge it.">Tavole, copertine e personaggi realizzati dallo studio. Clicca su un’immagine per ingrandirla.</p>
+  </section>
+  <section class="section tight"><div class="wrap">
+    <h2 style="font-size:30px" data-en="Comics">Fumetti</h2>
+    <div class="grid g3" id="comics"></div>
+    <h2 style="font-size:30px;margin-top:50px" data-en="Covers · Strumstrip Originals">Copertine · Strumstrip Originals</h2>
+    <div class="grid g4" id="covers"></div>
+    <h2 style="font-size:30px;margin-top:50px" data-en="Characters and settings">Personaggi e ambientazioni</h2>
+    <div class="grid g4" id="chars"></div>
+    <p class="small muted" style="margin-top:20px" data-en="Studio concept projects, not client commissions. Client works are published only with written consent.">Progetti dimostrativi dello studio, non commissioni di clienti. I lavori dei clienti vengono pubblicati solo con consenso scritto.</p>
+  </div></section>
+  <dialog id="lb" aria-label="Immagine"><button class="btn sm dialog-close" id="lb-x" type="button" data-en="Close ×">Chiudi ×</button><img id="lb-img" alt="" style="max-height:86dvh;width:auto;margin:auto"><p id="lb-cap" class="small" style="padding:10px 16px;margin:0"></p></dialog>
+</main>
+<script type="module">
+import { initSite, $, h, t } from "./js/site.js";
+import { getOriginals } from "./js/catalog.js";
+initSite();
+const { data: originals } = await getOriginals();
+const tile = (src, alt, ratio = "3/4", full = src) => {
+  const b = h("button", { type: "button", style: "border:3px solid var(--ink);border-radius:14px;overflow:hidden;padding:0;cursor:zoom-in;box-shadow:var(--shadow-ink);background:var(--card)", "aria-label": alt }, h("img", { src, alt, loading: "lazy", style: `width:100%;aspect-ratio:${ratio};object-fit:cover` }));
+  b.onclick = () => { $("#lb-img").src = full; $("#lb-img").alt = alt; $("#lb-cap").textContent = alt; $("#lb").showModal(); };
+  return b;
+};
+$("#comics").append(tile("assets/portfolio/fumetto-demo-1.webp", "Le cronache di Strumstrip · Ep. 01"), tile("assets/portfolio/fumetto-demo-2.webp", "Le cronache di Strumstrip · Ep. 02"), tile("assets/portfolio/poster-promo.webp", "Poster promozionale"));
+$("#covers").append(...originals.map((o) => tile(o.cover_web || o.cover_url, "#" + String(o.issue).padStart(2, "0") + " · " + o.title, "2/3", o.cover_url)));
+$("#chars").append(...[["brand/sketch-strummy-character-design.webp", "Model sheet: Sketch & Strummy"], ["library/boy-turnaround-expressions.webp", "Turnaround ed espressioni"], ["library/girl-portrait-redhead.webp", "Ritratto personaggio"], ["library/robot-portrait.webp", "Character design: robot"], ["library/florence-panorama.webp", "Ambientazione: Firenze"], ["library/neon-tower-scifi.webp", "Ambientazione sci-fi"], ["library/couple-closeup.webp", "Primo piano di coppia"], ["library/hero-sunset-silhouette.webp", "Scena eroica al tramonto"]].map(([f, a]) => tile("assets/" + f, a, "4/3")));
+$("#lb-x").onclick = () => $("#lb").close();
+$("#lb").addEventListener("click", (e) => { if (e.target === $("#lb")) $("#lb").close(); });
+</script>
+</body>
+</html>

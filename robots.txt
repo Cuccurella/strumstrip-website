@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /strumstrip-website/admin.html
+Disallow: /strumstrip-website/folio.html
+Disallow: /strumstrip-website/creative-studio.html
+Sitemap: https://cuccurella.github.io/strumstrip-website/sitemap.xml

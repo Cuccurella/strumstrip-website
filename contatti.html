@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contatti — Strumstrip</title>
+<meta name="description" content="Contatta lo studio Strumstrip per informazioni su fumetti personalizzati, collaborazioni e Strumstrip Originals.">
+<link rel="icon" href="assets/brand/strumstrip-logo.png">
+<link rel="stylesheet" href="css/strumstrip.css?v=21.0.0">
+<style>.ct-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:30px;align-items:start}@media(max-width:860px){.ct-grid{grid-template-columns:1fr}}</style>
+</head>
+<body>
+<main id="main">
+  <section class="wrap" style="padding:clamp(40px,7vw,90px) var(--gutter) 20px">
+    <p class="eyebrow" data-en="Contact">Contatti</p>
+    <h1 style="font-size:clamp(38px,6vw,78px)" data-en="Write to Sketch.">Scrivi a Sketch.</h1>
+    <p class="lead" data-en="Questions, collaborations, companies, schools or just an idea: we reply as soon as possible.">Domande, collaborazioni, aziende, scuole o semplicemente un’idea: rispondiamo il prima possibile.</p>
+  </section>
+  <section class="wrap ct-grid" style="padding-bottom:60px">
+    <form class="panel" id="ct" novalidate>
+      <div class="grid g2"><div><label for="ct-name" data-en="Name *">Nome *</label><input id="ct-name" required maxlength="120" autocomplete="name"></div><div><label for="ct-email">Email *</label><input id="ct-email" type="email" required maxlength="200" autocomplete="email"></div></div>
+      <label for="ct-subject" data-en="Subject">Oggetto</label><select id="ct-subject"><option>Informazioni su un fumetto personalizzato</option><option>Ordine in corso</option><option>Strumstrip Originals e Shop</option><option>Aziende, scuole e collaborazioni</option><option>Privacy e dati personali</option><option>Altro</option></select>
+      <label for="ct-msg" data-en="Message *">Messaggio *</label><textarea id="ct-msg" required minlength="5" maxlength="5000"></textarea>
+      <input type="text" id="ct-hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+      <label class="check" style="margin-top:14px"><input type="checkbox" id="ct-consent"><span data-en="I have read the &lt;a href=&quot;privacy.html&quot; target=&quot;_blank&quot;&gt;privacy notice&lt;/a&gt; and agree to be contacted about my request.">Ho letto l’<a href="privacy.html" target="_blank">informativa privacy</a> e acconsento a essere ricontattato per questa richiesta.</span></label>
+      <button class="btn ink" style="margin-top:16px" id="ct-send" data-en="Send message">Invia messaggio</button>
+      <p class="form-error" id="ct-err" role="alert"></p>
+    </form>
+    <aside>
+      <div class="balloon sun" data-en="We usually reply within 2 working days!">Di solito rispondiamo entro 2 giorni lavorativi!</div>
+      <img src="assets/brand/sketch-strummy-character-design.webp" alt="" loading="lazy" style="border:3px solid var(--ink);border-radius:18px;margin-top:30px">
+      <p class="small muted" id="ct-mail"></p>
+    </aside>
+  </section>
+</main>
+<script type="module">
+import { initSite, $, h, t } from "./js/site.js";
+import { rest } from "./js/sb.js";
+import { CONTACT_EMAIL } from "./js/config.js";
+initSite();
+if (CONTACT_EMAIL) $("#ct-mail").append(t("Oppure scrivi a ", "Or write to "), h("a", { href: "mailto:" + CONTACT_EMAIL }, CONTACT_EMAIL));
+const p = new URLSearchParams(location.search).get("subject"); if (p) $("#ct-subject").value = p;
+let sent = false;
+$("#ct").onsubmit = async (e) => {
+  e.preventDefault(); if (sent) return;
+  const err = $("#ct-err"); err.textContent = "";
+  const name = $("#ct-name").value.trim(), email = $("#ct-email").value.trim(), message = $("#ct-msg").value.trim();
+  for (const el of ["#ct-name", "#ct-email", "#ct-msg"]) $(el).removeAttribute("aria-invalid");
+  if (!name) { $("#ct-name").setAttribute("aria-invalid", "true"); err.textContent = t("Inserisci il tuo nome.", "Enter your name."); return; }
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { $("#ct-email").setAttribute("aria-invalid", "true"); err.textContent = t("Email non valida.", "Invalid email."); return; }
+  if (message.length < 5) { $("#ct-msg").setAttribute("aria-invalid", "true"); err.textContent = t("Scrivi un messaggio.", "Write a message."); return; }
+  if (!$("#ct-consent").checked) { err.textContent = t("Conferma la presa visione dell’informativa privacy.", "Please confirm the privacy notice."); return; }
+  if ($("#ct-hp").value) return; // honeypot anti-spam
+  $("#ct-send").disabled = true;
+  try {
+    // return=minimal: chi scrive non ha (e non deve avere) il permesso di rileggere i messaggi
+    await rest("contact_messages", { method: "POST", body: { name, email, subject: $("#ct-subject").value, message, consent: true }, prefer: "return=minimal" });
+    sent = true;
+    $("#ct").replaceChildren(h("div", { class: "balloon sun", style: "margin:10px auto 20px" }, t("Messaggio ricevuto, grazie!", "Message received, thanks!")), h("p", { class: "muted", style: "text-align:center" }, t("Ti risponderemo all’indirizzo indicato.", "We’ll reply to the address you gave.")));
+  } catch (e2) {
+    err.textContent = e2.status === 404 ? t("Il modulo non è ancora attivo. Riprova più tardi.", "The form is not active yet. Please try later.") : e2.message;
+    $("#ct-send").disabled = false;
+  }
+};
+</script>
+</body>
+</html>
