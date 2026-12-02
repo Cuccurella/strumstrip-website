@@ -484,38 +484,168 @@ VIEWS.assets = async () => {
 };
 
 // ================================================================ CREATIVE LAB
+// Banco di regia per la generazione di immagini con gli abbonamenti dello studio (Gemini / Google Flow, ChatGPT):
+// Studio Folio prepara schede di riferimento e prompt coerenti, lo staff genera nell'app e reimporta l'immagine.
+// Nessuna chiamata automatica: gli abbonamenti consumer non includono API. Il flusso automatico via API è un passo successivo.
+const AI_TOOLS = [["gemini", "Gemini", "https://gemini.google.com/app"], ["chatgpt", "ChatGPT", "https://chatgpt.com/"], ["flow", "Google Flow (Veo)", "https://labs.google/fx/tools/flow"]];
+const SOURCES = [["", "— origine immagine —"], ["gemini", "Gemini"], ["chatgpt", "ChatGPT"], ["flow", "Google Flow / Veo"], ["manuale", "Disegno dello studio"], ["altro", "Altro"]];
+const RATIOS = [["3:4", "3:4 verticale"], ["4:3", "4:3 orizzontale"], ["1:1", "1:1 quadrato"], ["16:9", "16:9 panoramica"], ["9:16", "9:16 verticale alta"]];
 function charSheetLine(c) { return [c.name, c.age && `age ${c.age}`, c.appearance, c.outfit && `wearing ${c.outfit}`, c.marks].filter(Boolean).join(", "); }
-function panelPrompt(pg, pn, pi, ni) {
-  const I = D().identity, b = D().brief;
+function panelChars(pg, pn) {
   const names = new Set((pn.dialogues || []).map((d) => d.character).filter(Boolean));
-  for (const c of D().characters) if ((pn.action || "").toLowerCase().includes((c.name || "").toLowerCase())) names.add(c.name);
-  const chars = D().characters.filter((c) => names.has(c.name)).map(charSheetLine);
-  const loc = D().locations.find((l) => (pn.action + " " + pg.notes).toLowerCase().includes((l.name || "").toLowerCase()));
+  for (const c of D().characters) if (c.name && `${pn.action} ${pn.notes}`.toLowerCase().includes(c.name.toLowerCase())) names.add(c.name);
+  return D().characters.filter((c) => names.has(c.name));
+}
+function panelPrompt(pg, pn) {
+  const I = D().identity, b = D().brief;
+  const chars = panelChars(pg, pn);
+  const loc = D().locations.find((l) => l.name && `${pn.action} ${pg.notes}`.toLowerCase().includes(l.name.toLowerCase()));
   const pal = I.palettes?.[0]?.colors?.join(", ");
-  return [`Comic book panel, ${I.style || b.style || "European comic"} style${I.line ? ", " + I.line : ""}.`,
+  const withRefs = chars.filter((c) => c.main || (c.expressions || []).length);
+  return [`Comic book panel, ${I.style || b.style || "European comic"} style${I.line ? ", " + I.line : ""}. Aspect ratio ${pn.ratio || "3:4"}.`,
     `Shot: ${pn.shot}${pn.composition ? ", " + pn.composition : ""}.`,
     `Scene: ${(pn.action || "(describe the scene)").trim().replace(/[.!?]+$/, "")}.`,
-    chars.length ? `Characters (keep identical across panels): ${chars.join(" | ")}.` : "",
+    chars.length ? `Characters (keep them identical to the reference sheets and to previous panels): ${chars.map(charSheetLine).join(" | ")}.` : "",
+    withRefs.length ? `Use the attached reference sheet${withRefs.length > 1 ? "s" : ""} for ${withRefs.map((c) => c.name).join(", ")}: same face, hair, outfit and proportions.` : "",
     loc ? `Setting: ${loc.name}, ${loc.description}${loc.time ? ", " + loc.time : ""}${loc.mood ? ", mood " + loc.mood : ""}.` : b.setting ? `Setting: ${b.setting}.` : "",
     pal ? `Colour palette: ${pal}.` : "",
-    "Leave clean empty space for speech balloons, no text, no lettering, no watermark."].filter(Boolean).join("\n");
+    "Leave clean empty space for speech balloons. No text, no letters, no speech balloons, no watermark, no signature."].filter(Boolean).join("\n");
 }
+// Prompt di sessione: si incolla una volta all'inizio della chat, insieme alle schede di riferimento
+function sessionPrompt() {
+  const I = D().identity, b = D().brief;
+  return [`I am the art director of the comic "${project.title}". For the whole conversation, act as the illustrator of this comic.`,
+    `Style: ${I.style || b.style || "European comic"}${I.line ? " — " + I.line : ""}. ${I.notes ? "Style rules: " + I.notes : ""}`.trim(),
+    b.logline || b.synopsis ? `Story: ${(b.logline || b.synopsis).slice(0, 600)}` : "",
+    D().characters.length ? "Main characters (attached reference sheets show how they must look):\n" + D().characters.map((c) => "- " + charSheetLine(c) + (c.personality ? `. Personality: ${c.personality}` : "")).join("\n") : "",
+    I.palettes?.[0]?.colors?.length ? `Colour palette: ${I.palettes[0].colors.join(", ")}.` : "",
+    "Rules for every image: one single comic panel per request, keep characters consistent with the references and previous panels, leave empty space for speech balloons, never draw text, letters, balloons, logos or watermarks.",
+    "Reply to each panel description with the image only."].filter(Boolean).join("\n\n");
+}
+async function copyText(text, msg = "Copiato") { try { await navigator.clipboard.writeText(text); toast(msg, "ok"); return true; } catch { toast("Copia non riuscita: seleziona il testo e copialo a mano", "err"); return false; } }
+async function copyAndOpen(text, url, name) { if (await copyText(text, `Prompt copiato: incollalo in ${name}`)) open(url, "_blank", "noopener"); }
+
+// scheda di riferimento del personaggio: una sola immagine PNG con immagine principale, turnaround, espressioni, pose, palette e descrizione
+async function characterSheet(c) {
+  const W = 2000, H = 1400, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  const g = cv.getContext("2d");
+  g.fillStyle = "#fffdf8"; g.fillRect(0, 0, W, H);
+  g.fillStyle = "#0b1f3a"; g.fillRect(0, 0, W, 110);
+  g.fillStyle = "#ffc83d"; g.font = "bold 56px Inter, sans-serif"; g.fillText(c.name || "Personaggio", 40, 74);
+  const nameW = g.measureText(c.name || "Personaggio").width;
+  g.fillStyle = "#ffffff"; g.font = "28px Inter, sans-serif"; g.fillText(`${project.title} · reference sheet${c.role ? " · " + c.role : ""}`, 70 + nameW, 72);
+  const draw = async (ref, x, y, w, h, label) => {
+    g.strokeStyle = "#0b1f3a"; g.lineWidth = 3; g.strokeRect(x, y, w, h);
+    if (ref) { try { const img = await loadImage(await S.refUrl(ref)); const k = Math.min(w / img.width, h / img.height); g.drawImage(img, x + (w - img.width * k) / 2, y + (h - img.height * k) / 2, img.width * k, img.height * k); } catch {} }
+    if (label) { g.fillStyle = "#0b1f3a"; g.font = "bold 22px Inter, sans-serif"; g.fillText(label, x + 8, y + h + 28); }
+  };
+  await draw(c.main, 40, 150, 620, 820, "Main");
+  const T = c.turnaround || {};
+  const turn = [["front", "Front"], ["threequarter", "3/4"], ["side", "Side"], ["back", "Back"]];
+  for (const [i, [k, l]] of turn.entries()) await draw(T[k], 700 + i * 320, 150, 300, 400, l);
+  // una riga di 4 riquadri: espressioni e pose (le prime 4)
+  const extra = [...(c.expressions || []).map((r, i) => [r, "Expression " + (i + 1)]), ...(c.poses || []).map((r, i) => [r, "Pose " + (i + 1)])].slice(0, 4);
+  for (const [i, [r, l]] of extra.entries()) await draw(r, 700 + i * 320, 610, 300, 340, l);
+  (c.palette || []).slice(0, 10).forEach((col, i) => { g.fillStyle = col; g.fillRect(40 + i * 70, 1020, 60, 60); g.strokeStyle = "#0b1f3a"; g.strokeRect(40 + i * 70, 1020, 60, 60); });
+  g.fillStyle = "#0b1f3a"; g.font = "26px Inter, sans-serif";
+  const text = [c.appearance && "Look: " + c.appearance, c.outfit && "Outfit: " + c.outfit, c.marks && "Continuity: " + c.marks].filter(Boolean).join("   ");
+  const words = text.split(/\s+/); let line = "", y = 1130;
+  for (const w of words) { if (g.measureText(line + " " + w).width > W - 80 && line) { g.fillText(line, 40, y); y += 36; line = w; if (y > H - 30) break; } else line = (line + " " + w).trim(); }
+  if (line && y <= H - 30) g.fillText(line, 40, y);
+  return new Promise((ok) => cv.toBlob(ok, "image/png"));
+}
+async function downloadSheet(c) {
+  if (!c.main && !(c.expressions || []).length && !Object.values(c.turnaround || {}).some(Boolean)) { toast(`Aggiungi almeno un'immagine a ${c.name} nella Character Bible.`, "err"); return; }
+  toast("Preparo la scheda di " + c.name + "…");
+  const blob = await characterSheet(c);
+  download(`${project.title} - ${c.name} - scheda riferimento.png`, blob);
+}
+// importazione dell'immagine generata: file, trascinamento o incolla dagli appunti
+async function attachGenerated(pn, file, source) {
+  if (!file || !file.type?.startsWith("image/")) return toast("Serve un file immagine.", "err");
+  try {
+    toast("Caricamento immagine…");
+    const a = await S.uploadAsset(new File([file], file.name || `vignetta-${Date.now()}.png`, { type: file.type }), { category: "vignetta", project_id: project.id });
+    assets.unshift(a);
+    pn.image = { ...a.ref, asset_id: a.id, name: a.name };
+    pn.image_source = source || pn.image_source || (() => { try { return localStorage.getItem("folio.aitool") || "gemini"; } catch { return "gemini"; } })();
+    changed(); render(); toast("Immagine inserita nella vignetta", "ok");
+  } catch (e) { toast(e.message, "err"); }
+}
+async function pasteInto(pn, source) {
+  try {
+    const items = await navigator.clipboard.read();
+    for (const it of items) { const type = it.types.find((t) => t.startsWith("image/")); if (type) return attachGenerated(pn, new File([await it.getType(type)], "incollata.png", { type }), source); }
+    toast("Negli appunti non c'è un'immagine: in Gemini/ChatGPT usa “Copia immagine”.", "err");
+  } catch { toast("Il browser non consente di leggere gli appunti: usa Ctrl+V sulla vignetta o trascina il file.", "err"); }
+}
+function labThumb(pn) {
+  const t = panelThumb(pn);
+  t.title = "Clic per scegliere · trascina qui un'immagine · oppure selezionala e premi Ctrl+V";
+  t.addEventListener("dragover", (e) => { e.preventDefault(); t.style.outline = "3px dashed var(--teal)"; });
+  t.addEventListener("dragleave", () => { t.style.outline = ""; });
+  t.addEventListener("drop", (e) => { e.preventDefault(); t.style.outline = ""; const f = [...e.dataTransfer.files].find((x) => x.type.startsWith("image/")); if (f) attachGenerated(pn, f, pn.image_source); });
+  t.addEventListener("paste", (e) => { const f = [...(e.clipboardData?.files || [])].find((x) => x.type.startsWith("image/")); if (f) { e.preventDefault(); attachGenerated(pn, f, pn.image_source); } });
+  return t;
+}
+// trailer animato (extra a catalogo): sequenza di inquadrature per Veo / Google Flow
+function trailerShots() {
+  const pages = D().script.pages, I = D().identity, b = D().brief;
+  const panels = pages.flatMap((pg, pi) => pg.panels.map((pn, ni) => ({ pg, pn, pi, ni }))).filter((x) => x.pn.action?.trim());
+  const step = Math.max(1, Math.ceil(panels.length / 6));
+  const picked = panels.filter((_, i) => i % step === 0).slice(0, 6);
+  const moves = ["slow push-in", "gentle pan from left to right", "tracking shot", "low-angle crane up", "handheld close-up", "slow pull-back reveal"];
+  return picked.map((x, i) => `Shot ${i + 1} (8 seconds), ${I.style || b.style || "comic"} animated style, consistent characters: ${panelChars(x.pg, x.pn).map((c) => c.name + " (" + (c.appearance || "") + ")").join("; ") || "see references"}. ${x.pn.action.trim().replace(/[.!?]+$/, "")}. Camera: ${moves[i % moves.length]}. No on-screen text.`);
+}
+
 VIEWS.lab = async () => {
-  const pages = D().script.pages;
-  return [head("Creative Lab", "Prompt per immagini coerenti con Character Bible, ambientazioni e palette. Genera con lo strumento che preferisci, poi importa l'immagine nella vignetta.",
-      h("a", { class: "btn sm ghost", href: "creative-cloud.html", target: "_blank", rel: "noopener" }, "Creative Lab Cloud (modulo esistente)")),
-    h("p", { class: "notice info" }, "I prompt sono costruiti dai dati del progetto (nessuna AI coinvolta). Per migliorarli usa l'AI Copilot con il compito “Prompt per immagini”."),
-    ...pages.map((pg, pi) => h("section", { class: "page-block" }, h("header", {}, h("strong", {}, `Pagina ${pi + 1} · ${pg.title}`)),
-      ...pg.panels.map((pn, ni) => {
-        const saved = D().lab.prompts.find((p) => p.panel_id === pn.id);
-        const ta = h("textarea", { style: "min-height:130px;font-family:ui-monospace,monospace;font-size:13px" }); ta.value = saved?.text || panelPrompt(pg, pn, pi, ni);
-        ta.oninput = () => { const s = D().lab.prompts.find((p) => p.panel_id === pn.id); if (s) s.text = ta.value; else D().lab.prompts.push({ id: uid(), panel_id: pn.id, text: ta.value }); changed(); };
-        return h("div", { class: "panel-row" }, panelThumb(pn), h("div", {}, h("strong", { class: "small" }, `Vignetta ${ni + 1} · ${pn.shot}`), ta,
-          h("div", { class: "mini-actions", style: "margin-top:6px" },
-            btn("Copia prompt", () => navigator.clipboard.writeText(ta.value).then(() => toast("Copiato", "ok"), () => toast("Copia non riuscita", "err"))),
-            btn("Rigenera dai dati", () => { ta.value = panelPrompt(pg, pn, pi, ni); ta.dispatchEvent(new Event("input")); }),
-            btn("⬆ Importa immagine generata", async () => { const r = await pickImage({ title: "Immagine generata per la vignetta " + (ni + 1), category: "vignetta" }); if (r) { pn.image = r; changed(); render(); } }))));
-      })))];
+  const pages = D().script.pages, chars = D().characters;
+  const tool = (localStorage.getItem("folio.aitool") && AI_TOOLS.find((t) => t[0] === localStorage.getItem("folio.aitool"))) || AI_TOOLS[0];
+  const toolSel = h("select", { style: "width:auto", "aria-label": "Strumento di generazione" }, AI_TOOLS.slice(0, 2).map(([v, l]) => h("option", { value: v }, l)));
+  toolSel.value = tool[0] === "flow" ? "gemini" : tool[0];
+  toolSel.onchange = () => { try { localStorage.setItem("folio.aitool", toolSel.value); } catch {} render(); };
+  const T = AI_TOOLS.find((t) => t[0] === toolSel.value);
+  const kit = h("section", { class: "panel flat", style: "margin-bottom:20px" },
+    h("h3", { style: "margin-top:0" }, "1 · Prepara la sessione"),
+    h("ol", { class: "small", style: "margin:0 0 12px;padding-left:20px;line-height:1.8" },
+      h("li", {}, "Scarica le schede di riferimento dei personaggi (una immagine per personaggio)."),
+      h("li", {}, `Apri una nuova chat in ${T[1]}, allega le schede e incolla il prompt di sessione.`),
+      h("li", {}, "Poi, vignetta per vignetta: “Copia e apri”, incolla, genera, copia l'immagine e incollala qui (Ctrl+V sulla vignetta) o trascinala.")),
+    h("div", { class: "row" }, h("label", { style: "margin:0" }, "Strumento"), toolSel,
+      btn("Copia prompt di sessione", () => copyText(sessionPrompt(), "Prompt di sessione copiato"), "btn sm ink"),
+      btn(`Apri ${T[1]}`, () => open(T[2], "_blank", "noopener"), "btn sm")),
+    chars.length ? h("div", { class: "row", style: "margin-top:12px" }, h("strong", { class: "small" }, "Schede di riferimento:"), chars.map((c) => btn("⬇ " + c.name, () => downloadSheet(c), "btn sm ghost"))) : h("p", { class: "small muted" }, "Nessun personaggio nella Character Bible: aggiungili per avere schede di riferimento e personaggi coerenti."),
+    h("p", { class: "notice", style: "margin:12px 0 0" }, "Privacy: non caricare foto o dati dei clienti nelle app Gemini/ChatGPT senza il loro consenso esplicito e senza aver disattivato l'uso dei dati per l'addestramento nelle impostazioni dell'app. Per gli Strumstrip Originals non ci sono dati personali."));
+  const panelsUi = pages.map((pg, pi) => h("section", { class: "page-block" },
+    h("header", {}, h("strong", {}, `Pagina ${pi + 1} · ${pg.title}`), h("span", { style: "margin-left:auto" }), btn("Copia tutti i prompt della pagina", () => copyText(pg.panels.map((pn, ni) => `--- Vignetta ${ni + 1} ---\n` + (D().lab.prompts.find((p) => p.panel_id === pn.id)?.text || panelPrompt(pg, pn))).join("\n\n"), "Prompt della pagina copiati"))),
+    ...pg.panels.map((pn, ni) => {
+      const saved = D().lab.prompts.find((p) => p.panel_id === pn.id);
+      const ta = h("textarea", { style: "min-height:150px;font-family:ui-monospace,monospace;font-size:13px", "aria-label": `Prompt vignetta ${ni + 1}` }); ta.value = saved?.text || panelPrompt(pg, pn);
+      const save = () => { const s = D().lab.prompts.find((p) => p.panel_id === pn.id); if (s) s.text = ta.value; else D().lab.prompts.push({ id: uid(), panel_id: pn.id, text: ta.value }); changed(); };
+      ta.oninput = save;
+      const ratio = select(pn, "ratio", RATIOS, { "aria-label": "Formato", style: "width:auto", onpick: () => { if (!saved) { ta.value = panelPrompt(pg, pn); } } });
+      const src = select(pn, "image_source", SOURCES, { "aria-label": "Origine immagine", style: "width:auto" });
+      const needs = panelChars(pg, pn).filter((c) => c.main || (c.expressions || []).length);
+      return h("div", { class: "panel-row" }, labThumb(pn), h("div", {},
+        h("div", { class: "row spread" }, h("strong", { class: "small" }, `Vignetta ${ni + 1} · ${pn.shot}`), h("div", { class: "row", style: "gap:6px" }, ratio, src)),
+        needs.length ? h("p", { class: "small muted", style: "margin:4px 0" }, "Allega le schede di: " + needs.map((c) => c.name).join(", ")) : null,
+        ta,
+        h("div", { class: "mini-actions", style: "margin-top:6px" },
+          btn(`Copia e apri ${T[1]}`, () => copyAndOpen(ta.value, T[2], T[1]), "icon-btn"),
+          btn("Copia prompt", () => copyText(ta.value)),
+          btn("Rigenera dai dati", () => { ta.value = panelPrompt(pg, pn); save(); }),
+          btn("📋 Incolla immagine", () => pasteInto(pn, pn.image_source || toolSel.value)),
+          btn("⬆ Da file o libreria", async () => { const r = await pickImage({ title: "Immagine generata per la vignetta " + (ni + 1), category: "vignetta" }); if (r) { pn.image = r; if (!pn.image_source) pn.image_source = toolSel.value; changed(); render(); } }),
+          pn.image ? btn("Apri", () => viewImage(pn.image, `P${pi + 1} V${ni + 1}`)) : null)));
+    })));
+  const shots = trailerShots();
+  const trailer = h("section", { class: "panel flat", style: "margin-top:24px" }, h("h3", { style: "margin-top:0" }, "Trailer animato · Veo / Google Flow"),
+    h("p", { class: "small muted" }, "Sequenza di inquadrature da 8 secondi costruita dalle vignette principali. In Flow usa come immagine di partenza la vignetta corrispondente per mantenere i personaggi coerenti."),
+    shots.length ? h("ol", { class: "small", style: "line-height:1.6;padding-left:20px" }, shots.map((s) => h("li", {}, s))) : h("p", { class: "small muted" }, "Scrivi le azioni delle vignette per ottenere le inquadrature."),
+    shots.length ? h("div", { class: "row" }, btn("Copia sequenza", () => copyText(shots.join("\n\n"), "Sequenza trailer copiata"), "btn sm"), btn("Copia e apri Google Flow", () => copyAndOpen(shots.join("\n\n"), AI_TOOLS[2][2], "Google Flow"), "btn sm ghost")) : null);
+  const done = pages.reduce((a, p) => a + p.panels.filter((n) => n.image).length, 0), total = pages.reduce((a, p) => a + p.panels.length, 0);
+  return [head("Creative Lab", `Banco di regia per Gemini e ChatGPT · ${done}/${total} vignette con immagine`, h("a", { class: "btn sm ghost", href: "creative-cloud.html", target: "_blank", rel: "noopener" }, "Creative Lab Cloud (modulo esistente)")),
+    kit, h("h3", {}, "2 · Genera le vignette"), ...panelsUi, trailer];
 };
 
 // ================================================================ COMIC LAYOUT
