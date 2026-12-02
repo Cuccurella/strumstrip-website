@@ -55,8 +55,17 @@ export async function getOriginals() {
     const rows = await db.select("originals", "select=*&published=eq.true&order=sort.asc,issue.asc");
     const st = await staticData();
     // integra le miniature web statiche quando la copertina è quella del repository
-    return rows.map((r) => ({ ...r, cover_web: st.originals.find((o) => o.issue === r.issue && o.cover_url === r.cover_url)?.cover_web || r.cover_url }));
-  }, async () => (await staticData()).originals);
+    return rows.map((r) => withThumbs({ ...r, cover_web: st.originals.find((o) => o.issue === r.issue && o.cover_url === r.cover_url)?.cover_web || r.cover_url }));
+  }, async () => (await staticData()).originals.map(withThumbs));
+}
+// miniatura 320 px per le copertine del repository (striscia, scaffale, carrello); per copertine caricate dall'Admin resta l'originale
+function withThumbs(o) {
+  const m = /^covers\/originals-(\d+)\.jpg$/.exec(o.cover_url || "");
+  return { ...o, cover_thumb: m ? `assets/covers-thumb/originals-${m[1]}.webp` : o.cover_web || o.cover_url, cover_md: m ? `assets/covers-md/originals-${m[1]}.webp` : null };
+}
+// attributi immagine responsive: il browser sceglie 320 o 600 px in base allo spazio reale
+export function coverSrcset(o) {
+  return o.cover_md ? { srcset: `${o.cover_thumb} 320w, ${o.cover_md} 440w, ${o.cover_web} 600w`, sizes: "(max-width: 520px) 46vw, 240px" } : {};
 }
 
 // Calcolo del preventivo (unica implementazione per configuratore, shop e admin)

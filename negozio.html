@@ -6,7 +6,10 @@
 <title>Shop — Strumstrip</title>
 <meta name="description" content="Strumstrip Shop: fumetti personalizzati da 50 € per 10 pagine, edizioni Strumstrip Originals, poster e cartoline da collezione.">
 <link rel="icon" href="assets/brand/strumstrip-logo.png">
-<link rel="stylesheet" href="css/strumstrip.css?v=21.0.1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Inter:wght@400;500;600;700&family=Caveat:wght@500;700&display=swap">
+<link rel="stylesheet" href="css/strumstrip.css?v=21.0.2">
 <style>
 .shop-hero { padding-block: clamp(40px, 7vw, 90px) 30px; display: grid; grid-template-columns: 1.2fr .8fr; gap: 30px; align-items: center; }
 .shop-hero .stack-covers { position: relative; height: 300px; }
@@ -110,7 +113,7 @@ function renderProducts() {
     const add = h("button", { class: "btn sm", type: "button" }, t("Aggiungi", "Add"));
     add.onclick = () => { cart.add(o.issue, sel.value); toast(t("Aggiunto: ", "Added: ") + o.title); };
     return h("article", { class: "product" },
-      h("a", { href: "originals.html?issue=" + o.issue + (col === "graphic" ? "&collection=graphic" : "") }, col === "graphic" ? graphicCover(o, "") : h("img", { src: o.cover_web || o.cover_url, alt: o.title, loading: "lazy" })),
+      h("a", { href: "originals.html?issue=" + o.issue + (col === "graphic" ? "&collection=graphic" : "") }, col === "graphic" ? graphicCover(o, "") : h("img", { src: o.cover_thumb || o.cover_web || o.cover_url, alt: o.title, loading: "lazy", width: 320, height: 480 })),
       h("div", { class: "book-meta" }, "#" + String(o.issue).padStart(2, "0") + " · " + o.genre), h("strong", {}, o.title), sel, add);
   }).filter(Boolean));
 }
@@ -121,7 +124,7 @@ function renderCart() {
   $("#cart-lines").replaceChildren(...(items.length ? items.map((x) => {
     const q = h("input", { type: "number", min: 0, max: 20, value: x.qty, "aria-label": t("Quantità", "Quantity") });
     q.onchange = () => cart.setQty(x.issue, x.edition, Number(q.value));
-    return h("div", { class: "cart-line" }, h("img", { src: x.o.cover_web || x.o.cover_url, alt: "" }), h("div", { class: "small" }, h("strong", {}, x.o.title), h("div", { class: "muted" }, t(x.e.label, x.e.label_en) + " · " + money(x.e.price_cents / 100))), q);
+    return h("div", { class: "cart-line" }, h("img", { src: x.o.cover_thumb || x.o.cover_url, alt: "", width: 48, height: 72 }), h("div", { class: "small" }, h("strong", {}, x.o.title), h("div", { class: "muted" }, t(x.e.label, x.e.label_en) + " · " + money(x.e.price_cents / 100))), q);
   }) : [h("p", { class: "small muted" }, t("Il carrello è vuoto.", "Your cart is empty."))]));
   $("#cart-total").textContent = money(total);
   $("#checkout").disabled = !items.length;
