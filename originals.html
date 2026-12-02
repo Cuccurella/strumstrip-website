@@ -6,7 +6,10 @@
 <title>Strumstrip Originals — Catalogo</title>
 <meta name="description" content="Strumstrip Originals: venti universi narrativi originali in due collezioni, Graphic e Illustrated. Sinossi, personaggi, anteprime ed edizioni.">
 <link rel="icon" href="assets/brand/strumstrip-logo.png">
-<link rel="stylesheet" href="css/strumstrip.css?v=21.0.1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Inter:wght@400;500;600;700&family=Caveat:wght@500;700&display=swap">
+<link rel="stylesheet" href="css/strumstrip.css?v=21.0.2">
 <style>
 .o-hero { background: var(--ink); color: #fff; padding: clamp(60px, 9vw, 110px) 0 clamp(40px, 6vw, 70px); position: relative; overflow: hidden; }
 .o-hero::after { content: ""; position: absolute; inset: 0; background-image: radial-gradient(#ffffff12 1.2px, transparent 1.4px); background-size: 14px 14px; pointer-events: none; }
@@ -142,7 +145,7 @@
 
 <script type="module">
 import { initSite, $, h, t, onLang, money, applyLang, toast } from "./js/site.js";
-import { getOriginals, getSetting } from "./js/catalog.js";
+import { getOriginals, getSetting, coverSrcset } from "./js/catalog.js";
 import { graphicCover } from "./js/covers.js";
 import { cart } from "./js/cart.js";
 initSite();
@@ -174,7 +177,7 @@ function filtered() {
 
 function coverEl(o, cls = "cover") {
   if (collection === "graphic") return graphicCover(o, cls);
-  const img = h("img", { class: cls, src: o.cover_web || o.cover_url, alt: t("Copertina di ", "Cover of ") + o.title, loading: "lazy", width: 600, height: 900 });
+  const img = h("img", { class: cls, src: o.cover_web || o.cover_url, ...(cls ? coverSrcset(o) : {}), alt: t("Copertina di ", "Cover of ") + o.title, loading: "lazy", width: 600, height: 900 });
   img.onerror = () => img.replaceWith(h("div", { class: cls + " skeleton", style: "display:grid;place-items:center;aspect-ratio:2/3" }, t("Copertina in preparazione", "Cover in progress")));
   return img;
 }
@@ -188,7 +191,7 @@ function render() {
     : t("Copertine narrative illustrate: apri un titolo per sinossi, personaggi, universo e anteprima.", "Illustrated narrative covers: open a title for synopsis, characters, universe and preview.");
   const list = filtered().sort((a, b) => collection === "graphic" ? (a.graphic?.number ?? a.issue) - (b.graphic?.number ?? b.issue) : a.issue - b.issue);
   $("#catalog").replaceChildren(...list.map((o, i) => {
-    const b = h("button", { class: "book reveal", type: "button", style: `--d:${Math.min(i, 12) * 0.04}s`, "aria-label": t("Apri la scheda di ", "Open the sheet of ") + o.title },
+    const b = h("button", { class: "book reveal", type: "button", style: `--d:${Math.min(i, 12) * 0.04}s` },
       coverEl(o),
       h("div", { class: "book-meta" }, "#" + pad(collection === "graphic" ? o.graphic?.number ?? o.issue : o.issue) + " · " + o.genre),
       h("h3", {}, t(o.title, o.title_en)), h("p", {}, o.logline));
@@ -211,7 +214,7 @@ function renderUniverses() {
   $("#universes").replaceChildren(...Object.entries(groups).sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0])).map(([u, list]) => {
     const card = h("button", { type: "button", class: "panel flat universe", style: "text-align:left;cursor:pointer" },
       h("span", { class: "tag" + (list.length > 1 ? " sun" : "") }, list.length + t(list.length > 1 ? " titoli" : " titolo", list.length > 1 ? " titles" : " title")),
-      h("div", { class: "thumbs" }, list.map((o) => h("img", { src: o.cover_web || o.cover_url, alt: "", loading: "lazy" }))),
+      h("div", { class: "thumbs" }, list.map((o) => h("img", { src: o.cover_thumb || o.cover_url, alt: "", loading: "lazy", width: 54, height: 81 }))),
       h("h3", { style: "margin:0 0 4px" }, u), h("p", { class: "small muted", style: "margin:0" }, list.map((o) => o.title).join(" · ")));
     card.onclick = () => { $("#f-universe").value = u; render(); scrollTo({ top: $("#catalog").getBoundingClientRect().top + scrollY - 160, behavior: "smooth" }); };
     return card;

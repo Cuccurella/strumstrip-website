@@ -4,7 +4,6 @@
    balloon. Cornici da vignetta, retini, linee cinetiche, balloon di
    Sketch & Strummy. Movimento fluido con rispetto di reduced-motion.
    ===================================================================== */
-@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Inter:wght@400;500;600;700&family=Caveat:wght@500;700&display=swap");
 
 :root {
   --ink: #0b1f3a;
@@ -16,6 +15,7 @@
   --sun: #ffc83d;
   --sun-2: #ffe08a;
   --red: #d7263d;
+  --red-text: #b01c30; /* rosso per testi piccoli: contrasto AA anche su carta scura */
   --teal: #0f8b8d;
   --sky: #cfe6f2;
   --line: #e3d6bc;
@@ -59,7 +59,7 @@ h3 { font-size: clamp(20px, 2.2vw, 26px); font-weight: 700; }
 p { margin: 0 0 1em; }
 .lead { font-size: clamp(17px, 1.6vw, 21px); color: var(--ink-soft); max-width: 62ch; }
 .hand { font-family: var(--f-hand); font-weight: 700; }
-.eyebrow { display: inline-flex; gap: 10px; align-items: center; font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--red); margin-bottom: 14px; }
+.eyebrow { display: inline-flex; gap: 10px; align-items: center; font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--red-text); margin-bottom: 14px; }
 .eyebrow::before { content: ""; width: 26px; height: 3px; background: currentColor; border-radius: 2px; }
 .muted { color: var(--ink-soft); }
 .small { font-size: 13px; }
@@ -198,8 +198,9 @@ dialog[open] { animation: pop .35s var(--ease); }
 .site-footer a { color: #e6ecf5; text-decoration: none; opacity: .85; }
 .site-footer a:hover { opacity: 1; text-decoration: underline; }
 .footer-grid { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 32px; }
-.footer-grid h4 { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--sun); font-family: var(--f-body); }
+.footer-grid h2 { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--sun); font-family: var(--f-body); }
 .footer-grid ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; font-size: 15px; }
+.footer-base a { text-decoration: underline; text-underline-offset: 3px; }
 .footer-base { border-top: 1px solid #ffffff22; margin-top: 44px; padding-top: 20px; font-size: 13px; opacity: .75; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 @media (max-width: 760px) { .footer-grid { grid-template-columns: 1fr 1fr; } .footer-grid > :first-child { grid-column: 1 / -1; } }
 
@@ -230,5 +231,5 @@ dialog[open] { animation: pop .35s var(--ease); }
 .book { perspective: 1200px; }
 .book .cover { aspect-ratio: 2/3; width: 100%; height: auto; object-fit: cover; border-radius: 4px 10px 10px 4px; box-shadow: -2px 0 0 #0003 inset, 8px 14px 28px -10px #0b1f3a99; transition: transform .5s var(--ease), box-shadow .5s var(--ease); transform-origin: left center; background: var(--paper-2); }
 .book:hover .cover, .book:focus-within .cover { transform: rotateY(-7deg) translateY(-4px); box-shadow: 14px 18px 32px -12px #0b1f3aaa; }
-.book-meta { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--red); margin-top: 14px; }
+.book-meta { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--red-text); margin-top: 14px; }
 .book h3 { font-size: 19px; margin: 4px 0 4px; }

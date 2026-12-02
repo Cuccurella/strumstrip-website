@@ -8,7 +8,11 @@
 <meta property="og:title" content="Strumstrip — La tua storia diventa un fumetto">
 <meta property="og:image" content="assets/brand/sketch-strummy-studio.jpg">
 <link rel="icon" href="assets/brand/strumstrip-logo.png">
-<link rel="stylesheet" href="css/strumstrip.css?v=21.0.1">
+<link rel="preload" as="image" href="assets/brand/sketch-strummy-studio-900.webp" imagesrcset="assets/brand/sketch-strummy-studio-900.webp 900w, assets/brand/sketch-strummy-studio.webp 1400w" imagesizes="(max-width: 900px) 92vw, 46vw" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Inter:wght@400;500;600;700&family=Caveat:wght@500;700&display=swap">
+<link rel="stylesheet" href="css/strumstrip.css?v=21.0.2">
 <style>
 /* ---------- HERO cinematografico ---------- */
 .hero { position: relative; min-height: min(100dvh, 940px); background: var(--ink); color: #fff; overflow: hidden; display: grid; align-items: center; isolation: isolate; }
@@ -115,6 +119,29 @@
 
 .final { text-align: center; }
 .final .balloon { margin: 0 auto 26px; max-width: 420px; font-size: 28px; }
+
+/* ---------- idee regalo ---------- */
+.occasions { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.occasion { text-decoration: none; background: var(--card); border: 2.5px solid var(--ink); border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 6px; box-shadow: 4px 4px 0 var(--ink); transition: transform .25s var(--ease), box-shadow .25s var(--ease), background .25s; position: relative; }
+.occasion:hover, .occasion:focus-visible { transform: translate(-3px, -3px) rotate(-.6deg); box-shadow: 7px 7px 0 var(--ink); background: var(--sun-2); }
+.occasion .em { font-size: 34px; line-height: 1; }
+.occasion strong { font-family: var(--f-display); font-size: 20px; }
+.occasion span { font-size: 14px; color: var(--ink-soft); }
+.occasion.season { background: var(--red); color: #fff; }
+.occasion.season span { color: #ffe4e8; }
+.occasion.season:hover { background: #b81d32; }
+.occasion .badge { position: absolute; top: -12px; right: 12px; }
+@media (max-width: 960px) { .occasions { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.gift-notes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 26px; }
+.gift-notes div { border-top: 3px solid var(--ink); padding-top: 10px; font-size: 14px; }
+.gift-notes b { display: block; font-size: 16px; }
+.gift-notes span { color: var(--ink-soft); }
+@media (max-width: 760px) { .gift-notes { grid-template-columns: 1fr 1fr; } }
+/* ---------- fascia aziende ---------- */
+.b2b-band { background: var(--ink); color: #fff; border-radius: 28px; padding: clamp(26px, 4vw, 48px); display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; background-image: radial-gradient(#ffffff12 1.2px, transparent 1.4px); background-size: 14px 14px; }
+.b2b-band h2 { color: #fff; font-size: clamp(26px, 3.4vw, 42px); }
+.b2b-band p { color: #c9d6e8; margin: 0; max-width: 60ch; }
+@media (max-width: 760px) { .b2b-band { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -125,10 +152,10 @@
       <div>
         <p class="eyebrow" data-en="Creative Story Studio">Creative Story Studio</p>
         <h1 id="hero-title"><span id="hero-t1" data-en="What if your life">E se la tua vita</span><br><span id="hero-t2" data-en="became a &lt;span class=&quot;mark&quot;&gt;comic&lt;/span&gt;?">diventasse un <span class="mark">fumetto</span>?</span></h1>
-        <p class="lead" id="hero-sub" data-en="We turn memories, photos and ideas into unique comics, illustrated by hand in eight styles. You tell the story — Sketch draws it, Strummy… tries to help.">Trasformiamo ricordi, fotografie e idee in fumetti unici, illustrati in otto stili. Tu racconti la storia: Sketch la disegna, Strummy… prova ad aiutare.</p>
+        <p class="lead" id="hero-sub" data-en="The most personal gift there is: we turn the memories, photos and little quirks of the people you love into a one-of-a-kind comic, in eight styles. You tell the story, Sketch draws it, Strummy… tries to help.">Il regalo più personale che esista: trasformiamo ricordi, foto e piccole manie di chi ami in un fumetto unico, in otto stili. Tu racconti la storia, Sketch la disegna, Strummy… prova ad aiutare.</p>
         <div class="row" style="margin-top:28px">
           <a class="btn" href="configuratore.html" data-en="Create your comic →">Crea il tuo fumetto →</a>
-          <a class="btn ghost" href="originals.html" data-en="Discover the Originals">Scopri gli Originals</a>
+          <a class="btn ghost" href="#regali" data-en="Gift ideas">Idee regalo</a>
         </div>
         <div class="hero-badges" aria-label="In breve">
           <div><strong id="hero-price">50 €</strong><span data-en="10-page comic">fumetto da 10 pagine</span></div>
@@ -137,7 +164,7 @@
         </div>
       </div>
       <div class="hero-art" id="hero-art">
-        <div class="hero-frame"><img src="assets/brand/sketch-strummy-studio.webp" alt="Sketch, la fumettista di Strumstrip, e il lemure Strummy al lavoro nello studio" fetchpriority="high" width="1400" height="788"></div>
+        <div class="hero-frame"><img src="assets/brand/sketch-strummy-studio-900.webp" srcset="assets/brand/sketch-strummy-studio-900.webp 900w, assets/brand/sketch-strummy-studio.webp 1400w" sizes="(max-width: 900px) 92vw, 46vw" alt="Sketch, la fumettista di Strumstrip, e il lemure Strummy al lavoro nello studio" fetchpriority="high" width="1400" height="788"></div>
         <div class="balloon b1" data-en="Tell me your story!">Raccontami la tua storia!</div>
         <div class="balloon b2 right sun" data-en="I'll handle the special effects!">Agli effetti speciali ci penso io!</div>
       </div>
@@ -146,6 +173,21 @@
   </section>
 
   <div class="marquee" aria-label="Copertine Strumstrip Originals"><div class="marquee-track" id="marquee"></div></div>
+
+  <section class="section" id="regali" aria-labelledby="gift-title">
+    <div class="wrap">
+      <p class="eyebrow reveal" data-en="Gift ideas">Idee regalo</p>
+      <h2 id="gift-title" class="reveal" data-en="The gift that tells your story.">Il regalo che racconta la vostra storia.</h2>
+      <p class="lead reveal" data-en="Not an object: a story starring the people you love. Choose the occasion, we'll suggest the tone.">Non un oggetto, ma una storia con protagonisti le persone che ami. Scegli l'occasione, al tono pensiamo noi.</p>
+      <div class="occasions" id="occasions" style="margin-top:30px"></div>
+      <div class="gift-notes reveal">
+        <div><b data-en="Personal dedication">Dedica personale</b><span data-en="on the first page">sulla prima pagina</span></div>
+        <div><b data-en="Previews &amp; changes">Anteprime e modifiche</b><span data-en="before the final version">prima della versione finale</span></div>
+        <div><b data-en="Print on request">Stampa su richiesta</b><span data-en="or a print-ready PDF">oppure PDF pronto da stampare</span></div>
+        <div><b data-en="Tell us the date">Dicci la data</b><span data-en="we confirm delivery time before you pay">confermiamo i tempi prima del pagamento</span></div>
+      </div>
+    </div>
+  </section>
 
   <section class="section" aria-labelledby="how-title">
     <div class="wrap">
@@ -181,7 +223,7 @@
         <div><p class="eyebrow reveal" data-en="Art direction">Direzione artistica</p><h2 id="styles-title" class="reveal" data-en="One family, eight worlds.">Una famiglia, otto mondi.</h2></div>
         <a class="link-arrow reveal" href="stili.html" data-en="Explore the styles">Esplora gli stili</a>
       </div>
-      <div class="filmstrip reveal" id="filmstrip" role="list"></div>
+      <div class="filmstrip reveal" id="filmstrip"></div>
     </div>
   </section>
 
@@ -221,6 +263,19 @@
     </div>
   </section>
 
+  <section class="section tight" aria-labelledby="b2b-title">
+    <div class="wrap">
+      <div class="b2b-band reveal">
+        <div>
+          <p class="eyebrow" style="color:var(--sun)" data-en="For companies">Per le aziende</p>
+          <h2 id="b2b-title" data-en="Onboarding, safety and values, in comics.">Onboarding, sicurezza e valori, a fumetti.</h2>
+          <p data-en="Training content people actually read: we turn your processes and your culture into stories with recognisable characters.">Contenuti formativi che le persone leggono davvero: trasformiamo processi e cultura aziendale in storie con personaggi riconoscibili.</p>
+        </div>
+        <a class="btn" href="aziende.html" data-en="Discover the business offer">Scopri l'offerta aziende</a>
+      </div>
+    </div>
+  </section>
+
   <section class="section final" aria-labelledby="final-title">
     <div class="wrap">
       <div class="balloon reveal" data-en="Ready, set… action!">Pronti, partenza… azione!</div>
@@ -253,19 +308,34 @@ const showPrice = () => { $("#hero-price").textContent = money(base.price); $("#
 showPrice(); onLang(showPrice);
 
 // marquee copertine (duplicato per loop continuo)
-const covers = originals.map((o) => h("a", { href: "originals.html?issue=" + o.issue, "aria-label": o.title }, h("img", { src: o.cover_web || o.cover_url, alt: "", loading: "lazy", width: 113, height: 170 })));
+const covers = originals.map((o) => h("a", { href: "originals.html?issue=" + o.issue, "aria-label": o.title }, h("img", { src: o.cover_thumb || o.cover_web || o.cover_url, alt: "", loading: "lazy", width: 113, height: 170 })));
 $("#marquee").append(...covers, ...covers.map((c) => { const n = c.cloneNode(true); n.setAttribute("aria-hidden", "true"); n.tabIndex = -1; return n; }));
 
 // filmstrip stili
-const renderStyles = () => $("#filmstrip").replaceChildren(...styles.map((s) => h("a", { class: "film", role: "listitem", href: "configuratore.html?style=" + encodeURIComponent(s.name) },
+const renderStyles = () => $("#filmstrip").replaceChildren(...styles.map((s) => h("a", { class: "film", href: "configuratore.html?style=" + encodeURIComponent(s.name) },
   h("img", { src: s.image_url, alt: t("Esempio stile ", "Style sample ") + s.name, loading: "lazy" }), h("span", {}, t(s.name, s.name_en)))));
 renderStyles(); onLang(renderStyles);
 
 // scaffale: 6 titoli in evidenza
 const pick = [1, 6, 9, 14, 18, 20];
 $("#shelf").append(...originals.filter((o) => pick.includes(o.issue)).map((o) => h("a", { class: "book", href: "originals.html?issue=" + o.issue },
-  h("img", { class: "cover", src: o.cover_web || o.cover_url, alt: t("Copertina di ", "Cover of ") + o.title, loading: "lazy" }),
+  h("img", { class: "cover", src: o.cover_thumb || o.cover_web || o.cover_url, width: 320, height: 480, alt: t("Copertina di ", "Cover of ") + o.title, loading: "lazy" }),
   h("div", { class: "book-meta" }, "#" + String(o.issue).padStart(2, "0") + " · " + o.genre), h("h3", {}, o.title))));
+// idee regalo per occasione → configuratore con occasione preselezionata
+const OCC = [
+  ["Natale", "Christmas", "🎄", "Un regalo sotto l'albero che nessuno ha già.", "A gift under the tree that nobody already has.", true],
+  ["Anniversario", "Anniversary", "💞", "La vostra storia, dal primo incontro a oggi.", "Your story, from the first date to today."],
+  ["Matrimonio", "Wedding", "💍", "Per gli sposi, o come regalo agli invitati.", "For the couple, or as a gift for the guests."],
+  ["Compleanno", "Birthday", "🎂", "Il festeggiato diventa il protagonista.", "The birthday person becomes the hero."],
+  ["Nascita", "New baby", "🍼", "La prima avventura della famiglia che cresce.", "The first adventure of a growing family."],
+  ["Laurea", "Graduation", "🎓", "Esami, notti insonni e la grande vittoria.", "Exams, sleepless nights and the big win."],
+  ["Pensionamento", "Retirement", "🌴", "Una carriera raccontata dai colleghi.", "A career told by colleagues."],
+  ["Famiglia e amici", "Family & friends", "🏡", "Le storie di casa che fanno ridere tutti.", "Family stories that make everyone laugh."],
+];
+const drawOcc = () => $("#occasions").replaceChildren(...OCC.map(([it, en, em, d, de, season]) => h("a", { class: "occasion reveal in" + (season ? " season" : ""), href: "configuratore.html?" + new URLSearchParams({ occasion: it }) },
+  season ? h("span", { class: "sticker badge" }, t("Di stagione", "Seasonal")) : null,
+  h("span", { class: "em", "aria-hidden": "true" }, em), h("strong", {}, t(it, en)), h("span", {}, t(d, de)))));
+drawOcc(); onLang(drawOcc);
 </script>
 </body>
 </html>

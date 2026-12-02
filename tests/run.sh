@@ -6,4 +6,4 @@ cd "$(dirname "$0")/.."
 python3 -m http.server 8080 >/dev/null 2>&1 & SERVER=$!
 trap 'kill $SERVER' EXIT
 sleep 1
-for t in pages orig cfg admin folio lab cs integ; do echo "== $t"; node "tests/e2e/$t.js"; done
+for t in pages orig cfg gift-b2b admin folio lab cs integ; do echo "== $t"; node "tests/e2e/$t.js"; done

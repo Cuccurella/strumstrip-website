@@ -6,7 +6,10 @@
 <title>Configura il tuo fumetto — Strumstrip</title>
 <meta name="description" content="Configura il tuo fumetto personalizzato: formato, stile, personaggi, pagine, foto e storia. Preventivo immediato, 10 pagine a 50 €.">
 <link rel="icon" href="assets/brand/strumstrip-logo.png">
-<link rel="stylesheet" href="css/strumstrip.css?v=21.0.1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Inter:wght@400;500;600;700&family=Caveat:wght@500;700&display=swap">
+<link rel="stylesheet" href="css/strumstrip.css?v=21.0.2">
 <style>
 .cfg-head { padding-block: clamp(36px, 6vw, 70px) 20px; }
 .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 18px 0 26px; counter-reset: s; }
@@ -91,8 +94,14 @@
         <select id="style-other"><option value="">—</option><option>Noir</option><option>Indie</option><option>Franco-belga</option><option>Cartone animato</option><option>Realistico</option><option>Supereroe</option><option>Horror</option><option>Manga Shōjo</option><option>Manga Shōnen</option></select>
         <div class="grid g2" style="margin-top:6px">
           <div><label for="genre" data-en="Genre">Genere</label><select id="genre"><option>Libero / da definire</option><option>Avventura</option><option>Commedia</option><option>Umoristico</option><option>Romantico</option><option>Fantasy</option><option>Fantascienza</option><option>Supereroi</option><option>Mistero</option><option>Autobiografico</option><option>Drammatico</option><option>Storico</option><option>Azione</option><option>Horror</option><option>Kids / family</option><option>Educativo</option><option>Slice of life</option></select></div>
-          <div><label for="occasion" data-en="Occasion">Occasione</label><select id="occasion"><option>Famiglia e amici</option><option>Compleanno</option><option>Anniversario</option><option>Matrimonio</option><option>Nascita</option><option>Laurea</option><option>Viaggio</option><option>Pensionamento</option><option>Azienda</option><option>Altro</option></select></div>
+          <div><label for="occasion" data-en="Occasion">Occasione</label><select id="occasion"><option>Famiglia e amici</option><option>Natale</option><option>Compleanno</option><option>Anniversario</option><option>Matrimonio</option><option>Nascita</option><option>Laurea</option><option>Viaggio</option><option>Pensionamento</option><option>Azienda</option><option>Altro</option></select></div>
         </div>
+        <div class="grid g2">
+          <div><label for="gift-date" data-en="When do you need it?">Per quando ti serve?</label><input id="gift-date" type="date"></div>
+          <div><label for="gift-for" data-en="Who is it for? (optional)">Per chi è? (facoltativo)</label><input id="gift-for" maxlength="120" placeholder="Es. i miei genitori, Marco e Sara" data-en-placeholder="E.g. my parents, Marco and Sara"></div>
+        </div>
+        <p class="small muted" id="date-note" style="margin:6px 0 0"></p>
+        <p class="notice info" id="b2b-hint" hidden style="margin-top:10px" data-en="Is it for a company project (training, onboarding, events)? &lt;a href=&quot;aziende.html&quot;&gt;See the business offer&lt;/a&gt;.">È per un progetto aziendale (formazione, onboarding, eventi)? <a href="aziende.html">Vedi l'offerta per le aziende</a>.</p>
         <h3 style="font-size:18px;margin-top:26px" data-en="Extras">Extra</h3>
         <div class="extras" id="extras"></div>
         <label for="format" data-en="Delivery">Consegna</label>
