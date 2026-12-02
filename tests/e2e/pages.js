@@ -3,7 +3,7 @@ const { chromium, devices } = require('playwright'); const mock = require('./moc
   const b = await chromium.launch();
   for (const mode of ['desktop', 'mobile']) {
     const ctx = await b.newContext(mode === 'mobile' ? { ...devices['iPhone 13'] } : { viewport: { width: 1366, height: 900 } });
-    for (const pg of ['404.html','universi.html','studio-hub.html','admin.html','folio.html','creative-studio.html','index.html','originals.html','configuratore.html','area-clienti.html','negozio.html','biblioteca.html','stili.html','portfolio.html','faq.html','contatti.html','privacy.html','condizioni.html']) {
+    for (const pg of ['404.html','universi.html','studio-hub.html','admin.html','folio.html','creative-studio.html','index.html','aziende.html','originals.html','configuratore.html','area-clienti.html','negozio.html','biblioteca.html','stili.html','portfolio.html','faq.html','contatti.html','privacy.html','condizioni.html']) {
       const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message)); mock(p, {});
       await p.goto('http://localhost:8080/' + pg, { waitUntil: 'networkidle' });
       const ov = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);

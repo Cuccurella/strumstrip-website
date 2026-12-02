@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fumetti per le aziende — Strumstrip</title>
+<meta name="description" content="Fumetti su misura per aziende: onboarding, formazione, sicurezza sul lavoro, codice etico, employer branding e storie aziendali. Contenuti che si leggono davvero.">
+<meta property="og:title" content="Fumetti per le aziende — Strumstrip">
+<meta property="og:image" content="assets/brand/sketch-strummy-studio.jpg">
+<link rel="icon" href="assets/brand/strumstrip-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Inter:wght@400;500;600;700&family=Caveat:wght@500;700&display=swap">
+<link rel="stylesheet" href="css/strumstrip.css?v=21.0.2">
+<style>
+.b2b-hero { background: var(--ink); color: #fff; padding: clamp(56px, 9vw, 110px) 0 clamp(40px, 6vw, 70px); position: relative; overflow: hidden; }
+.b2b-hero::after { content: ""; position: absolute; inset: 0; background-image: radial-gradient(#ffffff12 1.2px, transparent 1.4px); background-size: 14px 14px; pointer-events: none; }
+.b2b-hero .wrap { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(24px, 4vw, 56px); align-items: center; position: relative; z-index: 1; }
+.b2b-hero h1 { color: #fff; font-size: clamp(38px, 5.6vw, 72px); }
+.b2b-hero .lead { color: #c9d6e8; }
+.b2b-hero .eyebrow { color: var(--sun); }
+.b2b-hero .btn.ghost { --fg: #fff; border-color: #fff; }
+.b2b-hero img { border: 4px solid #fff; border-radius: 18px; box-shadow: 12px 12px 0 var(--sun); transform: rotate(-1.5deg); }
+.proof { display: flex; gap: 26px; flex-wrap: wrap; margin-top: 30px; }
+.proof div { font-size: 13px; color: #c9d6e8; max-width: 180px; }
+.proof strong { display: block; color: #fff; font-family: var(--f-display); font-size: 22px; }
+@media (max-width: 860px) { .b2b-hero .wrap { grid-template-columns: minmax(0, 1fr); } .b2b-hero img { max-width: 520px; } }
+.uses { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.use { display: flex; flex-direction: column; gap: 8px; }
+.use .ico { width: 52px; height: 52px; border: 2.5px solid var(--ink); border-radius: 14px; display: grid; place-items: center; font-size: 26px; background: var(--sun-2); box-shadow: 3px 3px 0 var(--ink); }
+.use h3 { margin: 6px 0 0; }
+.use p { margin: 0; color: var(--ink-soft); font-size: 15px; }
+.use .ex { font-size: 13px; margin-top: auto; padding-top: 8px; border-top: 1px dashed var(--line); }
+@media (max-width: 960px) { .uses { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .uses { grid-template-columns: 1fr; } }
+.why { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.why div { background: var(--card); border: 2px solid var(--ink); border-radius: 14px; padding: 18px; }
+.why b { font-family: var(--f-display); font-size: 20px; display: block; margin-bottom: 6px; }
+@media (max-width: 860px) { .why { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .why { grid-template-columns: 1fr; } }
+.steps-b2b { counter-reset: s; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; border: 3px solid var(--ink); border-radius: 18px; overflow: hidden; background: var(--ink); gap: 3px; box-shadow: var(--shadow-ink); }
+.steps-b2b li { list-style: none; background: var(--card); padding: 22px 18px; }
+.steps-b2b li::before { counter-increment: s; content: counter(s); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--sun); border: 2px solid var(--ink); font-weight: 800; margin-bottom: 10px; }
+.steps-b2b strong { display: block; margin-bottom: 4px; }
+.steps-b2b span { font-size: 14px; color: var(--ink-soft); }
+@media (max-width: 900px) { .steps-b2b { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .steps-b2b { grid-template-columns: 1fr; } }
+.formats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: stretch; }
+.format { display: flex; flex-direction: column; gap: 8px; }
+.format.feat { background: var(--sun-2); }
+.format ul { margin: 6px 0 0; padding-left: 18px; font-size: 14px; }
+.format .price { font-family: var(--f-display); font-weight: 800; font-size: 22px; margin-top: auto; padding-top: 10px; }
+@media (max-width: 860px) { .formats { grid-template-columns: 1fr; } }
+.b2b-form { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 30px; align-items: start; }
+@media (max-width: 860px) { .b2b-form { grid-template-columns: 1fr; } }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips label { margin: 0; font-weight: 600; font-size: 14px; border: 1.5px solid var(--ink); border-radius: 999px; padding: 6px 12px; cursor: pointer; background: var(--card); display: inline-flex; gap: 6px; align-items: center; }
+.chips input { width: 16px; height: 16px; accent-color: var(--ink); }
+.chips label:has(input:checked) { background: var(--sun); }
+</style>
+</head>
+<body>
+<main id="main">
+  <section class="b2b-hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow" data-en="Strumstrip for companies">Strumstrip per le aziende</p>
+        <h1 data-en="Training people read. To the last page.">La formazione che si legge. Fino all'ultima pagina.</h1>
+        <p class="lead" data-en="Custom comics for onboarding, training, safety, values and employer branding. Your processes and your people become characters and stories that are remembered.">Fumetti su misura per onboarding, formazione, sicurezza, valori ed employer branding. I vostri processi e le vostre persone diventano personaggi e storie che restano in mente.</p>
+        <div class="row" style="margin-top:26px"><a class="btn" href="#preventivo" data-en="Request a quote">Richiedi un preventivo</a><a class="btn ghost" href="#usi" data-en="See what we do">Cosa realizziamo</a></div>
+        <div class="proof">
+          <div><strong data-en="Story first">Storia prima di tutto</strong><span data-en="Scripts built with HR and trainers, not just pictures">sceneggiature costruite con HR e formatori, non solo disegni</span></div>
+          <div><strong data-en="Your brand">Il vostro brand</strong><span data-en="Your colours, places and people, approved page by page">colori, luoghi e persone vostre, approvati pagina per pagina</span></div>
+          <div><strong data-en="Print &amp; digital">Stampa e digitale</strong><span data-en="PDF, intranet, LMS, posters, social">PDF, intranet, LMS, poster, social</span></div>
+        </div>
+      </div>
+      <img src="assets/portfolio/fumetto-demo-1.webp" alt="Esempio di tavola a fumetti Strumstrip" width="1050" height="1400" loading="eager">
+    </div>
+  </section>
+
+  <section class="section" id="usi" aria-labelledby="usi-t">
+    <div class="wrap">
+      <p class="eyebrow" data-en="What we create">Cosa realizziamo</p>
+      <h2 id="usi-t" data-en="One medium, many messages.">Un linguaggio, tanti messaggi.</h2>
+      <p class="lead" data-en="Comics turn rules, procedures and values into situations people recognise. That is why they are read, shared and remembered.">Il fumetto trasforma regole, procedure e valori in situazioni in cui le persone si riconoscono. Per questo si legge, si condivide e si ricorda.</p>
+      <div class="uses" style="margin-top:30px">
+        <article class="panel use"><div class="ico" aria-hidden="true">👋</div><h3>Onboarding</h3><p data-en="The first days in the company told as a story: people, places, tools and unwritten rules.">I primi giorni in azienda raccontati come una storia: persone, luoghi, strumenti e regole non scritte.</p><p class="ex" data-en="E.g. “A week in the life of a new colleague”, 8–12 pages">Es. “La prima settimana di Giulia”, 8–12 pagine</p></article>
+        <article class="panel use"><div class="ico" aria-hidden="true">🦺</div><h3 data-en="Health &amp; safety">Sicurezza sul lavoro</h3><p data-en="Risks, correct behaviours and procedures shown in realistic scenes of your workplace.">Rischi, comportamenti corretti e procedure mostrati in scene realistiche del vostro ambiente di lavoro.</p><p class="ex" data-en="E.g. one-page comics for each risk, posters for departments">Es. una tavola per ogni rischio, poster per i reparti</p></article>
+        <article class="panel use"><div class="ico" aria-hidden="true">🧭</div><h3 data-en="Values &amp; code of ethics">Valori e codice etico</h3><p data-en="Dilemmas and everyday choices that make values concrete, ready for workshops and discussions.">Dilemmi e scelte quotidiane che rendono concreti i valori, pronti per workshop e discussioni in aula.</p><p class="ex" data-en="E.g. 6 stories with discussion questions">Es. 6 storie con domande per il confronto</p></article>
+        <article class="panel use"><div class="ico" aria-hidden="true">🎓</div><h3 data-en="Training &amp; e-learning">Formazione ed e-learning</h3><p data-en="Case studies, role plays and module introductions to integrate in your classroom or LMS courses.">Casi di studio, role play e introduzioni ai moduli da integrare nei corsi in aula o sulla piattaforma e-learning.</p><p class="ex" data-en="E.g. comic case studies for soft-skill training">Es. casi a fumetti per la formazione sulle soft skill</p></article>
+        <article class="panel use"><div class="ico" aria-hidden="true">✨</div><h3>Employer branding</h3><p data-en="Your culture and your people told in a recognisable style for careers pages, social media and job fairs.">La vostra cultura e le vostre persone raccontate in uno stile riconoscibile per pagina carriere, social e career day.</p><p class="ex" data-en="E.g. “A day at…” comic series for social media">Es. serie “Una giornata da…” per i social</p></article>
+        <article class="panel use"><div class="ico" aria-hidden="true">🎉</div><h3 data-en="Company stories &amp; events">Storie aziendali ed eventi</h3><p data-en="Anniversaries, retirements, team milestones and corporate gifts that people keep.">Anniversari, pensionamenti, traguardi del team e regali aziendali che le persone conservano.</p><p class="ex" data-en="E.g. the company's history in 20 pages for its anniversary">Es. la storia dell'azienda in 20 pagine per l'anniversario</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight" style="background:var(--paper-2)" aria-labelledby="why-t">
+    <div class="wrap">
+      <p class="eyebrow" data-en="Why comics">Perché il fumetto</p>
+      <h2 id="why-t" data-en="Less text, more memory.">Meno testo, più memoria.</h2>
+      <div class="why" style="margin-top:24px">
+        <div><b data-en="It's read">Si legge</b><span data-en="An inviting format that people choose to open, unlike yet another PDF of procedures.">un formato che invoglia ad aprirlo, a differenza dell'ennesimo PDF di procedure.</span></div>
+        <div><b data-en="It's remembered">Si ricorda</b><span data-en="Characters and situations stay in mind better than lists of rules.">personaggi e situazioni restano in mente più degli elenchi di regole.</span></div>
+        <div><b data-en="It includes">Include</b><span data-en="Images help colleagues with different languages and backgrounds.">le immagini aiutano colleghi con lingue e percorsi diversi.</span></div>
+        <div><b data-en="It starts conversations">Fa parlare</b><span data-en="An excellent trigger for workshops, classroom training and team meetings.">un ottimo innesco per workshop, aula e riunioni di team.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="come-t">
+    <div class="wrap">
+      <p class="eyebrow" data-en="How we work">Come lavoriamo</p>
+      <h2 id="come-t" data-en="A clear process, with you at every step.">Un processo chiaro, con voi a ogni passaggio.</h2>
+      <ol class="steps-b2b" style="margin-top:26px;padding:0">
+        <li><strong>Brief</strong><span data-en="Goals, audience, key messages and constraints, with HR or the trainer.">obiettivi, destinatari, messaggi chiave e vincoli, con HR o formatore.</span></li>
+        <li><strong data-en="Script">Sceneggiatura</strong><span data-en="Story, characters and dialogue to approve before drawing.">storia, personaggi e dialoghi da approvare prima del disegno.</span></li>
+        <li><strong data-en="Characters">Personaggi</strong><span data-en="Character sheets in your style, consistent on every page.">schede personaggio nel vostro stile, coerenti in ogni pagina.</span></li>
+        <li><strong data-en="Pages">Tavole</strong><span data-en="Previews and revisions in a private area, page by page.">anteprime e revisioni in un'area riservata, pagina per pagina.</span></li>
+        <li><strong data-en="Delivery">Consegna</strong><span data-en="Print-ready PDF and formats for intranet, LMS and social media.">PDF per la stampa e formati per intranet, LMS e social.</span></li>
+      </ol>
+      <p class="small muted" style="margin-top:14px" data-en="We use digital tools, including AI-assisted ones, under the creative direction and review of the studio. Confidential company data is handled under a confidentiality agreement and is not entered into external AI services without your consent.">Usiamo strumenti digitali, anche con il supporto dell'intelligenza artificiale, sempre sotto la direzione creativa e la revisione dello studio. I dati aziendali riservati sono trattati con un accordo di riservatezza e non vengono inseriti in servizi AI esterni senza il vostro consenso.</p>
+    </div>
+  </section>
+
+  <section class="section tight" style="background:var(--paper-2)" aria-labelledby="fmt-t">
+    <div class="wrap">
+      <p class="eyebrow" data-en="Formats">Formati</p>
+      <h2 id="fmt-t" data-en="Start small, then grow.">Si parte in piccolo, poi si cresce.</h2>
+      <div class="formats" style="margin-top:24px" id="formats"></div>
+      <p class="small muted" style="margin-top:12px" data-en="Every project is quoted after the brief: the price depends on pages, characters, revisions, languages and rights of use.">Ogni progetto è quotato dopo il brief: il prezzo dipende da pagine, personaggi, revisioni, lingue e diritti di utilizzo.</p>
+    </div>
+  </section>
+
+  <section class="section" id="preventivo" aria-labelledby="prev-t">
+    <div class="wrap b2b-form">
+      <form class="panel" id="b2b" novalidate>
+        <h2 id="prev-t" style="font-size:clamp(28px,3.4vw,40px)" data-en="Request a quote">Richiedi un preventivo</h2>
+        <p class="muted" data-en="Tell us about your project: we reply with a proposal and an indicative quote.">Raccontaci il progetto: rispondiamo con una proposta e un preventivo indicativo.</p>
+        <div class="grid g2">
+          <div><label for="b-name" data-en="Name and surname *">Nome e cognome *</label><input id="b-name" maxlength="120" autocomplete="name" required></div>
+          <div><label for="b-role" data-en="Role">Ruolo</label><input id="b-role" maxlength="120" autocomplete="organization-title" placeholder="Es. HR, Formazione, Comunicazione" data-en-placeholder="E.g. HR, L&amp;D, Communication"></div>
+          <div><label for="b-company" data-en="Company *">Azienda *</label><input id="b-company" maxlength="150" autocomplete="organization" required></div>
+          <div><label for="b-email" data-en="Work email *">Email aziendale *</label><input id="b-email" type="email" maxlength="200" autocomplete="email" required></div>
+        </div>
+        <label data-en="What do you need? (one or more)">Di cosa avete bisogno? (una o più)</label>
+        <div class="chips" id="b-needs">
+          <label><input type="checkbox" value="Onboarding">Onboarding</label>
+          <label><input type="checkbox" value="Sicurezza sul lavoro"><span data-en="Health &amp; safety">Sicurezza</span></label>
+          <label><input type="checkbox" value="Valori e codice etico"><span data-en="Values">Valori e codice etico</span></label>
+          <label><input type="checkbox" value="Formazione / e-learning"><span data-en="Training">Formazione / e-learning</span></label>
+          <label><input type="checkbox" value="Employer branding">Employer branding</label>
+          <label><input type="checkbox" value="Storia aziendale / evento"><span data-en="Company story / event">Storia aziendale / evento</span></label>
+          <label><input type="checkbox" value="Regali aziendali"><span data-en="Corporate gifts">Regali aziendali</span></label>
+        </div>
+        <div class="grid g2">
+          <div><label for="b-size" data-en="Company size">Dimensione azienda</label><select id="b-size"><option>1–49</option><option>50–249</option><option>250–999</option><option>1000+</option></select></div>
+          <div><label for="b-when" data-en="When do you need it?">Per quando vi serve?</label><select id="b-when"><option>Entro 1 mese</option><option selected>1–3 mesi</option><option>Oltre 3 mesi</option><option>Da definire</option></select></div>
+          <div><label for="b-budget" data-en="Indicative budget">Budget indicativo</label><select id="b-budget"><option>Da definire</option><option>Fino a 1.500 €</option><option>1.500–5.000 €</option><option>5.000–15.000 €</option><option>Oltre 15.000 €</option></select></div>
+          <div><label for="b-use" data-en="Where will it be used?">Dove verrà usato?</label><select id="b-use"><option>Interno (intranet, aula, LMS)</option><option>Esterno (social, sito, eventi)</option><option>Entrambi</option></select></div>
+        </div>
+        <label for="b-msg" data-en="Tell us about the project *">Raccontaci il progetto *</label>
+        <textarea id="b-msg" maxlength="3500" required placeholder="Obiettivo, destinatari, messaggi chiave, numero di pagine o episodi immaginati…" data-en-placeholder="Goal, audience, key messages, expected number of pages or episodes…"></textarea>
+        <input type="text" id="b-hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+        <label class="check" style="margin-top:14px"><input type="checkbox" id="b-consent"><span data-en="I have read the &lt;a href=&quot;privacy.html&quot; target=&quot;_blank&quot;&gt;privacy notice&lt;/a&gt; and agree to be contacted about this request.">Ho letto l'<a href="privacy.html" target="_blank">informativa privacy</a> e acconsento a essere ricontattato per questa richiesta.</span></label>
+        <button class="btn ink" style="margin-top:16px" id="b-send" data-en="Send request">Invia la richiesta</button>
+        <p class="form-error" id="b-err" role="alert"></p>
+      </form>
+      <aside class="stack">
+        <div class="balloon sun" data-en="Tell us your goal: we'll turn it into a story.">Raccontateci l'obiettivo: noi lo trasformiamo in una storia.</div>
+        <img src="assets/brand/sketch-strummy-character-design.webp" alt="" width="1400" height="933" loading="lazy" style="border:3px solid var(--ink);border-radius:18px;margin-top:30px">
+        <p class="small muted" data-en="Prefer a call? Write it in the message with your availability.">Preferite una telefonata? Scrivetelo nel messaggio con la vostra disponibilità.</p>
+      </aside>
+    </div>
+  </section>
+</main>
+<script type="module">
+import { initSite, $, $$, h, t, onLang } from "./js/site.js";
+import { rest } from "./js/sb.js";
+import { getSetting } from "./js/catalog.js";
+initSite();
+
+// Formati: modificabili dall'Admin (Contenuti → impostazione "b2b"); senza prezzi pubblici di default
+const DEFAULT = [
+  { name_it: "Tavola singola", name_en: "Single page", text_it: "Una pagina a fumetti per un messaggio chiave: un rischio, un valore, una regola.", text_en: "One comic page for a key message: a risk, a value, a rule.", items_it: ["Sceneggiatura e personaggi", "1 giro di revisione", "PDF stampa + immagine social"], items_en: ["Script and characters", "1 revision round", "Print PDF + social image"], price_it: "Su preventivo", price_en: "On quote" },
+  { name_it: "Albo 8–12 pagine", name_en: "8–12 page issue", text_it: "Una storia completa: onboarding, caso di formazione, procedura raccontata.", text_en: "A complete story: onboarding, training case, a procedure told as a story.", items_it: ["Brief e sceneggiatura condivisa", "Schede personaggio nel vostro stile", "2 giri di revisione", "PDF stampa, versione intranet/LMS"], items_en: ["Brief and shared script", "Character sheets in your style", "2 revision rounds", "Print PDF, intranet/LMS version"], price_it: "Su preventivo", price_en: "On quote", featured: true },
+  { name_it: "Serie o campagna", name_en: "Series or campaign", text_it: "Più episodi con personaggi ricorrenti per percorsi formativi, sicurezza o social.", text_en: "Several episodes with recurring characters for learning paths, safety or social media.", items_it: ["Personaggi ricorrenti", "Calendario di uscite", "Formati per stampa, poster e social", "Versioni in più lingue su richiesta"], items_en: ["Recurring characters", "Release schedule", "Print, poster and social formats", "Multiple languages on request"], price_it: "Su preventivo", price_en: "On quote" },
+];
+const { data } = await getSetting("b2b", null);
+const formats = Array.isArray(data?.formats) && data.formats.length ? data.formats : DEFAULT;
+const draw = () => $("#formats").replaceChildren(...formats.map((f) => h("article", { class: "panel format" + (f.featured ? " feat" : "") },
+  f.featured ? h("span", { class: "sticker", style: "align-self:flex-start" }, t("Il più richiesto", "Most requested")) : null,
+  h("h3", { style: "margin:0" }, t(f.name_it, f.name_en)), h("p", { style: "margin:0" }, t(f.text_it, f.text_en)),
+  h("ul", {}, (t(f.items_it, f.items_en) || []).map((x) => h("li", {}, x))),
+  h("div", { class: "price" }, t(f.price_it, f.price_en)),
+  h("a", { class: "btn sm" + (f.featured ? " ink" : ""), href: "#preventivo" }, t("Richiedi", "Request")))));
+draw(); onLang(draw);
+
+let sent = false;
+$("#b2b").onsubmit = async (e) => {
+  e.preventDefault(); if (sent) return;
+  const err = $("#b-err"); err.textContent = "";
+  const v = (id) => $("#" + id).value.trim();
+  const needs = $$("#b-needs input:checked").map((x) => x.value);
+  for (const id of ["b-name", "b-company", "b-email", "b-msg"]) $("#" + id).removeAttribute("aria-invalid");
+  const bad = (id, it, en) => { $("#" + id).setAttribute("aria-invalid", "true"); $("#" + id).focus(); err.textContent = t(it, en); };
+  if (!v("b-name")) return bad("b-name", "Inserisci nome e cognome.", "Enter your name.");
+  if (!v("b-company")) return bad("b-company", "Inserisci il nome dell'azienda.", "Enter the company name.");
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v("b-email"))) return bad("b-email", "Email non valida.", "Invalid email.");
+  if (v("b-msg").length < 10) return bad("b-msg", "Raccontaci qualcosa in più sul progetto.", "Tell us a bit more about the project.");
+  if (!$("#b-consent").checked) { err.textContent = t("Conferma la presa visione dell'informativa privacy.", "Please confirm the privacy notice."); return; }
+  if ($("#b-hp").value) return; // anti-spam
+  const message = [
+    `AZIENDA: ${v("b-company")} (${$("#b-size").value} dipendenti)`,
+    `Referente: ${v("b-name")}${v("b-role") ? " — " + v("b-role") : ""}`,
+    `Esigenze: ${needs.join(", ") || "da definire"}`,
+    `Tempi: ${$("#b-when").value} · Budget: ${$("#b-budget").value} · Uso: ${$("#b-use").value}`,
+    "", v("b-msg"),
+  ].join("\n").slice(0, 5000);
+  $("#b-send").disabled = true;
+  try {
+    await rest("contact_messages", { method: "POST", body: { name: v("b-name").slice(0, 120), email: v("b-email"), subject: ("Aziende — " + v("b-company")).slice(0, 200), message, consent: true }, prefer: "return=minimal" });
+    sent = true;
+    $("#b2b").replaceChildren(h("div", { class: "balloon sun", style: "margin:10px auto 20px" }, t("Richiesta ricevuta, grazie!", "Request received, thank you!")),
+      h("p", { class: "muted", style: "text-align:center" }, t("Vi rispondiamo con una proposta all'email indicata.", "We'll reply with a proposal to the email you provided.")));
+  } catch (e2) {
+    err.textContent = e2.status === 404 ? t("Il modulo non è ancora attivo. Riprova più tardi.", "The form is not active yet. Please try later.") : e2.message;
+    $("#b-send").disabled = false;
+  }
+};
+</script>
+</body>
+</html>

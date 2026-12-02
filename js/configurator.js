@@ -21,7 +21,7 @@ let state = {
 };
 
 // ---------- bozza ----------
-const FIELDS = ["genre", "occasion", "format", "title", "setting", "tone", "story", "ending", "dedication", "style-other"];
+const FIELDS = ["genre", "occasion", "gift-date", "gift-for", "format", "title", "setting", "tone", "story", "ending", "dedication", "style-other"];
 function saveDraft() {
   const d = { ...state, fields: Object.fromEntries(FIELDS.map((id) => [id, $("#" + id).value])) };
   try { localStorage.setItem(DRAFT, JSON.stringify(d)); } catch {}
@@ -46,6 +46,17 @@ if (params.get("style")) {
   else if ([...$("#style-other").options].some((o) => o.value === s)) $("#style-other").value = s;
 }
 if (params.get("genre") && [...$("#genre").options].some((o) => o.value === params.get("genre"))) $("#genre").value = params.get("genre");
+if (params.get("occasion") && [...$("#occasion").options].some((o) => o.value === params.get("occasion"))) $("#occasion").value = params.get("occasion");
+// data dell'occasione: non nel passato; avviso se troppo vicina (i tempi reali li conferma lo studio)
+{ const today = new Date(); $("#gift-date").min = today.toISOString().slice(0, 10); }
+function dateNote() {
+  const v = $("#gift-date").value, el = $("#date-note");
+  $("#b2b-hint").hidden = $("#occasion").value !== "Azienda";
+  if (!v) { el.textContent = ""; return; }
+  const days = Math.round((new Date(v) - new Date(new Date().toDateString())) / 864e5);
+  el.textContent = days < 10 ? t("Data vicina: indicalo nella richiesta, lo studio ti conferma subito se è possibile (anche con l'extra Priorità).", "Close date: the studio will confirm right away if it's feasible (also with the Priority extra).") : t(`Mancano ${days} giorni: lo studio conferma i tempi prima del pagamento.`, `${days} days to go: the studio confirms timing before payment.`);
+}
+$("#gift-date").addEventListener("change", dateNote); $("#occasion").addEventListener("change", dateNote);
 if (params.get("print") === "1") $("#format").value = "print";
 
 const effectiveStyle = () => $("#style-other").value || state.style;
@@ -154,6 +165,8 @@ function brief() {
     "Genere": $("#genre").value,
     "Stile": effectiveStyle(),
     "Occasione": $("#occasion").value,
+    "Data dell'occasione": $("#gift-date").value ? new Date($("#gift-date").value).toLocaleDateString("it-IT", { day: "numeric", month: "long", year: "numeric" }) : "Da definire",
+    "Destinatari del regalo": $("#gift-for").value.trim() || "—",
     "Personaggi": String(state.chars.length),
     "Descrizione personaggi": charsText(),
     "Formato": $("#format").selectedOptions[0].textContent,
@@ -324,5 +337,5 @@ $("#download").onclick = () => {
 
 // ---------- avvio ----------
 function renderAll() { renderPackages(); renderStyles(); renderExtras(); renderChars(); renderAuth(); update(); }
-renderAll(); show(0);
+renderAll(); show(0); dateNote();
 onLang(renderAll);

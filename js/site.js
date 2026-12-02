@@ -67,10 +67,10 @@ export function toast(msg, kind = "") {
 
 // ---------- Header / footer ----------
 const NAV = [
-  ["index.html", "Home", "Home"],
+  ["index.html#regali", "Idee regalo", "Gift ideas"],
+  ["aziende.html", "Aziende", "Business"],
   ["originals.html", "Originals", "Originals"],
   ["stili.html", "Stili", "Styles"],
-  ["portfolio.html", "Portfolio", "Portfolio"],
   ["negozio.html", "Shop", "Shop"],
   ["biblioteca.html", "Biblioteca", "Library"],
 ];
@@ -78,7 +78,7 @@ const NAV = [
 function header() {
   const here = location.pathname.split("/").pop() || "index.html";
   const nav = h("nav", { class: "nav", id: "site-nav", "aria-label": "Principale" },
-    NAV.map(([href, it, en]) => h("a", { href, "data-en": en, "aria-current": here === href ? "page" : false }, it)),
+    NAV.map(([href, it, en]) => h("a", { href, "data-en": en, "aria-current": here === href.split("#")[0] && !href.includes("#") ? "page" : false }, it)),
     h("a", { href: "area-clienti.html", id: "nav-account", "data-en": "My account", "aria-current": here === "area-clienti.html" ? "page" : false }, "Area clienti"),
     h("button", { class: "lang", type: "button", "aria-label": "Cambia lingua / Change language", onclick: () => setLang(lang === "en" ? "it" : "en") }, "EN"),
     h("a", { class: "btn sm", href: "configuratore.html", "data-en": "Create your comic" }, "Crea il tuo fumetto"),
@@ -101,7 +101,7 @@ function footer() {
           h("a", { class: "brand", href: "index.html", style: "color:#fff" }, h("span", { class: "brand-mark" }, "S"), "Strumstrip"),
           h("p", { class: "small", style: "margin-top:14px;max-width:34ch;opacity:.8", "data-en": "Custom comics, graphic novels and illustrated stories. Created with Sketch & Strummy." }, "Fumetti personalizzati, graphic novel e storie illustrate. Creati con Sketch & Strummy."),
           CONTACT_EMAIL ? h("p", { class: "small" }, h("a", { href: "mailto:" + CONTACT_EMAIL }, CONTACT_EMAIL)) : null),
-        col("Crea", "Create", [["configuratore.html", "Configuratore", "Configurator"], ["stili.html", "Gli 8 stili", "The 8 styles"], ["portfolio.html", "Portfolio", "Portfolio"], ["negozio.html#prezzi", "Prezzi", "Pricing"]]),
+        col("Crea", "Create", [["configuratore.html", "Configuratore", "Configurator"], ["index.html#regali", "Idee regalo", "Gift ideas"], ["aziende.html", "Per le aziende", "For business"], ["stili.html", "Gli 8 stili", "The 8 styles"], ["portfolio.html", "Portfolio", "Portfolio"], ["negozio.html#prezzi", "Prezzi", "Pricing"]]),
         col("Leggi", "Read", [["originals.html", "Strumstrip Originals", "Strumstrip Originals"], ["biblioteca.html", "Digital Library", "Digital Library"], ["negozio.html", "Shop", "Shop"]]),
         col("Aiuto", "Help", [["faq.html", "FAQ", "FAQ"], ["contatti.html", "Contatti", "Contact"], ["area-clienti.html", "Area clienti", "My account"], ["privacy.html", "Privacy", "Privacy"], ["condizioni.html", "Condizioni di vendita", "Terms of sale"]]),
       ),
